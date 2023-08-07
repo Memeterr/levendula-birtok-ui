@@ -1,29 +1,54 @@
 import Head from 'next/head';
 import styles from '../styles/Home.module.css';
 
+import ResponsiveAppBar from './components/navbar';
+import Footer from './components/footer';
+
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+let theme = createTheme({
+  palette: {
+    primary: {
+      main: '#a88abf',
+    },
+    secondary: {
+      main: '#624b73',
+    },
+  },
+});
+
 export default function Home() {
   return (
     <div className={styles.container}>
-      <Head>
-        <title>Levendula Birtok</title>
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <ThemeProvider theme={theme}>
+        
+        <Head>
+          <title>Levendula Birtok</title>
+          <link rel="icon" href="/favicon.ico" />
+        </Head>
 
-      <main>
-        <h1 className={styles.title}>
-          Üdvözöllek a Levendula Birtokon!
-        </h1>
-      </main>
+        <ResponsiveAppBar />
 
-      <footer>
-        <a
-          href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Powered by my free time
-        </a>
-      </footer>
+        <main>
+
+          <h1 className={styles.title}>
+            Üdvözöllek a Levendula Birtokon!
+          </h1>
+          <br/>
+          <h1>🚧 Site under construction 🚧</h1>
+        </main>
+
+        <Footer />
+
+      </ThemeProvider>
 
       <style jsx>{`
         main {
