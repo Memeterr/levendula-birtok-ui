@@ -9,73 +9,43 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
+import Link from "next/link";
 
-const pages = ["Rólunk", "Termékek", "Kapcsolat"];
+const pages = [
+  { id: 1, name: "Rólunk", link: "/rolunk" },
+  { id: 2, name: "Termékek", link: "/termekek" },
+  { id: 3, name: "Kapcsolat", link: "/kapcsolat" },
+];
 
 function ResponsiveAppBar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
-  const [anchorElUser, setAnchorElUser] = React.useState(null);
 
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
-  };
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
   };
 
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
 
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-
   return (
-    <AppBar position="static" margin="0" sx={{ zIndex: 200 }}>
+    <AppBar position="absolute" margin="0" sx={{ zIndex: 200 }}>
       <Container maxWidth="xl">
-        <Toolbar disableGutters>
-          <Box
-            component="img"
-            sx={{
-              height: 60,
-              width: 300,
-              maxHeight: { xs: 233, md: 167 },
-              maxWidth: { xs: 350, md: 250 },
-              display: { xs: "none", md: "flex" },
-            }}
-            alt="The house from the offer."
-            src="./logo.png"
-          />
-
-          <Typography
-            variant="h5"
-            noWrap
-            component="a"
-            href=""
-            sx={{
-              mr: 2,
-              display: { xs: "flex", md: "none" },
-              flexGrow: 1,
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-              color: "inherit",
-              textDecoration: "none",
-            }}
-          >
+        <Toolbar>
+          <Link href="/">
             <Box
               component="img"
               sx={{
                 height: 60,
-                width: 250,
-                maxHeight: { xs: 233, md: 167 },
-                maxWidth: { xs: 350, md: 250 },
+                width: 300,
+                maxHeight: { xs: 167, md: 167 },
+                maxWidth: { xs: 250, md: 250 },
+                display: { xs: "flex", md: "flex" },
               }}
-              alt="Levendula Birtok logo"
+              alt="The house from the offer."
               src="./logo.png"
             />
-          </Typography>
+          </Link>
 
           <Box
             sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}
@@ -110,8 +80,10 @@ function ResponsiveAppBar() {
               }}
             >
               {pages.map((page) => (
-                <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography textAlign="center">{page}</Typography>
+                <MenuItem key={page.id} onClick={handleCloseNavMenu}>
+                  <Link href={page.link}>
+                    <Typography textAlign="center">{page.name}</Typography>
+                  </Link>
                 </MenuItem>
               ))}
             </Menu>
@@ -122,13 +94,14 @@ function ResponsiveAppBar() {
             justifyContent="flex-end"
           >
             {pages.map((page) => (
-              <Button
-                key={page}
-                onClick={handleCloseNavMenu}
-                sx={{ my: 1, mt: 2, color: "white", display: "block" }}
-              >
-                {page}
-              </Button>
+              <Link key={page.id} href={page.link}>
+                <Button
+                  onClick={handleCloseNavMenu}
+                  sx={{ my: 1, mt: 2, color: "white", display: "block" }}
+                >
+                  {page.name}
+                </Button>
+              </Link>
             ))}
           </Box>
         </Toolbar>
