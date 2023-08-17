@@ -6,7 +6,7 @@ import Box from "@mui/material/Box";
 import { useEffect, useRef, useState } from "react";
 
 const initialWidth = () => {
-  let value = 10;
+  let value = 15;
   if (typeof window !== "undefined") {
     if (window.innerWidth <= 430) {
       value = 10;
@@ -57,7 +57,6 @@ export default function Header({ title }) {
 
   return (
     <div>
-      <ResponsiveAppBar />
       <Card position="fixed" top="0px" sx={{ borderRadius: 0 }}>
         <Typography
           gutterBottom
@@ -113,6 +112,27 @@ export default function Header({ title }) {
         >
           🚧 Site under construction 🚧
         </Typography>
+
+        <Box
+          component="img"
+          position="absolute"
+          top={height - 98}
+          left="0"
+          sx={{
+            top: {
+              xs: height - 28,
+              sm: height - 48,
+              md: height - 78,
+              lg: height - 88,
+              xl: height - 98,
+            },
+            height: { xs: 30, sm: 50, md: 80, lg: 90, xl: 100 },
+            width: "100%",
+            zIndex: 300,
+          }}
+          alt="The house from the offer."
+          src="./wavesNegative.svg"
+        />
       </Card>
 
       {/* cover overlay */}

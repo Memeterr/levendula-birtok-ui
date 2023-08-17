@@ -1,22 +1,15 @@
 import Typography from "@mui/material/Typography";
-import Head from "next/head";
 import Header from "./components/header";
-import Footer from "./components/footer";
-import { ThemeProvider } from "@mui/material/styles";
 import * as React from "react";
-import { defaultTheme } from "../utils/const";
+import Layout from "./components/layout";
 
 export default function Products() {
   return (
-    <ThemeProvider theme={defaultTheme}>
-      <Head>
-        <title>Levendula Birtok</title>
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
+    <Layout>
       <Header title={"Termékek"} />
-
-      <Footer />
-    </ThemeProvider>
+      <Typography sx={{ mt: "200px", mb: "200px", textAlign: "center" }}>
+        body content
+      </Typography>
+    </Layout>
   );
 }
