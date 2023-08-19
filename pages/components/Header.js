@@ -1,27 +1,13 @@
 import Typography from "@mui/material/Typography";
-import ResponsiveAppBar from "./navbar";
 import * as React from "react";
 import { Card, CardMedia } from "@mui/material";
 import Box from "@mui/material/Box";
 import { useEffect, useRef, useState } from "react";
-
-const initialWidth = () => {
-  let value = 15;
-  if (typeof window !== "undefined") {
-    if (window.innerWidth <= 430) {
-      value = 10;
-    } else if (window.innerWidth > 430 && window.innerWidth < 585) {
-      value = 20;
-    } else if (window.innerWidth >= 585) {
-      value = 30;
-    }
-  }
-  return value;
-};
+import HeaderDivider from "./HeaderDivider";
 
 export default function Header({ title }) {
   const [height, setHeight] = useState();
-  const [titleOffset, setTitleOffset] = useState(initialWidth);
+  const [titleOffset, setTitleOffset] = useState();
   const imageRef = useRef(null);
 
   useEffect(() => {
@@ -29,30 +15,34 @@ export default function Header({ title }) {
       return;
     }
 
-    if (typeof window !== "undefined") {
-      const resizeObserver = new ResizeObserver(() => {
-        if (imageRef.current.offsetHeight !== height) {
-          setHeight(imageRef.current.offsetHeight);
-        }
-        switch (true) {
-          case imageRef.current.width <= 430:
-            setTitleOffset(10);
-            break;
-          case imageRef.current.width < 585:
-            setTitleOffset(20);
-            break;
-          case imageRef.current.width >= 585:
-            setTitleOffset(30);
-            break;
-        }
-      });
+    const resizeObserver = new ResizeObserver(() => {
+      if (imageRef.current.offsetHeight !== height) {
+        setHeight(imageRef.current.offsetHeight);
+      }
+      switch (true) {
+        case imageRef.current.width <= 600:
+          setTitleOffset(11);
+          break;
+        case imageRef.current.width <= 900 && imageRef.current.width > 600:
+          setTitleOffset(13);
+          break;
+        case imageRef.current.width <= 1200 && imageRef.current.width > 900:
+          setTitleOffset(18);
+          break;
+        case imageRef.current.width <= 1536 && imageRef.current.width > 1200:
+          setTitleOffset(20);
+          break;
+        case imageRef.current.width > 1536:
+          setTitleOffset(25);
+          break;
+      }
+    });
 
-      resizeObserver.observe(imageRef.current);
+    resizeObserver.observe(imageRef.current);
 
-      return function cleanup() {
-        resizeObserver.disconnect();
-      };
-    }
+    return function cleanup() {
+      resizeObserver.disconnect();
+    };
   }, [imageRef.current]);
 
   return (
@@ -113,26 +103,7 @@ export default function Header({ title }) {
           🚧 Site under construction 🚧
         </Typography>
 
-        <Box
-          component="img"
-          position="absolute"
-          top={height - 98}
-          left="0"
-          sx={{
-            top: {
-              xs: height - 28,
-              sm: height - 48,
-              md: height - 78,
-              lg: height - 88,
-              xl: height - 98,
-            },
-            height: { xs: 30, sm: 50, md: 80, lg: 90, xl: 100 },
-            width: "100%",
-            zIndex: 300,
-          }}
-          alt="The house from the offer."
-          src="./wavesNegative.svg"
-        />
+        <HeaderDivider height={height}></HeaderDivider>
       </Card>
 
       {/* cover overlay */}

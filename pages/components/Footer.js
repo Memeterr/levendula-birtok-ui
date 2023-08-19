@@ -10,7 +10,7 @@ function Footer() {
           height: "100px",
           width: "100%",
           backgroundColor: "#a88abf",
-          boxShadow: "2px -3px 5px #a88abf",
+          borderTop: "1px solid black",
         }}
       >
         <Typography sx={{ pt: "40px", textAlign: "center" }}>Footer</Typography>

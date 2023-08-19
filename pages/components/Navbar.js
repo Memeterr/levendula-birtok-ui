@@ -31,7 +31,7 @@ function ResponsiveAppBar() {
   return (
     <AppBar position="absolute" margin="0" sx={{ zIndex: 200 }}>
       <Container maxWidth="xl">
-        <Toolbar>
+        <Toolbar id="back-to-top-anchor">
           <Link href="/">
             <Box
               component="img"
