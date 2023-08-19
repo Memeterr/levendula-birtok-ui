@@ -7,40 +7,6 @@ import { Grid } from "@mui/material";
 function Footer() {
   return (
     <footer>
-      {/*<Box*/}
-      {/*  sx={{*/}
-      {/*    display: "flex",*/}
-      {/*    bottom: "0",*/}
-      {/*    height: "70px",*/}
-      {/*    width: "100%",*/}
-      {/*    backgroundColor: "#a88abf",*/}
-      {/*    borderTop: "1px solid black",*/}
-      {/*  }}*/}
-      {/*>*/}
-
-      {/*  <FacebookIcon />*/}
-      {/*  <Box*/}
-      {/*    sx={{*/}
-      {/*      width: "100%",*/}
-      {/*      display: "flex",*/}
-      {/*      justifyContent: "center",*/}
-      {/*      alignItems: "center",*/}
-      {/*    }}*/}
-      {/*  >*/}
-      {/*    <Typography*/}
-      {/*      sx={{*/}
-      {/*        position: "relative",*/}
-      {/*        bottom: 0,*/}
-      {/*        mt: "auto",*/}
-      {/*        textAlign: "center",*/}
-      {/*      }}*/}
-      {/*    >*/}
-      {/*      Copyright © 2023 | szarvasilevendulabirtok.hu | Minden jog*/}
-      {/*      fenntartva*/}
-      {/*    </Typography>*/}
-      {/*  </Box>*/}
-      {/*</Box>*/}
-
       <Grid
         container
         direction="column"
@@ -54,11 +20,19 @@ function Footer() {
           <Grid
             item
             container
-            xs={4}
+            xs={0}
+            md={4}
             sx={{
               pl: "8px",
               alignItems: "center",
               justifyContent: "flex-start",
+              display: {
+                xs: "none",
+                sm: "flex",
+                md: "flex",
+                lg: "flex",
+                xl: "flex",
+              },
             }}
           >
             <Box
@@ -78,7 +52,8 @@ function Footer() {
             item
             container
             direction="column"
-            xs={4}
+            xs={6}
+            md={4}
             sx={{ alignItems: "center", justifyContent: "center" }}
           >
             <Typography sx={{ mr: "8px" }}>Kövess minket!</Typography>
@@ -88,7 +63,8 @@ function Footer() {
             item
             container
             direction="column"
-            xs={4}
+            xs={6}
+            md={4}
             sx={{ alignItems: "center", justifyContent: "center" }}
           >
             <Typography sx={{ pt: "5px" }}>ÁSZF</Typography>

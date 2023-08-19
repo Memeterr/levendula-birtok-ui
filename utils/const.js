@@ -31,6 +31,12 @@ export let defaultTheme = createTheme({
     h4: {
       fontFamily: "Oranienbaum",
     },
+    h5: {
+      fontFamily: "Oranienbaum",
+    },
+    h6: {
+      fontSize: "2rem",
+    },
   },
 });
 export default defaultTheme = responsiveFontSizes(defaultTheme);
