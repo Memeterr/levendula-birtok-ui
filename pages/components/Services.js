@@ -12,35 +12,35 @@ export default function Services() {
       name: "Levendula Szüret",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder",
+      imgPath: "./placeholder.png",
     },
     {
       id: 1,
       name: "Családi nap",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder",
+      imgPath: "./placeholder.png",
     },
     {
       id: 2,
       name: "Kézműves foglalkozások",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder",
+      imgPath: "./placeholder.png",
     },
     {
       id: 3,
       name: "Ugrálóvár",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder",
+      imgPath: "./placeholder.png",
     },
     {
       id: 4,
       name: "Termékek vásárlása",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder",
+      imgPath: "./placeholder.png",
     },
   ];
 
@@ -151,7 +151,7 @@ export default function Services() {
               component="img"
               height="100%"
               width="100%"
-              src="./placeholder.png"
+              src={service.imgPath}
             />
           </Grid>
         </Grid>

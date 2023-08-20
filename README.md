@@ -2,6 +2,7 @@
 - cut some of the top part of from the header (so that it won't take up that much space)
 - create spinner for map (not sure if it's possible for iframe)
 - adjust navbar text on the right to be a little bigger on more towards the center
+- figure out how to set the divider thickness
 
 ## TODO not important
 - navbar size and text should be properly adjusted for mobile
