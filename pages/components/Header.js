@@ -80,29 +80,6 @@ export default function Header({ title }) {
           title="Contemplative Reptile"
         />
 
-        <Typography
-          gutterBottom
-          position="absolute"
-          top={titleOffset + 10 + "%"}
-          width="100%"
-          color="white"
-          backgroundColor="none"
-          sx={{
-            zIndex: 200,
-            justifyContent: "center",
-            display: "flex",
-            typography: {
-              xs: "h5",
-              sm: "h4",
-              md: "h3",
-              lg: "h2",
-              xl: "subtitle1",
-            },
-          }}
-        >
-          🚧 Site under construction 🚧
-        </Typography>
-
         <HeaderDivider height={height}></HeaderDivider>
       </Card>
 

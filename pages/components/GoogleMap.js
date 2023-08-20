@@ -1,6 +1,6 @@
 import * as React from "react";
 import Box from "@mui/material/Box";
-import styles from "../../styles/map.module.css";
+import process from "next/dist/build/webpack/loaders/resolve-url-loader/lib/postcss";
 
 export default function GoogleMap({ mapWidth, mapHeight }) {
   return (
@@ -17,14 +17,16 @@ export default function GoogleMap({ mapWidth, mapHeight }) {
         }}
       >
         <iframe
-          // className={styles.iframeMap}
           height={mapHeight}
           width={mapWidth}
           frameBorder="0"
           border="0"
           loading="lazy"
           allowFullScreen
-          src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJ6edS6GOpRkcRnRkcc7Rfiuo&key=AIzaSyAn3jRHh0MIp-XkX0UKNRN5gIkU-2A0wmc"
+          src={
+            "https://www.google.com/maps/embed/v1/place?q=place_id:ChIJ6edS6GOpRkcRnRkcc7Rfiuo&key=" +
+            process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+          }
         ></iframe>
       </Box>
       <Box

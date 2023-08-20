@@ -37,6 +37,9 @@ export let defaultTheme = createTheme({
     h6: {
       fontSize: "2rem",
     },
+    subtitle1: {
+      fontSize: "1.8rem",
+    },
   },
 });
 export default defaultTheme = responsiveFontSizes(defaultTheme);
