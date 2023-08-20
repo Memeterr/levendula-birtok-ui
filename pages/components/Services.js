@@ -23,21 +23,21 @@ export default function Services() {
     },
     {
       id: 2,
-      name: "Kézműves foglalkozások",
+      name: "Termékek vásárlása",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       imgPath: "./placeholder.png",
     },
     {
       id: 3,
-      name: "Ugrálóvár",
+      name: "Kézműves foglalkozások",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       imgPath: "./placeholder.png",
     },
     {
       id: 4,
-      name: "Termékek vásárlása",
+      name: "Ugrálóvár",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       imgPath: "./placeholder.png",

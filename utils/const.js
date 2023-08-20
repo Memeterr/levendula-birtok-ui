@@ -9,6 +9,10 @@ export let defaultTheme = createTheme({
     secondary: {
       main: "#624b73",
     },
+    purple: {
+      main: "#946fad",
+      contrastText: "#fff",
+    },
   },
   components: {
     MuiAppBar: {
@@ -39,6 +43,9 @@ export let defaultTheme = createTheme({
     },
     subtitle1: {
       fontSize: "1.8rem",
+    },
+    subtitle2: {
+      fontSize: "1.4rem",
     },
   },
 });
