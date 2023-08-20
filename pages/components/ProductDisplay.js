@@ -152,7 +152,7 @@ export default function ProductDisplay() {
                     sx={{ pt: 2 }}
                   >
                     <Button
-                      color="purple"
+                      color="info"
                       variant="contained"
                       endIcon={<LaunchIcon />}
                     >

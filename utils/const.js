@@ -9,7 +9,7 @@ export let defaultTheme = createTheme({
     secondary: {
       main: "#624b73",
     },
-    purple: {
+    info: {
       main: "#946fad",
       contrastText: "#fff",
     },
