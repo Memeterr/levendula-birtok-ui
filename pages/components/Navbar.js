@@ -12,9 +12,13 @@ import MenuItem from "@mui/material/MenuItem";
 import Link from "next/link";
 
 const pages = [
-  { id: 1, name: "Rólunk", link: "/rolunk" },
+  { id: 0, name: "Főoldal", link: "/" },
+  { id: 1, name: "Levendulaszüret", link: "/levendulaszuret" },
   { id: 2, name: "Termékek", link: "/termekek" },
-  { id: 3, name: "Kapcsolat", link: "/kapcsolat" },
+  { id: 3, name: "Szolgáltatások", link: "/szolgaltatasok" },
+  { id: 4, name: "Rólunk", link: "/rolunk" },
+  { id: 5, name: "Galéria", link: "/galeria" },
+  { id: 6, name: "Kapcsolat", link: "/kapcsolat" },
 ];
 
 function ResponsiveAppBar() {
@@ -48,7 +52,7 @@ function ResponsiveAppBar() {
           </Link>
 
           <Box
-            sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}
+            sx={{ flexGrow: 1, display: { xs: "flex", lg: "none" } }}
             justifyContent="flex-end"
           >
             <IconButton
@@ -76,7 +80,7 @@ function ResponsiveAppBar() {
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
               sx={{
-                display: { xs: "block", md: "none" },
+                display: { xs: "block", lg: "none" },
               }}
             >
               {pages.map((page) => (
@@ -90,7 +94,7 @@ function ResponsiveAppBar() {
           </Box>
 
           <Box
-            sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, ml: 2 }}
+            sx={{ flexGrow: 1, display: { xs: "none", lg: "flex" }, ml: 2 }}
             justifyContent="flex-end"
           >
             {pages.map((page) => (

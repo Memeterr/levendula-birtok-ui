@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import Services from "./components/Services";
 import "swiper/css";
 import "swiper/css/navigation";
-import ProductDisplay from "./components/ProductDisplay";
+import ProductCarousel from "./components/ProductCarousel";
 
 export default function Home() {
   return (
@@ -29,7 +29,7 @@ export default function Home() {
       <Services sx={{ mb: { xs: 5, sm: 5, md: 5, lg: 5, xl: 5 } }} />
 
       {/* Products display */}
-      <ProductDisplay />
+      <ProductCarousel />
 
       {/* About us section */}
       <Typography
@@ -51,8 +51,8 @@ export default function Home() {
         sx={{
           mt: { xs: 5, sm: 8, md: 8, lg: 8, xl: 8 },
           mb: { xs: 10, sm: 10, md: 10, lg: 20, xl: 20 },
-          pr: { xs: 1, sm: 15, md: 15, lg: 15, xl: 15 },
-          pl: { xs: 1, sm: 15, md: 15, lg: 15, xl: 15 },
+          pr: { xs: 1, sm: 15, md: 25, lg: 10, xl: 25 },
+          pl: { xs: 1, sm: 15, md: 25, lg: 10, xl: 25 },
         }}
       >
         <Grid
@@ -74,7 +74,7 @@ export default function Home() {
           container
           xs={6}
           sx={{
-            pl: { xs: 0, sm: 0, md: 0, lg: 2, xl: 2 },
+            pl: { xs: 0, sm: 0, md: 0, lg: 0, xl: 2 },
             justifyContent: "center",
             alignItems: "center",
           }}

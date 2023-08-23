@@ -5,6 +5,8 @@
 - figure out how to set the divider thickness
 
 ## TODO not important
+- recreate the about us section with this method: https://stackoverflow.com/questions/34713763/force-an-image-to-fit-and-keep-aspect-ratio ,
+https://stackoverflow.com/questions/73062131/how-to-maintain-image-aspect-ratio-and-make-sure-it-fits-inside-the-container
 - navbar size and text should be properly adjusted for mobile
 - remove trademarks from pictures
 - properly display fonts
