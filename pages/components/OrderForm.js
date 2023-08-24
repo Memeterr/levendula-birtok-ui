@@ -51,7 +51,7 @@ export default function OrderForm() {
         alignItems={"center"}
         justifyContent={"center"}
         sx={{
-          height: "700px",
+          height: "900px",
           border: "2px solid",
           borderRadius: "20px",
           borderColor: "primary.light",
@@ -131,14 +131,14 @@ export default function OrderForm() {
         md={5}
         direction={"column"}
         sx={{
-          height: "700px",
+          height: "900px",
           border: "2px solid",
           borderRadius: "20px",
           borderColor: "primary.light",
           mt: { xs: 2, sm: 2, md: 0, lg: 0, xl: 0 },
           ml: { xs: 0, sm: 0, md: 3, lg: 3, xl: 3 },
-          pl: 1,
-          pr: 1,
+          pl: { xs: 2, sm: 2, md: 3, lg: 5, xl: 5 },
+          pr: { xs: 2, sm: 2, md: 3, lg: 5, xl: 5 },
           pb: 1,
         }}
       >
@@ -146,12 +146,12 @@ export default function OrderForm() {
           Rendelés menete
         </Typography>
         {instructions.map((instruction) => (
-          <Box key={instruction.id}>
+          <Box key={instruction.id} sx={{ mt: 3 }}>
             <Typography variant={"subtitle2"}>{instruction.step}</Typography>
             <Typography>{instruction.text}</Typography>
           </Box>
         ))}
-        <Typography sx={{ mt: 5 }}>
+        <Typography sx={{ mt: 3, mb: 2 }}>
           Amennyiben személyesen szeretnéd átvenni a megrendelt termékeket arra
           is van lehetőséged: Paste Google maps below..
         </Typography>

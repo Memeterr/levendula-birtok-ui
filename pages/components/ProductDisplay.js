@@ -1,9 +1,8 @@
-import Layout from "./Layout";
-import Header from "./Header";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
 import { Card, CardActions, CardContent, CardMedia, Grid } from "@mui/material";
 import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
 
 export default function ProductDisplay() {
   const products = [
@@ -12,36 +11,48 @@ export default function ProductDisplay() {
       name: "Product #0",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      inStock: true,
+      amount: 2,
     },
     {
       id: 1,
       name: "Product #1",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      inStock: true,
+      amount: 5,
     },
     {
       id: 2,
       name: "Product #2",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      inStock: false,
+      amount: 0,
     },
     {
       id: 3,
       name: "Product #3",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      inStock: false,
+      amount: 0,
     },
     {
       id: 4,
       name: "Product #4",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      inStock: true,
+      amount: 6,
     },
     {
       id: 5,
       name: "Product #5",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      inStock: true,
+      amount: 2,
     },
   ];
 
@@ -78,9 +89,45 @@ export default function ProductDisplay() {
               image="/02.jpg"
             />
             <CardContent>
-              <Typography gutterBottom variant="h5" component="div">
-                {product.name}
-              </Typography>
+              <Box
+                display={"flex"}
+                justifyContent={"space-between"}
+                alignItems={"center"}
+                sx={{ mb: 2 }}
+              >
+                <Typography
+                  gutterBottom
+                  variant="h5"
+                  component="div"
+                  sx={{ mb: 0 }}
+                >
+                  {product.name}
+                </Typography>
+                <Box display={"flex"} textAlign={"center"}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ pr: 0.7 }}
+                  >
+                    {product.inStock
+                      ? `Készleten (${product.amount} db)`
+                      : "Elfogyott"}
+                  </Typography>
+                  {product.inStock ? (
+                    <Box
+                      component="img"
+                      width={"20px"}
+                      src="./ready-stock.png"
+                    />
+                  ) : (
+                    <Box
+                      component="img"
+                      width={"20px"}
+                      src="./out-of-stock.png"
+                    />
+                  )}
+                </Box>
+              </Box>
               <Typography variant="body2" color="text.secondary">
                 {product.description}
               </Typography>

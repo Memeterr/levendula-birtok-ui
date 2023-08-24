@@ -21,10 +21,13 @@ export default function Header({ title }) {
           color="white"
           backgroundColor="none"
           sx={{
+            textAlign: "center",
             zIndex: 200,
             justifyContent: "center",
             display: "flex",
             typography: { xs: "h2", sm: "h2", md: "h2", lg: "h2", xl: "h2" },
+            pl: 5,
+            pr: 5,
 
             //   Font styling
             mixBlendMode: "overlay",

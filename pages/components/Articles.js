@@ -38,7 +38,6 @@ export default function Articles() {
       }}
       justifyContent={"center"}
       alignItems={"center"}
-      xs={12}
       sx={{
         mt: { xs: 5, sm: 10, md: 10, lg: 10, xl: 10 },
         mb: { xs: 10, sm: 20, md: 20, lg: 20, xl: 20 },
@@ -55,6 +54,7 @@ export default function Articles() {
     >
       {articles.map((article) => (
         <Grid
+          key={article.id}
           container
           item
           xs={5}
