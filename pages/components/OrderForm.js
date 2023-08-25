@@ -32,7 +32,7 @@ export default function OrderForm() {
   return (
     <Grid
       container
-      direction={{ xs: "column", sm: "column", md: "row" }}
+      direction={{ xs: "column-reverse", sm: "column-reverse", md: "row" }}
       alignItems={"center"}
       justifyContent={"center"}
       sx={{
@@ -137,6 +137,7 @@ export default function OrderForm() {
           borderColor: "primary.light",
           mt: { xs: 2, sm: 2, md: 0, lg: 0, xl: 0 },
           ml: { xs: 0, sm: 0, md: 3, lg: 3, xl: 3 },
+          mb: { xs: 2, sm: 2, md: 0, lg: 0, xl: 0 },
           pl: { xs: 2, sm: 2, md: 3, lg: 5, xl: 5 },
           pr: { xs: 2, sm: 2, md: 3, lg: 5, xl: 5 },
           pb: 1,
