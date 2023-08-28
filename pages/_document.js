@@ -1,7 +1,7 @@
 import React from "react";
 import Document, { Html, Head, Main, NextScript } from "next/document";
-import { ServerStyleSheets } from "@material-ui/core/styles"; // works with @material-ui/core/styles, if you prefer to use it.
-import theme from "../utils/const"; // Adjust here as well
+import { ServerStyleSheets } from "@mui/styles";
+import theme from "../utils/const";
 
 export default class MyDocument extends Document {
   render() {
