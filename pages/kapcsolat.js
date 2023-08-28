@@ -8,7 +8,7 @@ export default function Contact() {
     <Layout>
       <Header title={"Kapcsolat"} />
       <Typography sx={{ mt: "200px", mb: "200px", textAlign: "center" }}>
-        body content
+        Hamarosan...
       </Typography>
     </Layout>
   );

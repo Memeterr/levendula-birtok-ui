@@ -8,6 +8,7 @@ export default function Header({ title }) {
   return (
     <div>
       <Grid
+        id="back-to-top-anchor"
         container
         position={"relative"}
         width={"100%"}

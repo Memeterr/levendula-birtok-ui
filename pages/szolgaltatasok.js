@@ -8,7 +8,7 @@ export default function ServicesPage() {
     <Layout>
       <Header title={"Szolgáltatások"} />
       <Typography sx={{ mt: "200px", mb: "200px", textAlign: "center" }}>
-        body content
+        Hamarosan...
       </Typography>
     </Layout>
   );

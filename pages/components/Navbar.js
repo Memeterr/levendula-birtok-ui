@@ -10,6 +10,10 @@ import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
 import Link from "next/link";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import { Badge, Slide, useScrollTrigger } from "@mui/material";
+import { useEffect, useState } from "react";
+import { getCartProductQuantitySum } from "../../utils/ShoppingCartUtils";
 
 const pages = [
   { id: 0, name: "Főoldal", link: "/" },
@@ -23,6 +27,16 @@ const pages = [
 
 function ResponsiveAppBar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
+  const [cartQuantity, setCartQuantity] = useState(0);
+
+  useEffect(() => {
+    setCartQuantity(getCartProductQuantitySum());
+    const listenStorageChange = () => {
+      setCartQuantity(getCartProductQuantitySum());
+    };
+    window.addEventListener("storage", listenStorageChange);
+    return () => window.removeEventListener("storage", listenStorageChange);
+  }, []);
 
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
@@ -32,10 +46,23 @@ function ResponsiveAppBar() {
     setAnchorElNav(null);
   };
 
+  function HideOnScroll(props) {
+    const { children } = props;
+
+    const trigger = useScrollTrigger();
+
+    return (
+      <Slide appear={false} in={!trigger}>
+        {children}
+      </Slide>
+    );
+  }
+
   return (
-    <AppBar position="absolute" margin="0" sx={{ zIndex: 200 }}>
-      <Container maxWidth="xl">
-        <Toolbar id="back-to-top-anchor">
+    // <HideOnScroll>
+    <AppBar position="sticky" margin="0" sx={{ zIndex: 500 }}>
+      <Container maxWidth="xl" sx={{ padding: { xs: 0 } }}>
+        <Toolbar>
           <Link href="/">
             <Box
               component="img"
@@ -43,8 +70,9 @@ function ResponsiveAppBar() {
                 height: 60,
                 width: 300,
                 maxHeight: { xs: 167, md: 167 },
-                maxWidth: { xs: 250, md: 250 },
+                maxWidth: { xs: 230, md: 250 },
                 display: { xs: "flex", md: "flex" },
+                padding: { xs: 0 },
               }}
               alt="The house from the offer."
               src="./logo.png"
@@ -54,7 +82,17 @@ function ResponsiveAppBar() {
           <Box
             sx={{ flexGrow: 1, display: { xs: "flex", lg: "none" } }}
             justifyContent="flex-end"
+            alignItems={"center"}
           >
+            <a href="/termekek#rendeles">
+              <IconButton>
+                <Badge badgeContent={cartQuantity} color="secondary" showZero>
+                  <ShoppingCartOutlinedIcon size="small" sx={{ color: "#000" }}>
+                    <MenuIcon />
+                  </ShoppingCartOutlinedIcon>
+                </Badge>
+              </IconButton>
+            </a>
             <IconButton
               size="large"
               aria-label="account of current user"
@@ -108,9 +146,35 @@ function ResponsiveAppBar() {
               </Link>
             ))}
           </Box>
+          <Typography
+            variant={"h5"}
+            color={"white"}
+            sx={{ pl: 1, pr: 1, display: { xs: "none", lg: "flex" } }}
+          >
+            |
+          </Typography>
+
+          <a href="/termekek#rendeles">
+            <Button
+              endIcon={
+                <Badge badgeContent={cartQuantity} color="secondary" showZero>
+                  <ShoppingCartOutlinedIcon fontSize={"medium"} />
+                </Badge>
+              }
+              sx={{
+                my: 1,
+                mt: 2,
+                color: "white",
+                display: { xs: "none", lg: "flex" },
+              }}
+            >
+              Kosár
+            </Button>
+          </a>
         </Toolbar>
       </Container>
     </AppBar>
+    //</HideOnScroll>
   );
 }
 export default ResponsiveAppBar;

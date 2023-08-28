@@ -3,6 +3,7 @@
 - create spinner for map (not sure if it's possible for iframe)
 - adjust navbar text on the right to be a little bigger on more towards the center
 - figure out how to set the divider thickness
+- try to do the navbar hide on scroll function with pure js/css 
 
 ## TODO not important
 - MapWithFormWrapper displays differently on index.js and levendulaszuret.js

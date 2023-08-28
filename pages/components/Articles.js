@@ -16,6 +16,11 @@ export default function Articles() {
       title: "Virágzik a szarvasi levendulamező, tessék menni szedni!",
       link: "https://www.newjsag.hu/2021/06/29/viragzik-a-szarvasi-levendulamezo-tessek-menni-szedni/",
     },
+    {
+      id: 2,
+      title: "Beszélgetés Pártai Luciával",
+      link: "https://www.youtube.com/watch?v=eFK7jC_qhqQ",
+    },
   ];
 
   function determineEven(key) {
@@ -40,16 +45,10 @@ export default function Articles() {
       alignItems={"center"}
       sx={{
         mt: { xs: 5, sm: 10, md: 10, lg: 10, xl: 10 },
-        mb: { xs: 10, sm: 20, md: 20, lg: 20, xl: 20 },
+        mb: { xs: 10, sm: 10, md: 5, lg: 5, xl: 5 },
         pl: { xs: 2, sm: 20, md: 10, lg: 30, xl: 50 },
         pr: { xs: 2, sm: 20, md: 10, lg: 30, xl: 50 },
-        height: {
-          xs: "400px",
-          sm: "400px",
-          md: "200px",
-          lg: "200px",
-          xl: "200px",
-        },
+        height: "auto",
       }}
     >
       {articles.map((article) => (
@@ -58,12 +57,19 @@ export default function Articles() {
           container
           item
           xs={5}
+          lg={3}
           direction={"column"}
-          justifyContent={"center"}
+          justifyContent={"space-around"}
           alignItems={"center"}
           sx={{
             position: "relative",
-            height: "100%",
+            minHeight: {
+              xs: "200px",
+              sm: "200px",
+              md: "200px",
+              lg: "200px",
+              xl: "200px",
+            },
             border: "2px solid",
             borderColor: "primary.light",
             mt: {
@@ -73,12 +79,26 @@ export default function Articles() {
               lg: 0,
               xl: 0,
             },
+            mb: {
+              xs: determineOdd(article.id) ? 5 : 0,
+              sm: determineOdd(article.id) ? 5 : 0,
+              md: 10,
+              lg: 10,
+              xl: 10,
+            },
             mr: {
               xs: 0,
               sm: 0,
-              md: determineEven(article.id) ? 10 : 0,
-              lg: determineEven(article.id) ? 10 : 0,
-              xl: determineEven(article.id) ? 10 : 0,
+              md: determineEven(article.id) ? 5 : 0,
+              lg: determineEven(article.id) ? 5 : 0,
+              xl: determineEven(article.id) ? 5 : 0,
+            },
+            ml: {
+              xs: 0,
+              sm: 0,
+              md: determineEven(article.id) ? 5 : 0,
+              lg: determineEven(article.id) ? 5 : 0,
+              xl: determineEven(article.id) ? 5 : 0,
             },
           }}
         >

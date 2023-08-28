@@ -119,13 +119,63 @@ export default function AboutUs() {
           justifyContent={"center"}
         >
           <Typography>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
+            Szarvas belvárosától alig pár km-re található Maczó-zugban közel
+            7.000 m2 zártkerti művelési ágú terület van családi tulajdonban. A
+            zártkerti ingatlanok főként kert, gyümölcsös művelési ágúak. 2017.
+            nyarán Pannonhalmáról vásárolt francia levendula (lavandula
+            angustifolia) tövek kerültek telepítésre két ütemben, jelenleg 1200
+            tő fejlődik.
+          </Typography>
+          <Typography>
+            A levendula szépsége, a növényben rejlő gyógyhatás illetve a belőle
+            készíthető számtalan dekoráció, dísztárgy és édesség arra sarkallt,
+            hogy ezt megismertessem a célközönségemmel. A felhasználásának
+            bemutatásával, kézműves foglalkozások megtartásával lehetőséget
+            biztosítok minden levendula imádónak, hogy a látványért illetve az
+            érzésért ne kelljen Tihanyba vagy Pannonhalmára utaznia.
+          </Typography>
+          <Typography>
+            2019-ben tartottuk az első Szedd magad programunkat, majd ezt
+            követően igyekeztünk a látogatóinknak egyre szélesebb lehetőséget
+            teremteni, hogy még jobban megszeresse és megismerje a levendulát.
+          </Typography>
+          <Typography>
+            A fejlesztésünk második ütemében 2022 májusában 300 tő angol
+            levendulát (Lavandula X intermedia) ültettünk. Az angol levendula
+            több mindenben is különbözik a valódi, vagy más néven francia
+            levendulától. Maga az egész bokor magasabb, 80-100 cm magas lesz 4-5
+            éves korára, az átmérője akár 1,5 m is lehet. A levelei szélesebbek
+            és hosszabbak, színe pedig élénkebb zöldebb, ezüstösebb, mint a
+            valódi levenduláé. A virága inkább kalász szerű, hosszabb, kúpos
+            kinézetű, a teljes virágzásban levő bokor maga nem annyira
+            impozánsan lila, de így is nagyon mutatós. Lényegesen több virág
+            szedhető róla, illata hasonló a valódiéhoz, kicsit kámforosabb.
+            Rengeteg virágot hoz, hosszabb szárral szedhető, kiváló alapanyag a
+            kézműveskedésre, ezért döntöttünk emellett a fajta mellett. 2-3
+            héttel később virágzik mint a francia levendula, ezzel a szüret
+            időszakát meg tudjuk hosszabbítani.
+          </Typography>
+          <Typography>
+            Célunk, hogy minél több típusát tudjuk bemutatni a levenduláknak,
+            bár még az elején vagyunk, de az 1500 tő 3 féle nálunk virágzó
+            levendulabokron gyönyörűen láthatók a különbségek. A valódi
+            levendula az ága végén egy száron csak egy virágot hoz, és az utolsó
+            levélpár tövében 1 vagy 2 virágpárt, míg a hibrid a virágzat elött
+            elágazik, és azon is hoz kettő (vagy néha csak 1) mellékvirágzatot.
+            Ez csak a hibridre jellemző, és ha ezt az elágazást látjuk (még ha
+            az egész növényen csak egy ilyen virág van!) akkor biztosra
+            vehetjük, hogy hibriddel állunk szemben. Ez persze fajtánként
+            változik. Valamelyiken 80 % valamelyiken csak 10% az elágazás.
+          </Typography>
+          <Typography>
+            A Szarvasi Levendula Birtokon szüretelt levendula felhasználásával
+            illóolaj, szörp, illatzsákok és változatos kézműves termékek
+            készülnek, böngéssz kedvedre!
+          </Typography>
+          <Typography>
+            Kövesd facebook oldalunkat, ahol friss információkat tudhatsz meg
+            rólunk és a Levendula Birtokról:
+            https://www.facebook.com/szarvasilevendulabirtok
           </Typography>
         </Grid>
       </Grid>

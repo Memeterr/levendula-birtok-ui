@@ -8,7 +8,7 @@ export default function Gallery() {
     <Layout>
       <Header title={"Galéria"} />
       <Typography sx={{ mt: "200px", mb: "200px", textAlign: "center" }}>
-        body content
+        Hamarosan...
       </Typography>
     </Layout>
   );
