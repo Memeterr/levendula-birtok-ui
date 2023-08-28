@@ -73,6 +73,27 @@ export function decreaseItemQuantityInCart(product) {
   }
 }
 
+export function canBuyMore(product) {
+  if (typeof window !== "undefined") {
+    if (
+      localStorage.getItem(storageKey) === null ||
+      localStorage.getItem(storageKey).length < 1
+    ) {
+      return true;
+    }
+
+    const cart = JSON.parse(localStorage.getItem(storageKey));
+    const productInCart = cart.find((element) => element.id === product.id);
+    if (productInCart === undefined) {
+      return true;
+    } else if (productInCart.quantityInCart < product.quantity) {
+      return true;
+    }
+    return false;
+  }
+  return false;
+}
+
 export function getCartProductQuantitySum() {
   return JSON.parse(localStorage.getItem(storageKey)) !== null
     ? JSON.parse(localStorage.getItem(storageKey))

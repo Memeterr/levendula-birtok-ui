@@ -17,6 +17,7 @@ import * as React from "react";
 import Box from "@mui/material/Box";
 import { useEffect, useState } from "react";
 import {
+  canBuyMore,
   decreaseItemQuantityInCart,
   deleteItemFromCart,
   getCartProductDetails,
@@ -28,33 +29,14 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
 import RemoveCircleOutlineRoundedIcon from "@mui/icons-material/RemoveCircleOutlineRounded";
 
-export default function OrderForm() {
-  const instructions = [
-    {
-      id: 0,
-      step: "1. Lépés",
-      text: "Töltsd ki a bal oldalon található megrendelő lapot. Kérlek ügyelj, a helyes kitöltésre. Kattints az „elküldöm a megrendelésem” gombra.",
-    },
-    {
-      id: 1,
-      step: "2. Lépés",
-      text: "Amikor megérkezik hozzám a rendelés, felhívlak a megadott telefonszámon, és egyeztetjük a részleteket. Amennyiben véletlenül nem jó számot gépeltél be, akkor üzenet írok.",
-    },
-    {
-      id: 2,
-      step: "3. Lépés",
-      text: "Egyeztetés után küldök részedre egy visszaigazolást, ami tartalmazni fogja a rendelt terméket/termékeket, a fizetendő összeget és az átutaláshoz szükséges adatokat.",
-    },
-    {
-      id: 3,
-      step: "4. Lépés",
-      text: "Az összeg beérkezése után feladom részedre a csomagot, amit a FOXPOST/Easybox/MPL szállít. Díja: 5kg-ig: 1499 Ft",
-    },
-  ];
-
+export default function OrderForm({ instructions, products }) {
   const [cartItems, setCartItems] = useState(null);
   const [isAllowedToOrder, setIsAllowedToOrder] = useState(false);
   const [cartPriceSum, setCartPriceSum] = useState(0);
+
+  function findItemInCart(item) {
+    return products.find((element) => element.id === item.id);
+  }
 
   useEffect(() => {
     setCartItems(getCartProductDetails());
@@ -187,6 +169,7 @@ export default function OrderForm() {
                               increaseItemQuantityInCart(item);
                               window.dispatchEvent(new Event("storage"));
                             }}
+                            disabled={!canBuyMore(findItemInCart(item))}
                             color={"primary"}
                             aria-label="delete"
                           >

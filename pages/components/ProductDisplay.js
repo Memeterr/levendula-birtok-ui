@@ -3,71 +3,27 @@ import * as React from "react";
 import { Card, CardActions, CardContent, CardMedia, Grid } from "@mui/material";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
-import { addToCart } from "../../utils/ShoppingCartUtils";
+import {
+  addToCart,
+  canBuyMore,
+  getCartProductDetails,
+} from "../../utils/ShoppingCartUtils";
+import { useEffect, useState } from "react";
 
-export default function ProductDisplay() {
-  const products = [
-    {
-      id: 0,
-      name: "Product #0",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      imgUrl: "/02.jpg",
-      inStock: true,
-      quantity: 2,
-      price: 1400,
-    },
-    {
-      id: 1,
-      name: "Product #1",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      imgUrl: "/02.jpg",
-      inStock: true,
-      quantity: 5,
-      price: 500,
-    },
-    {
-      id: 2,
-      name: "Product #2",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      imgUrl: "/02.jpg",
-      inStock: false,
-      quantity: 0,
-      price: 1000,
-    },
-    {
-      id: 3,
-      name: "Product #3",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      imgUrl: "/02.jpg",
-      inStock: false,
-      quantity: 0,
-      price: 1500,
-    },
-    {
-      id: 4,
-      name: "Product #4",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      imgUrl: "/02.jpg",
-      inStock: true,
-      quantity: 6,
-      price: 2000,
-    },
-    {
-      id: 5,
-      name: "Product #5",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      imgUrl: "/02.jpg",
-      inStock: true,
-      quantity: 2,
-      price: 600,
-    },
-  ];
+export default function ProductDisplay({ products }) {
+  const [cartItems, setCartItems] = useState(
+    typeof window !== "undefined" ? getCartProductDetails() : null,
+  );
+
+  useEffect(() => {
+    setCartItems(getCartProductDetails());
+
+    const listenStorageChange = () => {
+      setCartItems(getCartProductDetails());
+    };
+    window.addEventListener("storage", listenStorageChange);
+    return () => window.removeEventListener("storage", listenStorageChange);
+  }, []);
 
   return (
     <div>
@@ -161,7 +117,7 @@ export default function ProductDisplay() {
                       window.dispatchEvent(new Event("storage"));
                     }
                   }}
-                  disabled={!product.inStock}
+                  disabled={!product.inStock || !canBuyMore(product)}
                   variant="outlined"
                   color="info"
                   size="small"
