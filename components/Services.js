@@ -12,35 +12,35 @@ export default function Services() {
       name: "Levendula Szüret",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder.png",
+      imgPath: "./06.jpg",
     },
     {
       id: 1,
       name: "Családi nap",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder.png",
+      imgPath: "./csaladinap.jpg",
     },
     {
       id: 2,
       name: "Termékek vásárlása",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder.png",
+      imgPath: "./kezmuves-termekek.jpg",
     },
     {
       id: 3,
       name: "Kézműves foglalkozások",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder.png",
+      imgPath: "./kezmuves.jpg",
     },
     {
       id: 4,
       name: "Ugrálóvár",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./placeholder.png",
+      imgPath: "./ugralo.jpg",
     },
   ];
 
@@ -152,6 +152,11 @@ export default function Services() {
               height="100%"
               width="100%"
               src={service.imgPath}
+              maxHeight={"430px"}
+              sx={{
+                borderRadius: "10px",
+                objectFit: "cover",
+              }}
             />
           </Grid>
         </Grid>

@@ -43,7 +43,7 @@ export default function MapWithFormWrapper({ columnReverse = false }) {
         xs={6}
         sx={{
           pl: { xs: 0, sm: 0, md: 0, lg: 0, xl: 2 },
-          mb: columnReverse ? { xs: 5, sm: 5, md: 10, lg: 10, xl: 10 } : 0,
+          mb: columnReverse ? { xs: 5, sm: 5, md: 5, lg: 0, xl: 0 } : 0,
           justifyContent: "center",
           alignItems: "center",
         }}

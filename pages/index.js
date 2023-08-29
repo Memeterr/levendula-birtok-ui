@@ -12,6 +12,39 @@ import ProductCarousel from "../components/ProductCarousel";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
 
 export default function Home() {
+  const products = [
+    {
+      id: 0,
+      path: "./06.jpg",
+      name: "Product #0",
+    },
+    {
+      id: 1,
+      path: "./01.jpg",
+      name: "Product #1",
+    },
+    {
+      id: 2,
+      path: "./02.jpg",
+      name: "Product #2",
+    },
+    {
+      id: 3,
+      path: "./06.jpg",
+      name: "Product #3",
+    },
+    {
+      id: 4,
+      path: "./05.jpg",
+      name: "Product #4",
+    },
+    {
+      id: 5,
+      path: "./02.jpg",
+      name: "Product #5",
+    },
+  ];
+
   return (
     <Layout>
       <Header title={"Szarvasi Levendula Birtok"} />
@@ -30,7 +63,7 @@ export default function Home() {
       <Services sx={{ mb: { xs: 5, sm: 5, md: 5, lg: 5, xl: 5 } }} />
 
       {/* Products display */}
-      <ProductCarousel />
+      <ProductCarousel products={products} />
 
       {/* About us section */}
       <Typography

@@ -84,7 +84,7 @@ function ResponsiveAppBar() {
             justifyContent="flex-end"
             alignItems={"center"}
           >
-            <a href="/pages/termekek#rendeles">
+            <a href="/termekek#rendeles">
               <IconButton>
                 <Badge badgeContent={cartQuantity} color="secondary" showZero>
                   <ShoppingCartOutlinedIcon size="small" sx={{ color: "#000" }}>
@@ -154,7 +154,7 @@ function ResponsiveAppBar() {
             |
           </Typography>
 
-          <a href="/pages/termekek#rendeles">
+          <a href="/termekek#rendeles">
             <Button
               endIcon={
                 <Badge badgeContent={cartQuantity} color="secondary" showZero>

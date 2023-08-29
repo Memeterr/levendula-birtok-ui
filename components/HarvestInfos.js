@@ -10,35 +10,35 @@ export default function HarvestInfos() {
       title: "Szeretettel várlak",
       description:
         "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várom. Nyitvatartás: 2024-ben újra!",
-      imgPath: "./placeholder.png",
+      imgPath: "./csoportos.jpg",
     },
     {
       id: 1,
       title: "Szedési szabályok",
       description:
         "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: kicsi - 500 Ft, közepes - 1.000 Ft, nagy - 2.000 Ft.",
-      imgPath: "./placeholder.png",
+      imgPath: "./02.jpg",
     },
     {
       id: 2,
       title: "Mire figyelj még",
       description:
         "A virág kizárólag éles ollóval vagy metszőollóval szedhető, amit lehetőség szerint mindenki hozzon magával. Kölcsönzésére limitáltan van lehetőség. Napsütés elleni védelemről gondoskodj! Rossz idő esetén a változás jogát fenntartjuk!",
-      imgPath: "./placeholder.png",
+      imgPath: "./pruning-shear-for-lavender.jpg",
     },
     {
       id: 3,
       title: "Kézműves termékek vásárlása",
       description:
         "Saját készítésű levendulás kézműves termékek - illatpárnák, illatkő, hűtőmágnes, levendulával töltött állatfigurák stb. - mellett fantasztikusan finom levendulaszörp és hűsítő levendulás limonádéval is várlak.",
-      imgPath: "./placeholder.png",
+      imgPath: "./kezmuves-termekek.jpg",
     },
     {
       id: 4,
       title: "Fotózási lehetőség a levendulásban",
       description:
         "Levendulásunk területén mobilos fényképezésre van lehetőséged az aratáskor. Profi fotózásra 7500 Ft.- a helyszín díja.",
-      imgPath: "./placeholder.png",
+      imgPath: "./IMG_5169.jpg",
     },
   ];
 
@@ -107,9 +107,11 @@ export default function HarvestInfos() {
               component="img"
               height="100%"
               width="100%"
-              src="./placeholder.png"
+              maxHeight={"430px"}
+              src={info.imgPath}
               sx={{
                 borderRadius: "20px",
+                objectFit: "cover",
               }}
             />
           </Grid>

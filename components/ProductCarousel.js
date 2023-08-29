@@ -9,40 +9,7 @@ import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
 
-export default function ProductCarousel() {
-  const products = [
-    {
-      id: 0,
-      path: "./placeholder.png",
-      name: "Product #0",
-    },
-    {
-      id: 1,
-      path: "./placeholder.png",
-      name: "Product #1",
-    },
-    {
-      id: 2,
-      path: "./placeholder.png",
-      name: "Product #2",
-    },
-    {
-      id: 3,
-      path: "./placeholder.png",
-      name: "Product #3",
-    },
-    {
-      id: 4,
-      path: "./placeholder.png",
-      name: "Product #4",
-    },
-    {
-      id: 5,
-      path: "./placeholder.png",
-      name: "Product #5",
-    },
-  ];
-
+export default function ProductCarousel({ products }) {
   return (
     <Box
       width="100%"
@@ -138,6 +105,9 @@ export default function ProductCarousel() {
                     width="400px"
                     borderRadius={"20px"}
                     src={product.path}
+                    sx={{
+                      objectFit: "cover",
+                    }}
                   />
                   <Typography
                     variant="subtitle2"
