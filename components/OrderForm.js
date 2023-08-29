@@ -97,12 +97,16 @@ export default function OrderForm({ instructions, products }) {
             pr: 1,
           }}
         >
-          <Typography variant={"h4"} textAlign={"center"} sx={{ mt: 1 }}>
+          <Typography variant={"h4"} textAlign={"center"} sx={{ mt: 3 }}>
             Megrendelni kívánt termékek
           </Typography>
 
           {cartItems === null || cartItems.length < 1 ? (
-            <Typography variant={"h5"} textAlign={"center"} sx={{ mt: 1 }}>
+            <Typography
+              variant={"h5"}
+              textAlign={"center"}
+              sx={{ mt: 1, mb: 3 }}
+            >
               Még nem raktál semmit a kosaradba. Nézz körül a fenti termékek
               között!
             </Typography>

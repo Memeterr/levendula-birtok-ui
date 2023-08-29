@@ -1,4 +1,6 @@
 ## TODO important:
+- add snackbar after ordering
+- fix inStock box not being centered
 - cut some of the top part of from the header (so that it won't take up that much space)
 - create spinner for map (not sure if it's possible for iframe)
 - adjust navbar text on the right to be a little bigger on more towards the center
