@@ -1,5 +1,5 @@
-import Layout from "./components/Layout";
-import Header from "./components/Header";
+import Layout from "../components/Layout";
+import Header from "../components/Header";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
 

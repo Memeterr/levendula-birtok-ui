@@ -1,15 +1,15 @@
 import * as React from "react";
-import Layout from "./components/Layout";
-import Header from "./components/Header";
-import GoogleMap from "./components/GoogleMap";
+import Layout from "../components/Layout";
+import Header from "../components/Header";
+import GoogleMap from "../components/GoogleMap";
 import { Grid } from "@mui/material";
-import ContactForm from "./components/ContactForm";
+import ContactForm from "../components/ContactForm";
 import Typography from "@mui/material/Typography";
-import Services from "./components/Services";
+import Services from "../components/Services";
 import "swiper/css";
 import "swiper/css/navigation";
-import ProductCarousel from "./components/ProductCarousel";
-import MapWithFormWrapper from "./components/MapWithFormWrapper";
+import ProductCarousel from "../components/ProductCarousel";
+import MapWithFormWrapper from "../components/MapWithFormWrapper";
 
 export default function Home() {
   return (

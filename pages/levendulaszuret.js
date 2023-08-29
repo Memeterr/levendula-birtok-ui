@@ -1,10 +1,10 @@
-import Layout from "./components/Layout";
-import Header from "./components/Header";
+import Layout from "../components/Layout";
+import Header from "../components/Header";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
-import HarvestInfos from "./components/HarvestInfos";
+import HarvestInfos from "../components/HarvestInfos";
 import Divider from "@mui/material/Divider";
-import MapWithFormWrapper from "./components/MapWithFormWrapper";
+import MapWithFormWrapper from "../components/MapWithFormWrapper";
 
 function determineNextHarvestTime() {
   // current month is 5 (june) or 6 (july)

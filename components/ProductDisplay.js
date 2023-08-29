@@ -7,7 +7,7 @@ import {
   addToCart,
   canBuyMore,
   getCartProductDetails,
-} from "../../utils/ShoppingCartUtils";
+} from "../utils/ShoppingCartUtils";
 import { useEffect, useState } from "react";
 
 export default function ProductDisplay({ products }) {

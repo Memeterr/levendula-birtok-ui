@@ -1,7 +1,7 @@
 import Typography from "@mui/material/Typography";
-import Header from "./components/Header";
+import Header from "../components/Header";
 import * as React from "react";
-import Layout from "./components/Layout";
+import Layout from "../components/Layout";
 
 export default function Contact() {
   return (

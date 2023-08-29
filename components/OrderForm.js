@@ -23,7 +23,7 @@ import {
   getCartProductDetails,
   getCartProductPriceSum,
   increaseItemQuantityInCart,
-} from "../../utils/ShoppingCartUtils";
+} from "../utils/ShoppingCartUtils";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";

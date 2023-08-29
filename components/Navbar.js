@@ -13,7 +13,7 @@ import Link from "next/link";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { Badge, Slide, useScrollTrigger } from "@mui/material";
 import { useEffect, useState } from "react";
-import { getCartProductQuantitySum } from "../../utils/ShoppingCartUtils";
+import { getCartProductQuantitySum } from "../utils/ShoppingCartUtils";
 
 const pages = [
   { id: 0, name: "Főoldal", link: "/" },
@@ -84,7 +84,7 @@ function ResponsiveAppBar() {
             justifyContent="flex-end"
             alignItems={"center"}
           >
-            <a href="/termekek#rendeles">
+            <a href="/pages/termekek#rendeles">
               <IconButton>
                 <Badge badgeContent={cartQuantity} color="secondary" showZero>
                   <ShoppingCartOutlinedIcon size="small" sx={{ color: "#000" }}>
@@ -154,7 +154,7 @@ function ResponsiveAppBar() {
             |
           </Typography>
 
-          <a href="/termekek#rendeles">
+          <a href="/pages/termekek#rendeles">
             <Button
               endIcon={
                 <Badge badgeContent={cartQuantity} color="secondary" showZero>

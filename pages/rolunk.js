@@ -1,9 +1,9 @@
 import Typography from "@mui/material/Typography";
-import Header from "./components/Header";
+import Header from "../components/Header";
 import * as React from "react";
-import Layout from "./components/Layout";
-import AboutUs from "./components/AboutUs";
-import Articles from "./components/Articles";
+import Layout from "../components/Layout";
+import AboutUs from "../components/AboutUs";
+import Articles from "../components/Articles";
 
 export default function About() {
   return (

@@ -1,8 +1,8 @@
-import Header from "./components/Header";
+import Header from "../components/Header";
 import * as React from "react";
-import Layout from "./components/Layout";
-import ProductDisplay from "./components/ProductDisplay";
-import OrderForm from "./components/OrderForm";
+import Layout from "../components/Layout";
+import ProductDisplay from "../components/ProductDisplay";
+import OrderForm from "../components/OrderForm";
 
 export default function Products() {
   const instructions = [

@@ -3,7 +3,7 @@ import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
-import styles from "../../styles/swipe.module.css";
+import styles from "../styles/swipe.module.css";
 import { CardMedia, Grid } from "@mui/material";
 import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";

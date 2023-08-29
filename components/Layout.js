@@ -1,4 +1,4 @@
-import { defaultTheme } from "../../utils/const";
+import { defaultTheme } from "../utils/const";
 import { ThemeProvider } from "@mui/material/styles";
 import Head from "next/head";
 import * as React from "react";
