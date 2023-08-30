@@ -17,7 +17,7 @@ export default function HarvestInfos() {
       title: "Szedési szabályok",
       description:
         "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: kicsi - 500 Ft, közepes - 1.000 Ft, nagy - 2.000 Ft.",
-      imgPath: "./02.jpg",
+      imgPath: "./06.jpg",
     },
     {
       id: 2,

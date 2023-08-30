@@ -1,9 +1,6 @@
 import * as React from "react";
 import Layout from "../components/Layout";
 import Header from "../components/Header";
-import GoogleMap from "../components/GoogleMap";
-import { Grid } from "@mui/material";
-import ContactForm from "../components/ContactForm";
 import Typography from "@mui/material/Typography";
 import Services from "../components/Services";
 import "swiper/css";
@@ -12,6 +9,49 @@ import ProductCarousel from "../components/ProductCarousel";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
 
 export default function Home() {
+  const services = [
+    {
+      id: 0,
+      title: "Levendulaszüret",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      buttonText: "Érdekel",
+      buttonHidden: false,
+      imgPath: "./levendula-birtok.jpg",
+    },
+    {
+      id: 1,
+      title: "Családi nap",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      buttonText: "Érdekel",
+      buttonHidden: false,
+      imgPath: "./csaladinap.jpg",
+    },
+    {
+      id: 2,
+      title: "Termékek vásárlása",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      buttonText: "Érdekel",
+      buttonHidden: false,
+      imgPath: "./kezmuves-termekek.jpg",
+    },
+    {
+      id: 3,
+      title: "Kézműves foglalkozások",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      buttonText: "Érdekel",
+      buttonHidden: false,
+      imgPath: "./kezmuves-buzogany.jpg",
+    },
+    {
+      id: 4,
+      title: "Ugrálóvár",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      buttonText: "Érdekel",
+      buttonHidden: false,
+      imgPath: "./ugralovar.jpg",
+    },
+  ];
+
   const products = [
     {
       id: 0,
@@ -60,7 +100,10 @@ export default function Home() {
       >
         Programok, szolgáltatások
       </Typography>
-      <Services sx={{ mb: { xs: 5, sm: 5, md: 5, lg: 5, xl: 5 } }} />
+      <Services
+        services={services}
+        sx={{ mb: { xs: 5, sm: 5, md: 5, lg: 5, xl: 5 } }}
+      />
 
       {/* Products display */}
       <ProductCarousel products={products} />

@@ -5,45 +5,7 @@ import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
 
-export default function Services() {
-  const services = [
-    {
-      id: 0,
-      name: "Levendula Szüret",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./06.jpg",
-    },
-    {
-      id: 1,
-      name: "Családi nap",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./csaladinap.jpg",
-    },
-    {
-      id: 2,
-      name: "Termékek vásárlása",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./kezmuves-termekek.jpg",
-    },
-    {
-      id: 3,
-      name: "Kézműves foglalkozások",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./kezmuves.jpg",
-    },
-    {
-      id: 4,
-      name: "Ugrálóvár",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      imgPath: "./ugralo.jpg",
-    },
-  ];
-
+export default function Services({ services, mb, mt }) {
   function determineEven(key) {
     return key % 2 === 0;
   }
@@ -53,7 +15,13 @@ export default function Services() {
   }
 
   return (
-    <Grid container direction="row" justifyContent="center" alignItems="center">
+    <Grid
+      container
+      direction="row"
+      justifyContent="center"
+      alignItems="center"
+      sx={{ mb: mb, mt: mt }}
+    >
       {services.map((service) => (
         <Grid
           item
@@ -119,21 +87,28 @@ export default function Services() {
                   mt: 3,
                 }}
               >
-                {service.name}
+                {service.title}
               </Typography>
-              <Typography variant="body1" textAlign="left">
-                {service.description}
+              <Typography
+                variant="body1"
+                textAlign="left"
+                style={{
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {service.body}
               </Typography>
               <Button
                 sx={{
                   position: "absolute",
                   bottom: 0, //{ xs: 2, sm: 2, md: 5, lg: 0, xl: 0 },
+                  display: service.buttonHidden ? "none" : "flex",
                 }}
                 color="secondary"
                 variant="contained"
                 endIcon={<LaunchIcon />}
               >
-                Érdekel
+                {service.buttonText}
               </Button>
             </Box>
           </Grid>

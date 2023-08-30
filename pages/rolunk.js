@@ -16,7 +16,7 @@ export default function About() {
         variant={"h3"}
         sx={{
           textAlign: "center",
-          mt: { xs: 5, sm: 5, md: 5, lg: 15, xl: 15 },
+          mt: { xs: 5, sm: 5, md: 5, lg: 10, xl: 10 },
           mb: { xs: 0, sm: 0, md: 0, lg: 0, xl: 0 },
         }}
       >
