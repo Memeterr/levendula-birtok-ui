@@ -13,6 +13,9 @@ export let defaultTheme = createTheme({
       main: "#946fad",
       contrastText: "#fff",
     },
+    nav: {
+      main: "#fff",
+    },
   },
   components: {
     MuiAppBar: {
