@@ -1,22 +1,28 @@
 {
-  ":name": "FrontAid CMS Example Model",
-  ":description": "This is a simple example of a FrontAid CMS model. You can change and extend it according to your needs, for example add new fields or restructure it. You can edit this file by cloning this repository and update it with your local editor and push it back into this Git repository. ",
-  "custom-field": {
-    ":description": "This example text is used as a description.",
-    ":type": "line"
-  },
-  "custom-object": {
-    "custom-line": {
-      ":type": "line"
-    },
-    "custom-text": {
-      ":type": "text"
-    }
-  },
-  "custom-list": {
+  ":name": "Honlap",
+  ":description": "Itt szerkesztheted azokat az elemeket amik megjelennek a honlapon.",
+  "service": {
+    ":description": "Szolgáltatásokhoz tartozó adatok. Ez jelenik meg például a főoldalon, de a szolgáltatások oldalon is megjelennek. Te választhatod ki mi melyik részen legyen.",
     ":items": {
-      "custom-list-item": {
-        ":type": "line"
+      "title": {
+        ":type": "line",
+        ":description": "A szolgáltatás címe, ami megjelenik a szövegtörzs felett."
+      },
+      "body":  {
+        ":type": "text",
+        ":description": "Ez lesz maga a szövegtörzs.",
+        ":richtext": true
+      },
+      "buttonText": {
+        ":type": "line",
+        ":description": "Ez a szöveg fog megjelenni a szövegtörzs alatti gombon."
+      },
+      "buttonHide": {
+        ":type": "line",
+        ":description": "Írj bele true-t, ha azt akarod hogy megjelenjen gomb a szövegtörzs alatt, false-t ha nem akarod hogy megjelenjen gomb. Tehát ide csak ezt a két értéket írhatod: true, false."
+      },
+      "img": {
+        ":type": "image"
       }
     }
   }

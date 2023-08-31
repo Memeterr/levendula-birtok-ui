@@ -7,8 +7,23 @@ import "swiper/css";
 import "swiper/css/navigation";
 import ProductCarousel from "../components/ProductCarousel";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
+import { createBucketClient } from "@cosmicjs/sdk";
 
 export default function Home() {
+  const cosmic = createBucketClient({
+    bucketSlug: "szarvasi-levendula-birtok-production",
+    readKey: "IuzQI8kOj9IGAfa52hu5gTR5qczFtg975eL1wYFcfHrFVzu6kx",
+  });
+
+  async function test() {
+    return cosmic.objects.findOne({
+      type: "services",
+      slug: "teszt-title",
+    });
+  }
+
+  //test().then((item) => console.log(item));
+
   const services = [
     {
       id: 0,

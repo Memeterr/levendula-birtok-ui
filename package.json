@@ -9,6 +9,7 @@
     "node": ">=20 <21"
   },
   "dependencies": {
+    "@cosmicjs/sdk": "^1.0.9",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
     "@googlemaps/js-api-loader": "^1.16.2",
