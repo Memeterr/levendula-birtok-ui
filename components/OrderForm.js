@@ -1,7 +1,5 @@
 import Typography from "@mui/material/Typography";
 import {
-  Checkbox,
-  FormControlLabel,
   Grid,
   Table,
   TableBody,
@@ -9,13 +7,10 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  TextField,
 } from "@mui/material";
-import Button from "@mui/material/Button";
-import SendIcon from "@mui/icons-material/Send";
 import * as React from "react";
-import Box from "@mui/material/Box";
 import { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
 import {
   canBuyMore,
   decreaseItemQuantityInCart,
@@ -28,14 +23,20 @@ import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
 import RemoveCircleOutlineRoundedIcon from "@mui/icons-material/RemoveCircleOutlineRounded";
+import HorizontalLinearStepper from "./Stepper";
+import GoogleMap from "./GoogleMap";
 
-export default function OrderForm({ instructions, products }) {
+export default function OrderForm({ instructions, products, carriers }) {
   const [cartItems, setCartItems] = useState(null);
   const [isAllowedToOrder, setIsAllowedToOrder] = useState(false);
   const [cartPriceSum, setCartPriceSum] = useState(0);
+  const [isShippingChanged, setIsShippingChanged] = useState(false);
+  const [shippingPrice, setShippingPrice] = useState(
+    carriers.find((item) => item.value === "mpl").price, //TODO error handling
+  );
 
   function findItemInCart(item) {
-    return products.find((element) => element.id === item.id);
+    return products.find((element, index) => element.id === item.id);
   }
 
   useEffect(() => {
@@ -152,6 +153,7 @@ export default function OrderForm({ instructions, products }) {
                             component="img"
                             width={"60px"}
                             src={item.imgUrl}
+                            alt={item.name}
                             sx={{ mr: { xs: 0, sm: 1 } }}
                           />
                           <Typography>{item.name}</Typography>
@@ -216,16 +218,30 @@ export default function OrderForm({ instructions, products }) {
                   <TableRow>
                     <TableCell colSpan={3} rowSpan={1} />
                     <TableCell align="right">
-                      <Typography>Végösszeg*: {cartPriceSum} Ft</Typography>
+                      <Typography>
+                        Szállítási költség*: {shippingPrice} Ft
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="right"></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={3} rowSpan={1} />
+                    <TableCell align="right">
+                      <Typography>
+                        Végösszeg: {cartPriceSum + shippingPrice} Ft
+                      </Typography>
                     </TableCell>
                     <TableCell align="right"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
-              <Typography variant={"body2"}>
-                *A feltüntetett végösszeg csak egy becsült összeg, ami nem
-                tartalmazza a szállítási költséget.
-              </Typography>
+              {!isShippingChanged ? (
+                <Typography variant={"body2"}>
+                  *A feltüntetett szállítási költség MPL Postapont esetén
+                  értendő. Más szállítási lehetőség választható rendelés
+                  leadásakor.
+                </Typography>
+              ) : null}
             </TableContainer>
           )}
         </Box>
@@ -245,9 +261,9 @@ export default function OrderForm({ instructions, products }) {
           md={5}
           direction={"column"}
           alignItems={"center"}
-          justifyContent={"center"}
           sx={{
-            height: "900px",
+            height: "auto",
+            minHeight: { md: "971px" },
             border: "2px solid",
             borderRadius: "20px",
             borderColor: "primary.light",
@@ -259,66 +275,24 @@ export default function OrderForm({ instructions, products }) {
             item
             direction={"column"}
             alignItems={"center"}
-            justifyContent={"center"}
             sx={{
-              padding: 7,
+              pl: 7,
+              pr: 7,
             }}
           >
-            <Typography variant={"h4"}>Rendelés leadása</Typography>
-            <TextField
-              fullWidth
-              required
-              margin="normal"
-              id="name"
-              label="Név / Cégnév"
-            />
-            <TextField
-              required
-              fullWidth
-              margin="normal"
-              id="email"
-              label="Email cím"
-            />
-            <TextField
-              fullWidth
-              required
-              margin="normal"
-              id="phone"
-              label="Telefonszám"
-            />
-            <TextField
-              fullWidth
-              margin="normal"
-              id="taxNumber"
-              label="Vállakozói adószám, ha van"
-            />
-            <TextField
-              fullWidth
-              required
-              margin="normal"
-              id="shippingAddress"
-              label="Szállítási cím"
-            />
-            <TextField
-              fullWidth
-              margin="normal"
-              id="BillingAddress"
-              label="Számlázási cím"
-            />
-            <FormControlLabel
-              required
-              control={<Checkbox />}
-              label="Elolvastam és elfogadom az Adatvédelmi irányelveket és az ÁSZF-et."
-            />
-            <Button
-              sx={{ mt: 2 }}
-              color="secondary"
-              variant="contained"
-              endIcon={<SendIcon />}
-              disabled={isAllowedToOrder}
+            <Typography
+              variant={"h4"}
+              sx={{ mb: 2, textAlign: "center", mt: 5 }}
             >
-              Elküldöm a megrendelésem
-            </Button>
+              Rendelés leadása
+            </Typography>
+
+            <HorizontalLinearStepper
+              setShippingPrice={setShippingPrice}
+              setIsShippingChanged={setIsShippingChanged}
+              isAllowedToOrder={isAllowedToOrder}
+              carriers={carriers}
+            />
           </Grid>
         </Grid>
         <Grid
@@ -328,7 +302,8 @@ export default function OrderForm({ instructions, products }) {
           md={5}
           direction={"column"}
           sx={{
-            height: "900px",
+            height: "auto",
+            minHeight: { md: "971px" },
             border: "2px solid",
             borderRadius: "20px",
             borderColor: "primary.light",
@@ -346,13 +321,35 @@ export default function OrderForm({ instructions, products }) {
           {instructions.map((instruction) => (
             <Box key={instruction.id} sx={{ mt: 3 }}>
               <Typography variant={"subtitle2"}>{instruction.step}</Typography>
-              <Typography>{instruction.text}</Typography>
+              <Typography
+                style={{
+                  whiteSpace: "pre-line",
+                  textJustify: "inter-word",
+                  textAlign: "justify",
+                }}
+              >
+                {instruction.text}
+              </Typography>
             </Box>
           ))}
-          <Typography sx={{ mt: 3, mb: 2 }}>
+          <Typography
+            style={{
+              whiteSpace: "pre-line",
+              textJustify: "inter-word",
+              textAlign: "justify",
+            }}
+            sx={{ mt: 3, mb: 2 }}
+          >
             Amennyiben személyesen szeretnéd átvenni a megrendelt termékeket
-            arra is van lehetőséged: Paste Google maps below..
+            arra is van lehetőséged:
           </Typography>
+          <Box sx={{ flex: 1 }}>
+            <GoogleMap
+              mapHeight={"100%"}
+              mapWidth={"100%"}
+              allowBackground={false}
+            />
+          </Box>
         </Grid>
       </Grid>
     </Grid>

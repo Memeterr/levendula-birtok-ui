@@ -2,8 +2,18 @@ import Layout from "../components/Layout";
 import Header from "../components/Header";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
+import { loadCMS } from "../lib/load-cms";
 
-export default function Gallery() {
+export async function getStaticProps() {
+  const cmsData = await loadCMS();
+  return {
+    props: {
+      cmsData,
+    },
+  };
+}
+
+export default function Gallery({ cmsData }) {
   return (
     <Layout>
       <Header title={"Galéria"} />

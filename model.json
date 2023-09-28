@@ -21,6 +21,10 @@
         ":type": "line",
         ":description": "Írj bele true-t, ha azt akarod hogy megjelenjen gomb a szövegtörzs alatt, false-t ha nem akarod hogy megjelenjen gomb. Tehát ide csak ezt a két értéket írhatod: true, false."
       },
+      "appearOnMainPage": {
+        ":type": "line",
+        ":description": "Ha true, akkor a főoldalon jelenik meg | Ha false, akkor pedig a szolgáltatások oldalon."
+      },
       "img": {
         ":type": "image"
       }

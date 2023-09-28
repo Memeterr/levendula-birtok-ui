@@ -12,8 +12,7 @@ export default function Layout(props) {
   return (
     <ThemeProvider theme={defaultTheme}>
       <Head>
-        <title>Levendula Birtok</title>
-        <link rel="icon" href="/favicon.ico" />
+        <title>Szarvasi Levendula Birtok</title>
       </Head>
       <main>
         <ResponsiveAppBar />

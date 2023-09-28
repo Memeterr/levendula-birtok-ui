@@ -7,7 +7,7 @@ export function addToCart(product) {
     price: product.price,
     quantityInCart: 1,
     priceSum: product.price,
-    imgUrl: product.imgUrl,
+    imgUrl: product.img,
   };
   if (localStorage.getItem(storageKey) === null) {
     localStorage.setItem(storageKey, JSON.stringify([newProduct]));
@@ -108,6 +108,10 @@ export function getCartProductPriceSum() {
         .map((item) => item.priceSum)
         .reduce((partialSum, a) => partialSum + a, 0)
     : 0;
+}
+
+export function clearCart() {
+  localStorage.setItem(storageKey, JSON.stringify([]));
 }
 
 export function getCartProductDetails() {

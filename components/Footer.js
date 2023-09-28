@@ -61,7 +61,7 @@ function Footer() {
               mb: 3,
               mt: 3,
             }}
-            alt="The house from the offer."
+            alt="Szarvasi Levendula Birtok logo"
             src="./logo.png"
           />
         </Grid>
@@ -83,6 +83,19 @@ function Footer() {
                 href="https://www.instagram.com/korbelyflora_photos/"
               >
                 <InstagramIcon
+                  sx={{ ml: 1, color: "secondary.dark" }}
+                  style={{ cursor: "pointer" }}
+                />
+              </a>
+            </Box>
+            <Box sx={{ mt: 1, display: "flex", alignItems: "center" }}>
+              <Typography>Babák Zoltán</Typography>
+              <a
+                rel="noopener noreferrer"
+                target="_blank"
+                href="https://www.facebook.com/babakzoltan"
+              >
+                <FacebookRoundedIcon
                   sx={{ ml: 1, color: "secondary.dark" }}
                   style={{ cursor: "pointer" }}
                 />
@@ -135,7 +148,7 @@ function Footer() {
                 mb: 3,
                 mt: 3,
               }}
-              alt="The house from the offer."
+              alt="Szarvasi Levendula Birtok logo"
               src="./logo.png"
             />
           </Grid>

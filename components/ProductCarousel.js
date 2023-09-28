@@ -8,6 +8,7 @@ import { CardMedia, Grid } from "@mui/material";
 import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
+import CircularProgress from "@mui/material/CircularProgress";
 
 export default function ProductCarousel({ products }) {
   return (
@@ -25,11 +26,11 @@ export default function ProductCarousel({ products }) {
           position: "relative",
           width: "100%",
           height: {
-            xs: "510px",
-            sm: "540px",
-            md: "550px",
-            lg: "550px",
-            xl: "550px",
+            xs: "620px",
+            sm: "570px",
+            md: "600px",
+            lg: "600px",
+            xl: "610px",
           },
           backgroundColor: "primary.light",
           mt: { xs: 5, sm: 5, md: 10, lg: 10, xl: 10 },
@@ -53,99 +54,123 @@ export default function ProductCarousel({ products }) {
           </Typography>
         </Divider>
 
-        <Box
-          sx={{
-            mt: 5,
-            position: "relative",
-            zIndex: 200,
-          }}
-        >
-          <Swiper
-            modules={[Navigation, Pagination]}
-            navigation
-            spaceBetween={10}
-            pagination={{ clickable: true }}
-            scrollbar={{ draggable: true }}
-            breakpoints={{
-              1536: {
-                slidesPerView: 3,
-                spaceBetween: 40,
-              },
-              1024: {
-                slidesPerView: 2,
-                spaceBetween: 30,
-              },
-              640: {
-                slidesPerView: 1,
-                spaceBetween: 20,
-              },
-              320: {
-                slidesPerView: 1,
-                spaceBetween: 10,
-              },
+        {typeof products !== "undefined" && products.length > 0 ? (
+          <Box
+            sx={{
+              mt: 5,
+              position: "relative",
+              zIndex: 200,
             }}
-            loop={true}
           >
-            {products.map((product) => (
-              <SwiperSlide
-                key={product.id}
-                className={styles.customSwiperSlide}
-              >
-                <Grid
-                  container
-                  sx={{
-                    display: "flex",
-                    direction: "column",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Box
-                    component="img"
-                    height="300px"
-                    width="400px"
-                    borderRadius={"20px"}
-                    src={product.path}
+            <Swiper
+              modules={[Navigation, Pagination]}
+              navigation
+              spaceBetween={10}
+              pagination={{ clickable: true }}
+              scrollbar={{ draggable: true }}
+              breakpoints={{
+                1536: {
+                  slidesPerView: 3,
+                  spaceBetween: 40,
+                },
+                1024: {
+                  slidesPerView: 2,
+                  spaceBetween: 30,
+                },
+                640: {
+                  slidesPerView: 1,
+                  spaceBetween: 20,
+                },
+                320: {
+                  slidesPerView: 1,
+                  spaceBetween: 10,
+                },
+              }}
+              loop={true}
+            >
+              {products.map((product, index) => (
+                <SwiperSlide key={index} className={styles.customSwiperSlide}>
+                  <Grid
+                    container
                     sx={{
-                      objectFit: "cover",
-                    }}
-                  />
-                  <Typography
-                    variant="subtitle2"
-                    sx={{
-                      pt: 1,
                       display: "flex",
+                      direction: "column",
                       justifyContent: "center",
-                      width: "100%",
-                      color: "white",
                     }}
                   >
-                    {product.name}
-                  </Typography>
-                  <Box
-                    width={"100%"}
-                    display={"flex"}
-                    justifyContent={"center"}
-                    sx={{ pt: 2 }}
-                  >
-                    <Button
-                      color="info"
-                      variant="contained"
-                      endIcon={<LaunchIcon />}
+                    <Box
+                      component="img"
+                      height="300px"
+                      width="400px"
+                      borderRadius={"20px"}
+                      src={product.img}
+                      alt={product.name}
+                      sx={{
+                        objectFit: "cover",
+                      }}
+                    />
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        pt: 1,
+                        display: "flex",
+                        justifyContent: "center",
+                        width: "100%",
+                        color: "white",
+                      }}
                     >
-                      Részletek
-                    </Button>
-                  </Box>
-                </Grid>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </Box>
+                      {product.name}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        pt: 1,
+                        pl: 5,
+                        pr: 5,
+                        display: "flex",
+                        justifyContent: "center",
+                        width: "100%",
+                        color: "white",
+                        textAlign: "center",
+                      }}
+                    >
+                      {product.shortDescription}
+                    </Typography>
+                  </Grid>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+            <Box
+              width={"100%"}
+              display={"flex"}
+              justifyContent={"center"}
+              sx={{ pt: 2 }}
+            >
+              <Button color="info" variant="contained" endIcon={<LaunchIcon />}>
+                Rendelnék
+              </Button>
+            </Box>
+          </Box>
+        ) : (
+          <Box
+            width={"100%"}
+            height={"100%"}
+            sx={{
+              zIndex: 200,
+              position: "absolute",
+              top: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <CircularProgress color={"secondary"} sx={{ zIndex: 200 }} />
+          </Box>
+        )}
 
         <CardMedia
           component="img"
-          alt="Contemplative Reptile"
+          alt="Termék léptető háttér"
           image="./20210629-DSC_6674.jpg"
-          title="Contemplative Reptile"
           sx={{
             position: "absolute",
             zIndex: 50,

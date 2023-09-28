@@ -2,27 +2,10 @@ import { Grid } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
+import CircularProgress from "@mui/material/CircularProgress";
 import * as React from "react";
 
-export default function Articles() {
-  const articles = [
-    {
-      id: 0,
-      title: "A levendula sztori...",
-      link: "https://gyakorloovi-suli.hu/2022/07/08/a-levendula-sztori/",
-    },
-    {
-      id: 1,
-      title: "Virágzik a szarvasi levendulamező, tessék menni szedni!",
-      link: "https://www.newjsag.hu/2021/06/29/viragzik-a-szarvasi-levendulamezo-tessek-menni-szedni/",
-    },
-    {
-      id: 2,
-      title: "Beszélgetés Pártai Luciával",
-      link: "https://www.youtube.com/watch?v=eFK7jC_qhqQ",
-    },
-  ];
-
+export default function Articles({ articles }) {
   function determineEven(key) {
     return key % 2 === 0;
   }
@@ -51,90 +34,97 @@ export default function Articles() {
         height: "auto",
       }}
     >
-      {articles.map((article) => (
-        <Grid
-          key={article.id}
-          container
-          item
-          xs={5}
-          lg={3}
-          direction={"column"}
-          justifyContent={"space-around"}
-          alignItems={"center"}
-          sx={{
-            position: "relative",
-            minHeight: {
-              xs: "200px",
-              sm: "200px",
-              md: "200px",
-              lg: "200px",
-              xl: "200px",
-            },
-            border: "2px solid",
-            borderColor: "primary.light",
-            mt: {
-              xs: determineOdd(article.id) ? 5 : 0,
-              sm: determineOdd(article.id) ? 5 : 0,
-              md: 0,
-              lg: 0,
-              xl: 0,
-            },
-            mb: {
-              xs: determineOdd(article.id) ? 5 : 0,
-              sm: determineOdd(article.id) ? 5 : 0,
-              md: 10,
-              lg: 10,
-              xl: 10,
-            },
-            mr: {
-              xs: 0,
-              sm: 0,
-              md: determineEven(article.id) ? 5 : 0,
-              lg: determineEven(article.id) ? 5 : 0,
-              xl: determineEven(article.id) ? 5 : 0,
-            },
-            ml: {
-              xs: 0,
-              sm: 0,
-              md: determineEven(article.id) ? 5 : 0,
-              lg: determineEven(article.id) ? 5 : 0,
-              xl: determineEven(article.id) ? 5 : 0,
-            },
-          }}
-        >
+      {typeof articles !== "undefined" && articles.length > 0 ? (
+        articles.map((article, index) => (
           <Grid
-            item
+            key={index}
             container
-            xs={6}
-            direction={"row"}
-            justifyContent={"center"}
-            alignItems={"center"}
-          >
-            <Typography sx={{ zIndex: 30, textAlign: "center", pl: 1, pr: 1 }}>
-              {article.title}
-            </Typography>
-          </Grid>
-          <Grid
             item
-            container
-            xs={6}
-            direction={"row"}
-            justifyContent={"center"}
+            xs={5}
+            lg={3}
+            direction={"column"}
+            justifyContent={"space-around"}
             alignItems={"center"}
+            sx={{
+              position: "relative",
+              minHeight: {
+                xs: "200px",
+                sm: "200px",
+                md: "200px",
+                lg: "200px",
+                xl: "200px",
+              },
+              border: "2px solid",
+              borderColor: "primary.light",
+              backgroundColor: "#efe9f5",
+              mt: {
+                xs: determineOdd(index) ? 5 : 0,
+                sm: determineOdd(index) ? 5 : 0,
+                md: 0,
+                lg: 0,
+                xl: 0,
+              },
+              mb: {
+                xs: determineOdd(index) ? 5 : 0,
+                sm: determineOdd(index) ? 5 : 0,
+                md: 10,
+                lg: 10,
+                xl: 10,
+              },
+              mr: {
+                xs: 0,
+                sm: 0,
+                md: determineEven(index) ? 5 : 0,
+                lg: determineEven(index) ? 5 : 0,
+                xl: determineEven(index) ? 5 : 0,
+              },
+              ml: {
+                xs: 0,
+                sm: 0,
+                md: determineEven(index) ? 5 : 0,
+                lg: determineEven(index) ? 5 : 0,
+                xl: determineEven(index) ? 5 : 0,
+              },
+            }}
           >
-            <Button
-              rel="noopener noreferrer"
-              target="_blank"
-              href={article.link}
-              color="info"
-              variant="contained"
-              endIcon={<LaunchIcon />}
+            <Grid
+              item
+              container
+              xs={6}
+              direction={"row"}
+              justifyContent={"center"}
+              alignItems={"center"}
             >
-              Megnézem
-            </Button>
+              <Typography
+                sx={{ zIndex: 30, textAlign: "center", pl: 1, pr: 1 }}
+              >
+                {article.title}
+              </Typography>
+            </Grid>
+            <Grid
+              item
+              container
+              xs={6}
+              direction={"row"}
+              justifyContent={"center"}
+              alignItems={"center"}
+            >
+              <Button
+                rel="noopener noreferrer"
+                target="_blank"
+                href={article.link}
+                color="info"
+                variant="contained"
+                endIcon={<LaunchIcon />}
+              >
+                Megnézem
+              </Button>
+            </Grid>
           </Grid>
-        </Grid>
-      ))}
+        ))
+      ) : (
+        <CircularProgress sx={{ mb: 5 }} />
+      )}
     </Grid>
   );
 }

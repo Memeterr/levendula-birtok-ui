@@ -26,7 +26,7 @@ export default function Header({ title }) {
             zIndex: 200,
             justifyContent: "center",
             display: "flex",
-            typography: { xs: "h2", sm: "h2", md: "h2", lg: "h2", xl: "h2" },
+            typography: { xs: "h1", sm: "h1", md: "h1", lg: "h1", xl: "h1" },
             pl: 5,
             pr: 5,
 
@@ -50,6 +50,7 @@ export default function Header({ title }) {
           height="100%"
           width="100%"
           src="./01.jpg"
+          alt={"Fejléc"}
           sx={{
             objectFit: "cover",
           }}

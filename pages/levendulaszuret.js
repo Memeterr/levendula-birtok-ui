@@ -6,23 +6,70 @@ import HarvestInfos from "../components/HarvestInfos";
 import Divider from "@mui/material/Divider";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
 
-function determineNextHarvestTime() {
-  // current month is 5 (june) or 6 (july)
-  const currentMonth = new Date().getMonth();
-  if (currentMonth <= 4) {
-    return `Legközelebb ${new Date().getFullYear()}. júniusban újra indul a LEVENDULASZÜRET!`;
-  } else if (currentMonth >= 7) {
-    return `Legközelebb ${
-      new Date().getFullYear() + 1
-    }. júniusban újra indul a LEVENDULASZÜRET!`;
+export function getStaticProps() {
+  function determineNextHarvestTime() {
+    // current month is 5 (june) or 6 (july)
+    const currentMonth = new Date().getMonth();
+    if (currentMonth <= 4) {
+      return `Legközelebb ${new Date().getFullYear()}. júniusban újra indul a LEVENDULASZÜRET!`;
+    } else if (currentMonth >= 7) {
+      return `Legközelebb ${
+        new Date().getFullYear() + 1
+      }. júniusban újra indul a LEVENDULASZÜRET!`;
+    }
+    return null;
   }
-  return null;
+  const harvestTime = determineNextHarvestTime();
+  return {
+    props: {
+      harvestTime,
+    },
+  };
 }
 
-export default function LavenderHarvest() {
+export default function LavenderHarvest({ harvestTime }) {
+  const harvestInfos = [
+    {
+      id: 0,
+      title: "Szeretettel várlak",
+      description:
+        "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várom. Nyitvatartás: 2024-ben újra!",
+      imgPath: "./csoportos.jpg",
+    },
+    {
+      id: 1,
+      title: "Szedési szabályok",
+      description:
+        "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: kicsi - 500 Ft, közepes - 1.000 Ft, nagy - 2.000 Ft.",
+      imgPath: "./06.jpg",
+    },
+    {
+      id: 2,
+      title: "Mire figyelj még",
+      description:
+        "A virág kizárólag éles ollóval vagy metszőollóval szedhető, amit lehetőség szerint mindenki hozzon magával. Kölcsönzésére limitáltan van lehetőség. Napsütés elleni védelemről gondoskodj! Rossz idő esetén a változás jogát fenntartjuk!",
+      imgPath: "./pruning-shear-for-lavender.jpg",
+    },
+    {
+      id: 3,
+      title: "Kézműves termékek vásárlása",
+      description:
+        "Saját készítésű levendulás kézműves termékek - illatpárnák, illatkő, hűtőmágnes, levendulával töltött állatfigurák stb. - mellett fantasztikusan finom levendulaszörp és hűsítő levendulás limonádéval is várlak.",
+      imgPath: "./kezmuves-termekek.jpg",
+    },
+    {
+      id: 4,
+      title: "Fotózási lehetőség a levendulásban",
+      description:
+        "Levendulásunk területén mobilos fényképezésre van lehetőséged az aratáskor. Profi fotózásra 7500 Ft.- a helyszín díja.",
+      imgPath: "./IMG_5169.jpg",
+    },
+  ];
+
   return (
     <Layout>
       <Header title={"Levendulaszüret"} />
+      <div id={"szuret"}></div>
 
       <Typography
         variant="h2"
@@ -43,10 +90,10 @@ export default function LavenderHarvest() {
           mb: { xs: 0, sm: 0, md: 0, lg: 5, xl: 5 },
         }}
       >
-        {determineNextHarvestTime()}
+        {harvestTime}
       </Typography>
 
-      <HarvestInfos />
+      <HarvestInfos harvestInfos={harvestInfos} />
 
       <Divider
         sx={{

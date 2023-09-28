@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
+import SpinnerWithText from "./SpinnerWithText";
 
 export default function Services({ services, mb, mt }) {
   function determineEven(key) {
@@ -22,120 +23,145 @@ export default function Services({ services, mb, mt }) {
       alignItems="center"
       sx={{ mb: mb, mt: mt }}
     >
-      {services.map((service) => (
-        <Grid
-          item
-          container
-          direction={{
-            xs: "column",
-            sm: "column",
-            md: determineEven(service.id) ? "row" : "row-reverse",
-            lg: determineEven(service.id) ? "row" : "row-reverse",
-            xl: determineEven(service.id) ? "row" : "row-reverse",
-          }}
-          key={service.id}
-          sx={{
-            mt: 5,
-            pl: {
-              xs: 1,
-              sm: 1,
-              md: 1,
-              lg: determineOdd(service.id) ? 20 : 15,
-              xl: determineOdd(service.id) ? 20 : 15,
-            },
-            pr: {
-              xs: 1,
-              sm: 1,
-              md: 1,
-              lg: determineEven(service.id) ? 20 : 15,
-              xl: determineEven(service.id) ? 20 : 15,
-            },
-          }}
-        >
+      {typeof services !== "undefined" && services.length > 0 ? (
+        services.map((service, index) => (
           <Grid
+            id={service.linkId}
             item
             container
-            xs={6}
-            direction="column"
-            justifyContent="center"
-            alignItems="center"
+            direction={{
+              xs: "column",
+              sm: "column",
+              md: determineEven(index) ? "row" : "row-reverse",
+              lg: determineEven(index) ? "row" : "row-reverse",
+              xl: determineEven(index) ? "row" : "row-reverse",
+            }}
+            key={index}
+            sx={{
+              mt: 5,
+              pl: {
+                xs: 1,
+                sm: 1,
+                md: 1,
+                lg: determineOdd(index) ? 20 : 15,
+                xl: determineOdd(index) ? 20 : 15,
+              },
+              pr: {
+                xs: 1,
+                sm: 1,
+                md: 1,
+                lg: determineEven(index) ? 20 : 15,
+                xl: determineEven(index) ? 20 : 15,
+              },
+            }}
           >
-            <Box
-              position="relative"
-              display="flex"
-              flexDirection="column"
+            <Grid
+              item
+              container
+              xs={6}
+              direction="column"
               justifyContent="center"
-              width={{ xs: "95%", sm: "95%", md: "80%", lg: "80%", xl: "80%" }}
-              height={{
-                xs: "300px",
-                sm: "300px",
-                md: "300px",
-                lg: "80%",
-                xl: "80%",
-              }}
-              sx={{
-                mb: { xs: 5, sm: 5, md: 0, lg: 0, xl: 0 },
-              }}
+              alignItems="center"
+              sx={{ display: "relative", height: "auto" }}
             >
-              <Typography
-                variant="subtitle1"
-                textAlign="center"
+              <Box
+                id={"serviceBody"}
+                position="relative"
+                display="flex"
+                flexDirection="column"
+                justifyContent="space-evenly"
+                width={{
+                  xs: "95%",
+                  sm: "95%",
+                  md: "80%",
+                  lg: "80%",
+                  xl: "80%",
+                }}
+                height={"100%"}
+                sx={{
+                  mb: { xs: 5, sm: 5, md: 0, lg: 0, xl: 0 },
+                }}
+              >
+                <Typography variant="subtitle1" textAlign="center" width="100%">
+                  {service.title}
+                </Typography>
+                <Typography
+                  component={"div"}
+                  variant="body1"
+                  textAlign="left"
+                  style={{
+                    whiteSpace: "pre-line",
+                  }}
+                >
+                  {service.body}
+                  {/*<div dangerouslySetInnerHTML={{ __html: service.body.html }} />*/}
+                </Typography>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Button
+                    sx={{
+                      display: service.buttonHide ? "none" : "flex",
+                      width: "fit-content",
+                      mt: { xs: 2, md: 0 },
+                    }}
+                    href={service.buttonLink}
+                    color="secondary"
+                    variant="contained"
+                    endIcon={<LaunchIcon />}
+                  >
+                    {service.buttonText}
+                  </Button>
+                  {service.title === "Termékek vásárlása" ? (
+                    <Button
+                      sx={{
+                        display: service.buttonHide ? "none" : "flex",
+                        width: { xs: "200px", md: "fit-content" },
+                        mt: { xs: 2, md: 0 },
+                      }}
+                      href={service.buttonLinkSecondary}
+                      color="secondary"
+                      variant="contained"
+                      endIcon={<LaunchIcon />}
+                    >
+                      Egyedi terméket szeretnék!
+                    </Button>
+                  ) : null}
+                </Box>
+              </Box>
+            </Grid>
+            <Grid
+              item
+              container
+              xs={6}
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+            >
+              <Box
+                top="0"
+                left="0"
+                component="img"
+                height="100%"
                 width="100%"
+                src={service.imgPath}
+                alt={service.title}
+                maxHeight={"430px"}
                 sx={{
-                  position: "absolute",
-                  top: 0,
-                  mt: 3,
+                  borderRadius: "10px",
+                  objectFit: "cover",
                 }}
-              >
-                {service.title}
-              </Typography>
-              <Typography
-                variant="body1"
-                textAlign="left"
-                style={{
-                  whiteSpace: "pre-line",
-                }}
-              >
-                {service.body}
-              </Typography>
-              <Button
-                sx={{
-                  position: "absolute",
-                  bottom: 0, //{ xs: 2, sm: 2, md: 5, lg: 0, xl: 0 },
-                  display: service.buttonHidden ? "none" : "flex",
-                }}
-                color="secondary"
-                variant="contained"
-                endIcon={<LaunchIcon />}
-              >
-                {service.buttonText}
-              </Button>
-            </Box>
+              />
+            </Grid>
           </Grid>
-          <Grid
-            item
-            container
-            xs={6}
-            direction="row"
-            justifyContent="center"
-            alignItems="center"
-          >
-            <Box
-              top="0"
-              left="0"
-              component="img"
-              height="100%"
-              width="100%"
-              src={service.imgPath}
-              maxHeight={"430px"}
-              sx={{
-                borderRadius: "10px",
-                objectFit: "cover",
-              }}
-            />
-          </Grid>
-        </Grid>
-      ))}
+        ))
+      ) : (
+        <SpinnerWithText />
+      )}
     </Grid>
   );
 }

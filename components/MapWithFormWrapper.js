@@ -48,7 +48,11 @@ export default function MapWithFormWrapper({ columnReverse = false }) {
           alignItems: "center",
         }}
       >
-        <GoogleMap mapWidth={500} mapHeight={350} />
+        <GoogleMap
+          mapWidth={"500px"}
+          mapHeight={"350px"}
+          allowBackground={true}
+        />
       </Grid>
     </Grid>
   );

@@ -1,9 +1,9 @@
-import { CardContent, Tab, Tabs } from "@mui/material";
+import { Tab, Tabs } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { useState } from "react";
 import * as React from "react";
+import { useState } from "react";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -59,7 +59,7 @@ export default function ProductDetailTabs({ product }) {
           variant="body2"
           color="text.secondary"
         >
-          {product.longDescription}
+          {product.longDescription.html}
         </Typography>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
@@ -68,7 +68,7 @@ export default function ProductDetailTabs({ product }) {
           variant="body2"
           color="text.secondary"
         >
-          {product.useCases}
+          {product.useCases.html}
         </Typography>
       </CustomTabPanel>
     </Box>

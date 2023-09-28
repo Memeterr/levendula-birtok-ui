@@ -15,6 +15,7 @@ export default function HeaderDivider() {
           zIndex: 300,
         }}
         src="./wavesNegative2.svg"
+        alt={"Waves under header"}
       />
       <Box
         component="img"
@@ -28,6 +29,7 @@ export default function HeaderDivider() {
           zIndex: 300,
         }}
         src="./wavesNegative.svg"
+        alt={"Waves under header"}
       />
       <Box
         component="img"
@@ -42,6 +44,7 @@ export default function HeaderDivider() {
           zIndex: 300,
         }}
         src="./waves.svg"
+        alt={"Waves under header"}
       />
       <Box
         component="img"
@@ -56,6 +59,7 @@ export default function HeaderDivider() {
           zIndex: 300,
         }}
         src="./waves2.svg"
+        alt={"Waves under header"}
       />
     </div>
   );

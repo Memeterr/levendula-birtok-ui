@@ -9,31 +9,35 @@ export default function ServicesPage() {
   const services = [
     {
       id: 0,
+      linkId: "levendulaszuret",
       title: '"Szedd magad" levendulaszüret',
       body:
         "Évente egyszer két hónapig van lehetőség a szüretre. Legközelebb: $date$\n" +
         "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: x Ft.\n" +
         "Külön oldalon tudsz tájékozódni a részletekről.",
       buttonText: "Megnézem a részleteket",
-      buttonHidden: false,
+      buttonLink: "/levendulaszuret",
+      buttonHide: false,
       imgPath: "./szedes2.jpg",
     },
     {
       id: 1,
+      linkId: "egyedi",
       title: "Egyedi megrendelések",
       body: "Egyedi ajándékok, ajándékcsomagok elkészítését is szívesen vállalom. Keress bizalommal.",
       buttonText: "Érdekel",
-      buttonHidden: true,
+      buttonHide: true,
       imgPath: "./eskuvoi-ajandek.jpg",
     },
     {
       id: 2,
       title: "Családi napok",
+      linkId: "csaladinap",
       body:
         "Ugrálóvárral, kézművesz foglalkozással, óriás játékokkal, arcfestéssel várunk mindenkit szeretettel.\n" +
         "Részletekért és hogy ne maradj le a naprakész információkról kövess minket facebook-on.",
       buttonText: "Érdekel",
-      buttonHidden: true,
+      buttonHide: true,
       imgPath: "./csaladi.jpg",
     },
   ];

@@ -1,15 +1,37 @@
 import React from "react";
-import Document, { Html, Head, Main, NextScript } from "next/document";
+import Document, { Head, Html, Main, NextScript } from "next/document";
 import { ServerStyleSheets } from "@mui/styles";
 import theme from "../utils/const";
 
 export default class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
+      <Html lang="hu">
         <Head>
+          <link rel="icon" href="/favicon.ico" />
+          <link rel="apple-touch-icon" href="/favicon.ico" />
           {/* Not exactly required, but this is the PWA primary color */}
           <meta name="theme-color" content={theme.palette.primary.main} />
+          <meta charSet="utf-8" />
+          <meta
+            name="keywords"
+            content="levendula,Levendula,szarvas,Szarvasi,szarvasi,birtok,Birtok,szarvasilevendulabirtok,Levendula Birtok,Levendulaszüret"
+          />
+          <meta name="author" content="Demeter Ádám" />
+          <meta
+            name="description"
+            content="A Szarvasi Levendula Birtok egy családi vállalkozás, aminek a célja, hogy a lehető legtöbb emberhez eljusson a levendula jótékony hatása."
+          />
+          <meta name="twitter:title" content="Szarvasi Levendula Birtok" />
+          <meta
+            property="og:image"
+            content="https://media.graphassets.com/koe0U9hT2KJ2UJTXg8gg"
+          />
+          <meta
+            property="og:description"
+            content="A Szarvasi Levendula Birtok egy családi vállalkozás, aminek a célja, hogy a lehető legtöbb emberhez eljusson a levendula jótékony hatása."
+          />
+          <meta property="og:title" content="Szarvasi Levendula Birtok" />
         </Head>
         <body>
           <Main />

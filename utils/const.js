@@ -1,6 +1,9 @@
 import { createTheme } from "@mui/material/styles";
 import { responsiveFontSizes } from "@mui/material";
 
+//export const BASE_URL = "http://localhost:8080";
+export const BASE_URL = "http://132.145.225.91:8080";
+
 export let defaultTheme = createTheme({
   palette: {
     primary: {
@@ -29,8 +32,13 @@ export let defaultTheme = createTheme({
     },
   },
   typography: {
+    h1: {
+      fontFamily: "Oranienbaum",
+      fontSize: "4rem",
+    },
     h2: {
       fontFamily: "Oranienbaum",
+      fontSize: "3.2rem",
     },
     h3: {
       fontFamily: "Oranienbaum",
