@@ -58,8 +58,9 @@ export default function ProductDetailTabs({ product }) {
           style={{ whiteSpace: "pre-line" }}
           variant="body2"
           color="text.secondary"
+          dangerouslySetInnerHTML={{ __html: product.longDescription.html }}
         >
-          {product.longDescription.html}
+          {/*{product.longDescription.html}*/}
         </Typography>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
@@ -67,8 +68,9 @@ export default function ProductDetailTabs({ product }) {
           style={{ whiteSpace: "pre-line" }}
           variant="body2"
           color="text.secondary"
+          dangerouslySetInnerHTML={{ __html: product.useCases.html }}
         >
-          {product.useCases.html}
+          {/*{product.useCases.html}*/}
         </Typography>
       </CustomTabPanel>
     </Box>

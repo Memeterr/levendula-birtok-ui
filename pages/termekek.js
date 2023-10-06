@@ -89,7 +89,7 @@ export default function Products({ productsToDisplay, carriers }) {
     {
       id: 3,
       step: "4. Lépés",
-      text: "Az összeg beérkezése után feladom részedre a csomagot, amit a FOXPOST/MPL szállít. Díja: 5kg-ig: 1499 Ft",
+      text: "Az összeg beérkezése után feladom részedre a csomagot, amit az általad kiválaszott módon juttatok el hozzád.",
     },
   ];
 

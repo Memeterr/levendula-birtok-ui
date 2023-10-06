@@ -8,8 +8,21 @@ import Typography from "@mui/material/Typography";
 import Footer from "../components/Footer";
 import ProductAdminTableV2 from "../components/admin/ProductAdminTableV2";
 import Head from "next/head";
+import { loadProducts } from "../lib/load-cms";
 
-export default function AdminPage() {
+export async function getStaticProps() {
+  const products = await loadProducts().then((data) => {
+    return data;
+  });
+
+  return {
+    props: {
+      products,
+    },
+  };
+}
+
+export default function AdminPage({ products }) {
   return (
     <ThemeProvider theme={defaultTheme}>
       <Head>
@@ -19,11 +32,11 @@ export default function AdminPage() {
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Header title={"Admin felület"} />
-      <Box sx={{ mt: 5, mb: 20, textAlign: "center", mr: 35, ml: 35 }}>
+      <Box sx={{ mt: 5, mb: 20, textAlign: "center", mr: 14, ml: 14 }}>
         <Typography variant={"h2"} sx={{ mb: 5 }}>
           Termék információk
         </Typography>
-        <ProductAdminTableV2 />
+        <ProductAdminTableV2 products={products} />
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
           Rendelés információk
         </Typography>

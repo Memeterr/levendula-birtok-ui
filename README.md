@@ -7,6 +7,10 @@
 - ssh -i id_rsa opc@132.145.225.91
 
 ## TODO important:
+- add sidebar next to products where users could select between categories? (like at Telekom for example)
+  - better control the width of the upper paper element (not with margins, the same as the below grid)
+  - product card elevation on hover
+- [when in production] create new render app for testing (levendula-ui-lab), no need for a domain
 - ? cut some of the top part of from the header (so that it won't take up that much space)
 - create spinner for map (not sure if it's possible for iframe)
 - adjust navbar text on the right to be a little bigger on more towards the center

@@ -1,7 +1,18 @@
 import Typography from "@mui/material/Typography";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { Card, CardActions, CardContent, CardMedia, Grid } from "@mui/material";
+import {
+  Card,
+  CardActions,
+  CardContent,
+  CardMedia,
+  FormControl,
+  FormControlLabel,
+  Grid,
+  Select,
+  Switch,
+  ToggleButton,
+} from "@mui/material";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import {
@@ -13,15 +24,83 @@ import Flippy, { BackSide, FrontSide } from "react-flippy";
 import NoSSR from "./NoSSR";
 import ProductDetailTabs from "./ProductDetailTabs";
 import SpinnerWithText from "./SpinnerWithText";
+import Paper from "@mui/material/Paper";
+import MenuItem from "@mui/material/MenuItem";
+
+const productCategories = [
+  {
+    id: 0,
+    name: "SCENT_BAG",
+    isSelected: false,
+    displayName: "Illatzsák",
+  },
+  {
+    id: 1,
+    name: "EYE_PILLOW",
+    isSelected: false,
+    displayName: "Szempárna",
+  },
+  {
+    id: 2,
+    name: "SYRUP",
+    isSelected: false,
+    displayName: "Szörp",
+  },
+  // {
+  //   id: 3,
+  //   name: "HEALTH",
+  //   isSelected: false,
+  //   displayName: "Egészség",
+  // },
+  {
+    id: 4,
+    name: "OIL",
+    isSelected: false,
+    displayName: "Olaj",
+  },
+  {
+    id: 5,
+    name: "MAGNET",
+    isSelected: false,
+    displayName: "Mágnes",
+  },
+  {
+    id: 6,
+    name: "SALT_BAG",
+    isSelected: false,
+    displayName: "Sópárna",
+  },
+  {
+    id: 7,
+    name: "TEA",
+    isSelected: false,
+    displayName: "Tea",
+  },
+];
 
 export default function ProductDisplay({ products }) {
+  const [controlledProducts, setControlledProducts] = useState(products);
+
   const [cartItems, setCartItems] = useState(
     typeof window !== "undefined" ? getCartProductDetails() : null,
   );
   const [isFlippedArr, setIsFlippedArr] = useState(
-    products.map((p, index) => ({ id: p.id, isFlipped: false })),
+    controlledProducts.map((p, index) => ({ id: p.id, isFlipped: false })),
   );
   const [isFlipped, setIsFlipped] = useState(false);
+
+  const [switchInStock, setSwitchInStock] = React.useState(false);
+  const handleSwitchChange = (event) => {
+    setSwitchInStock(event.target.checked);
+  };
+
+  useEffect(() => {
+    if (switchInStock) {
+      setControlledProducts(products.filter((p) => p.quantity > 0));
+    } else {
+      setControlledProducts(products);
+    }
+  }, [switchInStock]);
 
   useEffect(() => {
     setIsFlippedArr(isFlippedArr);
@@ -41,192 +120,355 @@ export default function ProductDisplay({ products }) {
     <div>
       <Grid
         container
-        direction={"row"}
-        justifyContent={"center"}
-        alignItems={"center"}
-        rowSpacing={5}
+        item
+        direction={"column"}
         sx={{
-          mt: { xs: 5, sm: 10, md: 10, lg: 10, xl: 10 },
-          mb: 10,
-          pl: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
-          pr: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+          mt: { xs: 5, sm: 5, md: 10, lg: 10, xl: 10 },
         }}
       >
-        {typeof products !== "undefined" && products.length > 0 ? (
-          products.map((product) => (
-            <Grid
-              key={product.id}
-              container
-              item
-              lg={4}
-              md={6}
-              xs={12}
-              justifyContent={"center"}
-              alignItems={"center"}
+        <Grid
+          container
+          item
+          sx={{
+            pl: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+            pr: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+          }}
+        >
+          <Paper
+            // elevation={3}
+            sx={{
+              // ml: { xs: 0.5, sm: 5, md: 10, lg: 10, xl: 23 },
+              // mr: { xs: 0.5, sm: 5, md: 10, lg: 10, xl: 23 },
+              width: "100%",
+              overflow: "auto",
+              height: { sx: "80px", sm: "70px" },
+              backgroundColor: "#f1f3f5",
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              justifyContent: "space-between",
+              // boxShadow:
+              //   "0px 3px 1px -2px rgb(168,138,191),0px 2px 2px 0px rgb(168,138,191),0px 1px 1px 0px rgb(168,138,191)",
+              // boxShadow:
+              //   "0px 3px 1px -2px rgb(168,138,191),0px 2px 2px 0px rgb(168,138,191,0.9),0px 1px 5px 0px rgb(168,138,191,0.3)",
+              boxShadow:
+                "0px 3px 3px -2px rgba(168,138,191, 0.3), 0px 3px 3px -2px rgba(168,138,191, 0.8)",
+            }}
+          >
+            <FormControlLabel
+              sx={{ ml: { xs: 0.5, sm: 2 } }}
+              value="top"
+              control={
+                <Switch
+                  color="primary"
+                  checked={switchInStock}
+                  onChange={handleSwitchChange}
+                  inputProps={{ "aria-label": "controlled" }}
+                />
+              }
+              label="Csak készleten lévő elemek mutatása"
+              labelPlacement="end"
+            />
+            <Box
+              sx={{
+                display: "flex",
+              }}
             >
-              <NoSSR>
-                <Flippy
-                  flipOnHover={false} // default false
-                  flipOnClick={false} // default false
-                  isFlipped={
-                    isFlippedArr.find((element) => element.id === product.id)
-                      .isFlipped
-                  }
-                  flipDirection="vertical"
+              <Typography
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  ml: { xs: 2, sm: 0 },
+                }}
+              >
+                Rendezés:
+              </Typography>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <Select
+                    disableUnderline={true}
+                    labelId="demo-simple-select-standard-label"
+                    id="demo-simple-select-standard"
+                    value={10}
+                    // onChange={handleChange}
+                    label="Age"
+                  >
+                    <MenuItem value={10}>Legnépszerűbb</MenuItem>
+                    <MenuItem value={20}>Ár szerint növekvő</MenuItem>
+                    <MenuItem value={30}>Ár szerint csökkenő</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+            </Box>
+          </Paper>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              mt: 1,
+            }}
+          >
+            <Box sx={{ display: "flex", alignItems: "center", ml: 1, mr: 1 }}>
+              <Typography color={"text.secondary"}>
+                <strong>Szűrők:</strong>
+              </Typography>
+            </Box>
+            <Box>
+              {productCategories.map((category) => (
+                <ToggleButton
+                  sx={{ ml: 0.5 }}
+                  key={category.id}
+                  value={category.name}
+                  color={"primary"}
+                  selected={category.isSelected}
+                  // selected={selected}
+                  onChange={() => {
+                    // setSelected(!selected);
+                  }}
                 >
-                  <FrontSide style={{ padding: 0 }}>
-                    <Card sx={{ maxWidth: 345 }}>
-                      <CardMedia
-                        component="img"
-                        alt={product.name}
-                        height="140"
-                        image={product.img}
-                      />
-                      <CardContent>
-                        <Box
-                          display={"flex"}
-                          justifyContent={"space-between"}
-                          alignItems={"center"}
-                          sx={{ mb: 0, minHeight: 65 }}
-                        >
-                          <Typography
-                            gutterBottom
-                            variant="h5"
-                            component="div"
-                            sx={{ mb: 0 }}
-                          >
-                            {product.name}
-                          </Typography>
+                  <Typography variant={"body"}>
+                    {category.displayName}
+                  </Typography>
+                  {/*<CheckIcon />*/}
+                </ToggleButton>
+              ))}
+              <ToggleButton
+                sx={{ ml: 0.5 }}
+                key={"toggleAll"}
+                value="toggleall"
+                color={"primary"}
+                // selected={category.isSelected}
+                onChange={() => {
+                  // setSelected(!selected);
+                }}
+              >
+                <Box
+                  component="img"
+                  maxWidth={"30px"}
+                  maxHeight={"30px"}
+                  src="./toggle-all.png"
+                  alt={"ToggleAll"}
+                  sx={{
+                    mt: 0.3,
+                    mb: 0.3,
+                    width: "20px",
+                    height: "20px",
+                  }}
+                  style={{
+                    //TODO group toggles, only one is active at a time, when a category is toggled and clicked again, it should switch back to toggleAll
+                    filter:
+                      // "invert(74%) sepia(93%) saturate(986%) hue-rotate(200deg) brightness(80%) contrast(83%)",
+                      "invert(42%) sepia(5%) saturate(16%) hue-rotate(6deg) brightness(91%) contrast(86%)",
+                  }}
+                />
+              </ToggleButton>
+            </Box>
+          </Box>
+        </Grid>
+
+        <Grid
+          container
+          direction={"row"}
+          justifyContent={"center"}
+          alignItems={"center"}
+          rowSpacing={5}
+          sx={{
+            mt: { xs: 0, sm: 3, md: 3, lg: 3, xl: 3 },
+            mb: { xs: 5, sm: 10, md: 10, lg: 10, xl: 10 },
+            pl: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+            pr: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+          }}
+        >
+          {typeof controlledProducts !== "undefined" &&
+          controlledProducts.length > 0 ? (
+            controlledProducts.map((product) => (
+              <Grid
+                key={product.id}
+                container
+                item
+                lg={4}
+                md={6}
+                xs={12}
+                justifyContent={"center"}
+                alignItems={"center"}
+              >
+                <NoSSR>
+                  <Flippy
+                    flipOnHover={false} // default false
+                    flipOnClick={false} // default false
+                    isFlipped={
+                      isFlippedArr.find((element) => element.id === product.id)
+                        .isFlipped
+                    }
+                    flipDirection="vertical"
+                  >
+                    <FrontSide style={{ padding: 0 }}>
+                      <Card
+                        sx={{
+                          maxWidth: 345,
+                          ":hover": { boxShadow: 8 },
+                        }}
+                      >
+                        <CardMedia
+                          component="img"
+                          alt={product.name}
+                          height="140"
+                          image={product.img}
+                        />
+                        <CardContent>
                           <Box
                             display={"flex"}
-                            textAlign={"center"}
-                            justifyContent={"center"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            sx={{ mb: 0, minHeight: 65 }}
                           >
                             <Typography
-                              variant="body2"
-                              color="text.secondary"
-                              style={{ whiteSpace: "pre-line" }}
-                              sx={{ pr: 0.7 }}
+                              gutterBottom
+                              variant="h5"
+                              component="div"
+                              sx={{ mb: 0 }}
                             >
-                              {product.quantity > 0
-                                ? `Készleten\n (${product.quantity} db)`
-                                : "Elfogyott"}
+                              {product.name}
                             </Typography>
+                            <Box
+                              display={"flex"}
+                              textAlign={"center"}
+                              justifyContent={"center"}
+                            >
+                              <Typography
+                                variant="body2"
+                                color="text.secondary"
+                                style={{ whiteSpace: "pre-line" }}
+                                sx={{ pr: 0.7 }}
+                              >
+                                {product.quantity > 0
+                                  ? `Készleten\n (${product.quantity} db)`
+                                  : "Elfogyott"}
+                              </Typography>
 
-                            {product.quantity > 0 ? (
-                              <Box
-                                component="img"
-                                maxWidth={"20px"}
-                                maxHeight={"20px"}
-                                src="./ready-stock.png"
-                                alt={"Készleten"}
-                              />
-                            ) : (
-                              <Box
-                                component="img"
-                                maxWidth={"20px"}
-                                maxHeight={"20px"}
-                                src="./out-of-stock.png"
-                                alt={"Kifogyott"}
-                              />
-                            )}
+                              {product.quantity > 0 ? (
+                                <Box
+                                  component="img"
+                                  maxWidth={"20px"}
+                                  maxHeight={"20px"}
+                                  src="./ready-stock.png"
+                                  alt={"Készleten"}
+                                  style={{
+                                    filter:
+                                      "invert(23%) sepia(13%) saturate(5371%) hue-rotate(88deg) brightness(98%) contrast(80%)",
+                                  }}
+                                />
+                              ) : (
+                                <Box
+                                  component="img"
+                                  maxWidth={"20px"}
+                                  maxHeight={"20px"}
+                                  src="./out-of-stock.png"
+                                  alt={"Kifogyott"}
+                                  style={{
+                                    filter:
+                                      "invert(18%) sepia(57%) saturate(4554%) hue-rotate(349deg) brightness(90%) contrast(87%)",
+                                  }}
+                                />
+                              )}
+                            </Box>
                           </Box>
-                        </Box>
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                          sx={{ mb: 2 }}
-                        >
-                          {product.price} Ft
-                        </Typography>
-                        <Typography
-                          sx={{ minHeight: 61 }}
-                          variant="body2"
-                          color="text.secondary"
-                        >
-                          {product.shortDescription}
-                        </Typography>
-                      </CardContent>
-                      <CardActions>
-                        <Button
-                          onClick={() => {
-                            if (product.quantity > 0) {
-                              addToCart(product);
-                              window.dispatchEvent(new Event("storage"));
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ mb: 2 }}
+                          >
+                            {product.price} Ft
+                          </Typography>
+                          <Typography
+                            sx={{ minHeight: 61 }}
+                            variant="body2"
+                            color="text.secondary"
+                          >
+                            {product.shortDescription}
+                          </Typography>
+                        </CardContent>
+                        <CardActions>
+                          <Button
+                            onClick={() => {
+                              if (product.quantity > 0) {
+                                addToCart(product);
+                                window.dispatchEvent(new Event("storage"));
+                              }
+                            }}
+                            disabled={
+                              !product.quantity > 0 || !canBuyMore(product)
                             }
-                          }}
-                          disabled={
-                            !product.quantity > 0 || !canBuyMore(product)
-                          }
-                          variant="outlined"
-                          color="info"
-                          size="small"
-                        >
-                          Kosárba rakom
-                        </Button>
-                        <Button
-                          onClick={() => {
-                            let currentProduct = isFlippedArr.find(
-                              (element) => element.id === product.id,
-                            );
-                            const productIndex =
-                              isFlippedArr.indexOf(currentProduct);
-                            isFlippedArr[productIndex].isFlipped =
-                              !isFlippedArr[productIndex].isFlipped;
-                            setIsFlipped(!isFlipped);
-                          }}
-                          variant="outlined"
-                          color="info"
-                          size="small"
-                        >
-                          Bővebb leírás
-                        </Button>
-                      </CardActions>
-                    </Card>
-                  </FrontSide>
-                  <BackSide
-                    style={{
-                      padding: 0,
-                      backgroundColor: "#fff",
-                      borderRadius: "5px",
-                    }}
-                  >
-                    <Card
-                      sx={{
-                        height: "100%",
-                        maxWidth: 345,
-                        position: "relative",
+                            variant="outlined"
+                            color="info"
+                            size="small"
+                          >
+                            Kosárba rakom
+                          </Button>
+                          <Button
+                            onClick={() => {
+                              let currentProduct = isFlippedArr.find(
+                                (element) => element.id === product.id,
+                              );
+                              const productIndex =
+                                isFlippedArr.indexOf(currentProduct);
+                              isFlippedArr[productIndex].isFlipped =
+                                !isFlippedArr[productIndex].isFlipped;
+                              setIsFlipped(!isFlipped);
+                            }}
+                            variant="outlined"
+                            color="info"
+                            size="small"
+                          >
+                            Bővebb leírás
+                          </Button>
+                        </CardActions>
+                      </Card>
+                    </FrontSide>
+                    <BackSide
+                      style={{
+                        padding: 0,
+                        backgroundColor: "#fff",
+                        borderRadius: "5px",
                       }}
                     >
-                      <ProductDetailTabs product={product} />
-                      <CardActions sx={{ bottom: 0, position: "absolute" }}>
-                        <Button
-                          onClick={() => {
-                            let currentProduct = isFlippedArr.find(
-                              (element) => element.id === product.id,
-                            );
-                            const productIndex =
-                              isFlippedArr.indexOf(currentProduct);
-                            isFlippedArr[productIndex].isFlipped =
-                              !isFlippedArr[productIndex].isFlipped;
-                            setIsFlipped(!isFlipped);
-                          }}
-                          variant="outlined"
-                          color="info"
-                          size="small"
-                        >
-                          Vissza
-                        </Button>
-                      </CardActions>
-                    </Card>
-                  </BackSide>
-                </Flippy>
-              </NoSSR>
-            </Grid>
-          ))
-        ) : (
-          <SpinnerWithText />
-        )}
+                      <Card
+                        sx={{
+                          height: "100%",
+                          maxWidth: 345,
+                          position: "relative",
+                          ":hover": { boxShadow: 8 },
+                        }}
+                      >
+                        <ProductDetailTabs product={product} />
+                        <CardActions sx={{ bottom: 0, position: "absolute" }}>
+                          <Button
+                            onClick={() => {
+                              let currentProduct = isFlippedArr.find(
+                                (element) => element.id === product.id,
+                              );
+                              const productIndex =
+                                isFlippedArr.indexOf(currentProduct);
+                              isFlippedArr[productIndex].isFlipped =
+                                !isFlippedArr[productIndex].isFlipped;
+                              setIsFlipped(!isFlipped);
+                            }}
+                            variant="outlined"
+                            color="info"
+                            size="small"
+                          >
+                            Vissza
+                          </Button>
+                        </CardActions>
+                      </Card>
+                    </BackSide>
+                  </Flippy>
+                </NoSSR>
+              </Grid>
+            ))
+          ) : (
+            <SpinnerWithText />
+          )}
+        </Grid>
       </Grid>
       <a name={"rendeles"}>
         <Box id={"rendeles"}></Box>

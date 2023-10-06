@@ -14,33 +14,68 @@ import AddProductModal from "./AddProductModal";
 import EditProductModal from "./EditProductModal";
 import DeleteProductModal from "./DeleteProductModal";
 
-function createData(name, calories, fat) {
-  return { name, calories, fat };
-}
+const productCategories = [
+  {
+    id: 0,
+    name: "SCENT_BAG",
+    isSelected: false,
+    displayName: "Illatzsák",
+  },
+  {
+    id: 1,
+    name: "EYE_PILLOW",
+    isSelected: false,
+    displayName: "Szempárna",
+  },
+  {
+    id: 2,
+    name: "SYRUP",
+    isSelected: false,
+    displayName: "Szörp",
+  },
+  {
+    id: 3,
+    name: "HEALTH",
+    isSelected: false,
+    displayName: "Egészség",
+  },
+  {
+    id: 4,
+    name: "OIL",
+    isSelected: false,
+    displayName: "Olaj",
+  },
+  {
+    id: 5,
+    name: "MAGNET",
+    isSelected: false,
+    displayName: "Mágnes",
+  },
+  {
+    id: 6,
+    name: "SALT_BAG",
+    isSelected: false,
+    displayName: "Sópárna",
+  },
+  {
+    id: 7,
+    name: "TEA",
+    isSelected: false,
+    displayName: "Tea",
+  },
+];
 
-const rows = [
-  createData("Cupcake", 305, 3.7),
-  createData("Donut", 452, 25.0),
-  createData("Eclair", 262, 16.0),
-  createData("Frozen yoghurt", 159, 6.0),
-  createData("Gingerbread", 356, 16.0),
-  createData("Honeycomb", 408, 3.2),
-  createData("Ice cream sandwich", 237, 9.0),
-  createData("Jelly Bean", 375, 0.0),
-  createData("KitKat", 518, 26.0),
-  createData("Lollipop", 392, 0.2),
-  createData("Marshmallow", 318, 0),
-  createData("Nougat", 360, 19.0),
-  createData("Oreo", 437, 18.0),
-].sort((a, b) => (a.calories < b.calories ? -1 : 1));
-
-export default function ProductAdminTableV2() {
+export default function ProductAdminTableV2({ products }) {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
+  const [controlledProducts, setControlledProducts] = React.useState(products);
+
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+    page > 0
+      ? Math.max(0, (1 + page) * rowsPerPage - controlledProducts.length)
+      : 0;
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -60,35 +95,53 @@ export default function ProductAdminTableV2() {
             <StyledTableCell align="center">Azonosító</StyledTableCell>
             <StyledTableCell align="center">Ára</StyledTableCell>
             <StyledTableCell align="center">Készlet</StyledTableCell>
+            <StyledTableCell align="center">Kategória</StyledTableCell>
             <StyledTableCell align="center"></StyledTableCell>
             <StyledTableCell align="center">
-              <AddProductModal />
+              <AddProductModal
+                categories={productCategories}
+                setProducts={setControlledProducts}
+              />
             </StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
+          {/*TODO color rows differently if the product does not have data in CMS*/}
           {(rowsPerPage > 0
-            ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-            : rows
+            ? controlledProducts.slice(
+                page * rowsPerPage,
+                page * rowsPerPage + rowsPerPage,
+              )
+            : controlledProducts
           ).map((row) => (
             <TableRow key={row.name}>
               <TableCell component="th" scope="row">
                 {row.name}
               </TableCell>
               <TableCell style={{ width: 160 }} align="center">
-                {row.calories}
+                {row.uniqueName}
               </TableCell>
               <TableCell style={{ width: 160 }} align="center">
-                {row.fat}&nbsp;Ft
+                {row.price}&nbsp;Ft
               </TableCell>
               <TableCell style={{ width: 160 }} align="center">
-                3&nbsp;db
+                {row.quantity}&nbsp;db
+              </TableCell>
+              <TableCell style={{ width: 160 }} align="center">
+                {
+                  productCategories.find((item) => item.name === row.category)
+                    .displayName
+                }
               </TableCell>
               <TableCell style={{ width: 40 }} align="center">
-                <EditProductModal />
+                <EditProductModal
+                  product={row}
+                  categories={productCategories}
+                  setProducts={setControlledProducts}
+                />
               </TableCell>
               <TableCell style={{ width: 40 }} align="center">
-                <DeleteProductModal />
+                <DeleteProductModal product={row} />
               </TableCell>
             </TableRow>
           ))}
@@ -101,9 +154,10 @@ export default function ProductAdminTableV2() {
         <TableFooter>
           <TableRow>
             <TablePagination
+              labelRowsPerPage={"Megjelenített sorok száma:"}
               rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
               colSpan={6}
-              count={rows.length}
+              count={controlledProducts.length}
               rowsPerPage={rowsPerPage}
               page={page}
               SelectProps={{

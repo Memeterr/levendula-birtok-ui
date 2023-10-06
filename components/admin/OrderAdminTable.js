@@ -72,7 +72,6 @@ export default function OrderAdminTable() {
             <StyledTableCell align="right">Fat&nbsp;(g)</StyledTableCell>
             <StyledTableCell align="right">Carbs&nbsp;(g)</StyledTableCell>
             <StyledTableCell align="right">Protein&nbsp;(g)</StyledTableCell>
-            <StyledTableCell align="right">Send</StyledTableCell>
             {/*  TODO send confirmation email with card number etc.. (where the dude needs to send money)*/}
             {/*  TODO számlaszám, name, and order number*/}
           </TableRow>
@@ -86,7 +85,7 @@ export default function OrderAdminTable() {
           ))}
           {emptyRows > 0 && (
             <TableRow style={{ height: 53 * emptyRows }}>
-              <TableCell colSpan={7} />
+              <TableCell colSpan={6} />
             </TableRow>
           )}
         </TableBody>
