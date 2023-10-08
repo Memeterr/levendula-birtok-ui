@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import Layout from "../components/Layout";
 import Header from "../components/Header";
 import Typography from "@mui/material/Typography";
@@ -7,25 +8,10 @@ import "swiper/css";
 import "swiper/css/navigation";
 import ProductCarousel from "../components/ProductCarousel";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
-import { loadCMS, loadProducts } from "../lib/load-cms";
+import { loadProductCMS, loadProducts } from "../lib/load-cms";
 import { findMatchingProducts } from "../lib/utils";
 
-export async function getStaticProps() {
-  const cmsData = await loadCMS();
-  const products = await loadProducts().then((data) => {
-    return data;
-  });
-  let matchingProducts = findMatchingProducts(cmsData.products, products);
-  const productsToDisplay = matchingProducts.length > 0 ? matchingProducts : [];
-
-  return {
-    props: {
-      productsToDisplay,
-    },
-  };
-}
-
-export default function Home({ productsToDisplay }) {
+export default function Home() {
   // const cosmic = createBucketClient({
   //   bucketSlug: process.env.NEXT_PUBLIC_COSMIC_BUCKET_SLUG,
   //   readKey: process.env.NEXT_PUBLIC_COSMIC_READ_KEY,
@@ -93,6 +79,28 @@ export default function Home({ productsToDisplay }) {
       imgPath: "./ugralovar.jpg",
     },
   ];
+
+  const [productsToDisplay, setProductsToDisplay] = useState([]);
+  const isMounted = useRef(false);
+
+  useEffect(() => {
+    isMounted.current = true;
+    if (isMounted) {
+      (async () => {
+        const cmsData = await loadProductCMS();
+        const products = await loadProducts().then((data) => {
+          return data;
+        });
+        let matchingProducts = findMatchingProducts(cmsData.products, products);
+        const productsToDisplay =
+          matchingProducts.length > 0 ? matchingProducts : [];
+        setProductsToDisplay(productsToDisplay);
+      })();
+    }
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   return (
     <Layout>

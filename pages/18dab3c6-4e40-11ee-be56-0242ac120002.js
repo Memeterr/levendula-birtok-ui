@@ -1,5 +1,6 @@
 import Header from "../components/Header";
 import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { defaultTheme } from "../utils/const";
 import { ThemeProvider } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -10,19 +11,25 @@ import ProductAdminTableV2 from "../components/admin/ProductAdminTableV2";
 import Head from "next/head";
 import { loadProducts } from "../lib/load-cms";
 
-export async function getStaticProps() {
-  const products = await loadProducts().then((data) => {
-    return data;
-  });
+export default function AdminPage() {
+  const [productsToDisplay, setProductsToDisplay] = useState([]);
+  const isMounted = useRef(false);
 
-  return {
-    props: {
-      products,
-    },
-  };
-}
+  useEffect(() => {
+    isMounted.current = true;
+    if (isMounted) {
+      (async () => {
+        const products = await loadProducts().then((data) => {
+          return data;
+        });
+        setProductsToDisplay(products);
+      })();
+    }
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
-export default function AdminPage({ products }) {
   return (
     <ThemeProvider theme={defaultTheme}>
       <Head>
@@ -36,7 +43,7 @@ export default function AdminPage({ products }) {
         <Typography variant={"h2"} sx={{ mb: 5 }}>
           Termék információk
         </Typography>
-        <ProductAdminTableV2 products={products} />
+        <ProductAdminTableV2 products={productsToDisplay} />
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
           Rendelés információk
         </Typography>

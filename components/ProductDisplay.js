@@ -94,6 +94,14 @@ export default function ProductDisplay({ products }) {
     setSwitchInStock(event.target.checked);
   };
 
+  // console.log(products);
+  useEffect(() => {
+    setControlledProducts(products);
+    setIsFlippedArr(
+      products.map((p, index) => ({ id: p.id, isFlipped: false })),
+    );
+  }, [products]);
+
   useEffect(() => {
     if (switchInStock) {
       setControlledProducts(products.filter((p) => p.quantity > 0));
@@ -102,9 +110,10 @@ export default function ProductDisplay({ products }) {
     }
   }, [switchInStock]);
 
-  useEffect(() => {
-    setIsFlippedArr(isFlippedArr);
-  }, [isFlippedArr]);
+  // useEffect(() => {
+  //   console.log(isFlippedArr);
+  //   setIsFlippedArr(isFlippedArr);
+  // }, [isFlipped]);
 
   useEffect(() => {
     setCartItems(getCartProductDetails());
@@ -413,6 +422,7 @@ export default function ProductDisplay({ products }) {
                                 isFlippedArr.indexOf(currentProduct);
                               isFlippedArr[productIndex].isFlipped =
                                 !isFlippedArr[productIndex].isFlipped;
+                              setIsFlippedArr(isFlippedArr);
                               setIsFlipped(!isFlipped);
                             }}
                             variant="outlined"

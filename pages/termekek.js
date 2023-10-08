@@ -1,9 +1,10 @@
 import Header from "../components/Header";
 import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import Layout from "../components/Layout";
 import ProductDisplay from "../components/ProductDisplay";
 import OrderForm from "../components/OrderForm";
-import { loadCarriers, loadCMS, loadProducts } from "../lib/load-cms";
+import { loadCarriers, loadProductCMS, loadProducts } from "../lib/load-cms";
 import { findMatchingProducts, pairCarriers } from "../lib/utils";
 
 const carriersFE = [
@@ -50,7 +51,7 @@ const carriersFE = [
 ];
 
 export async function getStaticProps() {
-  const cmsData = await loadCMS();
+  const cmsData = await loadProductCMS();
   const products = await loadProducts().then((data) => {
     return data;
   });
@@ -63,13 +64,35 @@ export async function getStaticProps() {
 
   return {
     props: {
-      productsToDisplay,
+      // productsToDisplay,
       carriers,
     },
   };
 }
 
-export default function Products({ productsToDisplay, carriers }) {
+export default function Products({ carriers }) {
+  const [productsToDisplay, setProductsToDisplay] = useState([]);
+  const isMounted = useRef(false);
+
+  useEffect(() => {
+    isMounted.current = true;
+    if (isMounted) {
+      (async () => {
+        const cmsData = await loadProductCMS();
+        const products = await loadProducts().then((data) => {
+          return data;
+        });
+        let matchingProducts = findMatchingProducts(cmsData.products, products);
+        const productsToDisplay =
+          matchingProducts.length > 0 ? matchingProducts : [];
+        setProductsToDisplay(productsToDisplay);
+      })();
+    }
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
+
   const instructions = [
     {
       id: 0,

@@ -2,10 +2,10 @@ import Layout from "../components/Layout";
 import Header from "../components/Header";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
-import { loadCMS } from "../lib/load-cms";
+import { loadProductCMS } from "../lib/load-cms";
 
 export async function getStaticProps() {
-  const cmsData = await loadCMS();
+  const cmsData = await loadProductCMS();
   return {
     props: {
       cmsData,
