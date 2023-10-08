@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useEffect } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -70,6 +71,11 @@ export default function ProductAdminTableV2({ products }) {
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
   const [controlledProducts, setControlledProducts] = React.useState(products);
+
+  useEffect(() => {
+    //TODO error on console when table edited
+    setControlledProducts(products);
+  }, [products]);
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
