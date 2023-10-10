@@ -25,6 +25,7 @@ import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRou
 import RemoveCircleOutlineRoundedIcon from "@mui/icons-material/RemoveCircleOutlineRounded";
 import HorizontalLinearStepper from "./Stepper";
 import GoogleMap from "./GoogleMap";
+import SpinnerWithText from "./SpinnerWithText";
 
 export default function OrderForm({ instructions, products, carriers }) {
   const [cartItems, setCartItems] = useState(null);
@@ -132,89 +133,93 @@ export default function OrderForm({ instructions, products, carriers }) {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {cartItems.map((item) => (
-                    <TableRow
-                      key={item.id}
-                      sx={{
-                        "&:last-child td, &:last-child th": { border: 0 },
-                      }}
-                    >
-                      <TableCell component="th" scope="row">
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: { xs: "column", sm: "row" },
-                            alignItems: "center",
-                            justifyContent: "left",
-                          }}
-                          textAlign={"center"}
-                        >
+                  {products.length > 0 ? (
+                    cartItems.map((item) => (
+                      <TableRow
+                        key={item.id}
+                        sx={{
+                          "&:last-child td, &:last-child th": { border: 0 },
+                        }}
+                      >
+                        <TableCell component="th" scope="row">
                           <Box
-                            component="img"
-                            width={"60px"}
-                            src={item.imgUrl}
-                            alt={item.name}
-                            sx={{ mr: { xs: 0, sm: 1 } }}
-                          />
-                          <Typography>{item.name}</Typography>
-                        </Box>
-                      </TableCell>
-                      <TableCell align="right">
-                        <Typography noWrap>{item.price} Ft</Typography>
-                      </TableCell>
-                      <TableCell align="right">
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "right",
-                          }}
-                        >
-                          <IconButton
-                            onClick={() => {
-                              increaseItemQuantityInCart(item);
-                              window.dispatchEvent(new Event("storage"));
+                            sx={{
+                              display: "flex",
+                              flexDirection: { xs: "column", sm: "row" },
+                              alignItems: "center",
+                              justifyContent: "left",
                             }}
-                            disabled={!canBuyMore(findItemInCart(item))}
-                            color={"primary"}
-                            aria-label="delete"
+                            textAlign={"center"}
                           >
-                            <AddCircleOutlineRoundedIcon />
-                          </IconButton>
-                          <Typography noWrap textAlign={"center"}>
-                            {item.quantityInCart} db
+                            <Box
+                              component="img"
+                              width={"60px"}
+                              src={item.imgUrl}
+                              alt={item.name}
+                              sx={{ mr: { xs: 0, sm: 1 } }}
+                            />
+                            <Typography>{item.name}</Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell align="right">
+                          <Typography noWrap>{item.price} Ft</Typography>
+                        </TableCell>
+                        <TableCell align="right">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "right",
+                            }}
+                          >
+                            <IconButton
+                              onClick={() => {
+                                increaseItemQuantityInCart(item);
+                                window.dispatchEvent(new Event("storage"));
+                              }}
+                              disabled={!canBuyMore(findItemInCart(item))}
+                              color={"primary"}
+                              aria-label="delete"
+                            >
+                              <AddCircleOutlineRoundedIcon />
+                            </IconButton>
+                            <Typography noWrap textAlign={"center"}>
+                              {item.quantityInCart} db
+                            </Typography>
+                            <IconButton
+                              onClick={() => {
+                                decreaseItemQuantityInCart(item);
+                                window.dispatchEvent(new Event("storage"));
+                              }}
+                              color={"primary"}
+                              aria-label="delete"
+                            >
+                              <RemoveCircleOutlineRoundedIcon />
+                            </IconButton>
+                          </Box>
+                        </TableCell>
+                        <TableCell align="right">
+                          <Typography>{item.priceSum} Ft</Typography>
+                        </TableCell>
+                        <TableCell align="center">
+                          <Typography>
+                            <IconButton
+                              onClick={() => {
+                                deleteItemFromCart(item.id);
+                                window.dispatchEvent(new Event("storage"));
+                              }}
+                              color={"secondary"}
+                              aria-label="delete"
+                            >
+                              <DeleteIcon />
+                            </IconButton>
                           </Typography>
-                          <IconButton
-                            onClick={() => {
-                              decreaseItemQuantityInCart(item);
-                              window.dispatchEvent(new Event("storage"));
-                            }}
-                            color={"primary"}
-                            aria-label="delete"
-                          >
-                            <RemoveCircleOutlineRoundedIcon />
-                          </IconButton>
-                        </Box>
-                      </TableCell>
-                      <TableCell align="right">
-                        <Typography>{item.priceSum} Ft</Typography>
-                      </TableCell>
-                      <TableCell align="center">
-                        <Typography>
-                          <IconButton
-                            onClick={() => {
-                              deleteItemFromCart(item.id);
-                              window.dispatchEvent(new Event("storage"));
-                            }}
-                            color={"secondary"}
-                            aria-label="delete"
-                          >
-                            <DeleteIcon />
-                          </IconButton>
-                        </Typography>
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <SpinnerWithText />
+                  )}
                   <TableRow>
                     <TableCell colSpan={3} rowSpan={1} />
                     <TableCell align="right">
