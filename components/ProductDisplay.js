@@ -81,6 +81,17 @@ const productCategories = [
 export default function ProductDisplay({ products }) {
   const [controlledProducts, setControlledProducts] = useState(products);
 
+  const [categories, setCategories] = useState(productCategories);
+  const [categoriesSelected, setCategoriesSelected] = useState(
+    productCategories.map((p, index) => ({ name: p.name, isSelected: false })),
+  );
+  const [userCategoriesSelected, setUserCategoriesSelected] = useState(
+    productCategories.map((p, index) => ({ name: p.name, isSelected: true })),
+  );
+  const [isSelected, setIsSelected] = useState(false);
+
+  const [toggleAll, setToggleAll] = useState(true);
+
   const [cartItems, setCartItems] = useState(
     typeof window !== "undefined" ? getCartProductDetails() : null,
   );
@@ -94,7 +105,27 @@ export default function ProductDisplay({ products }) {
     setSwitchInStock(event.target.checked);
   };
 
-  // console.log(products);
+  useEffect(() => {
+    setCategories(categories);
+    if (
+      !categoriesSelected.map((i) => i.isSelected).includes(true) &&
+      !toggleAll
+    ) {
+      setToggleAll(true);
+    }
+  }, [productCategories, categoriesSelected, isSelected]);
+
+  useEffect(() => {
+    if (toggleAll) {
+      setControlledProducts(products);
+    } else {
+      let names = userCategoriesSelected
+        .filter((i) => i.isSelected === true)
+        .map((i) => i.name);
+      setControlledProducts(products.filter((p) => names.includes(p.category)));
+    }
+  }, [productCategories, categoriesSelected, isSelected, toggleAll]);
+
   useEffect(() => {
     setControlledProducts(products);
     setIsFlippedArr(
@@ -104,9 +135,10 @@ export default function ProductDisplay({ products }) {
 
   useEffect(() => {
     if (switchInStock) {
-      setControlledProducts(products.filter((p) => p.quantity > 0));
+      //FIXME make it work with the categories filter
+      setControlledProducts(controlledProducts.filter((p) => p.quantity > 0));
     } else {
-      setControlledProducts(products);
+      setControlledProducts(controlledProducts);
     }
   }, [switchInStock]);
 
@@ -222,16 +254,44 @@ export default function ProductDisplay({ products }) {
               </Typography>
             </Box>
             <Box>
-              {productCategories.map((category) => (
+              {categories.map((category) => (
                 <ToggleButton
                   sx={{ ml: 0.5 }}
                   key={category.id}
                   value={category.name}
                   color={"primary"}
-                  selected={category.isSelected}
-                  // selected={selected}
+                  selected={
+                    categoriesSelected.find((i) => i.name === category.name)
+                      .isSelected
+                  }
                   onChange={() => {
-                    // setSelected(!selected);
+                    let currentCategory = categoriesSelected.find(
+                      (element) => element.name === category.name,
+                    );
+                    const categoryIndex =
+                      categoriesSelected.indexOf(currentCategory);
+                    categoriesSelected[categoryIndex].isSelected =
+                      !categoriesSelected[categoryIndex].isSelected;
+
+                    setCategoriesSelected(categoriesSelected);
+
+                    userCategoriesSelected.forEach(
+                      (i, index) =>
+                        (i.isSelected = categoriesSelected[index].isSelected),
+                    );
+                    if (
+                      !userCategoriesSelected
+                        .map((i) => i.isSelected)
+                        .includes(true)
+                    ) {
+                      userCategoriesSelected.forEach(
+                        (i) => (i.isSelected = true),
+                      );
+                    }
+                    setUserCategoriesSelected(userCategoriesSelected);
+
+                    setIsSelected(!isSelected);
+                    setToggleAll(false);
                   }}
                 >
                   <Typography variant={"body"}>
@@ -245,9 +305,18 @@ export default function ProductDisplay({ products }) {
                 key={"toggleAll"}
                 value="toggleall"
                 color={"primary"}
-                // selected={category.isSelected}
+                selected={toggleAll}
                 onChange={() => {
-                  // setSelected(!selected);
+                  setToggleAll(!toggleAll);
+                  if (toggleAll) {
+                    categoriesSelected.forEach(
+                      (i, index) =>
+                        (i.isSelected =
+                          userCategoriesSelected[index].isSelected),
+                    );
+                  } else {
+                    categoriesSelected.forEach((i) => (i.isSelected = false));
+                  }
                 }}
               >
                 <Box
@@ -264,9 +333,9 @@ export default function ProductDisplay({ products }) {
                   }}
                   style={{
                     //TODO group toggles, only one is active at a time, when a category is toggled and clicked again, it should switch back to toggleAll
-                    filter:
-                      // "invert(74%) sepia(93%) saturate(986%) hue-rotate(200deg) brightness(80%) contrast(83%)",
-                      "invert(42%) sepia(5%) saturate(16%) hue-rotate(6deg) brightness(91%) contrast(86%)",
+                    filter: toggleAll
+                      ? "invert(74%) sepia(93%) saturate(986%) hue-rotate(200deg) brightness(80%) contrast(83%)"
+                      : "invert(42%) sepia(5%) saturate(16%) hue-rotate(6deg) brightness(91%) contrast(86%)",
                   }}
                 />
               </ToggleButton>
