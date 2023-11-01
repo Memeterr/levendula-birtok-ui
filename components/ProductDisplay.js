@@ -26,6 +26,7 @@ import ProductDetailTabs from "./ProductDetailTabs";
 import SpinnerWithText from "./SpinnerWithText";
 import Paper from "@mui/material/Paper";
 import MenuItem from "@mui/material/MenuItem";
+import Pagination from "@mui/material/Pagination";
 
 const productCategories = [
   {
@@ -91,6 +92,7 @@ export default function ProductDisplay({ products }) {
   const [isSelected, setIsSelected] = useState(false);
 
   const [toggleAll, setToggleAll] = useState(true);
+  const [sorting, setSorting] = useState("popularity");
 
   const [cartItems, setCartItems] = useState(
     typeof window !== "undefined" ? getCartProductDetails() : null,
@@ -134,18 +136,19 @@ export default function ProductDisplay({ products }) {
   }, [products]);
 
   useEffect(() => {
+    const names = userCategoriesSelected //TODO refactor into separate function
+      .filter((i) => i.isSelected === true)
+      .map((i) => i.name);
     if (switchInStock) {
-      //FIXME make it work with the categories filter
-      setControlledProducts(controlledProducts.filter((p) => p.quantity > 0));
+      setControlledProducts(
+        products
+          .filter((p) => p.quantity > 0)
+          .filter((p) => names.includes(p.category)),
+      );
     } else {
-      setControlledProducts(controlledProducts);
+      setControlledProducts(products.filter((p) => names.includes(p.category)));
     }
   }, [switchInStock]);
-
-  // useEffect(() => {
-  //   console.log(isFlippedArr);
-  //   setIsFlippedArr(isFlippedArr);
-  // }, [isFlipped]);
 
   useEffect(() => {
     setCartItems(getCartProductDetails());
@@ -157,6 +160,43 @@ export default function ProductDisplay({ products }) {
     return () => window.removeEventListener("storage", listenStorageChange);
   }, []);
 
+  const handleSortingChange = (event) => {
+    setSorting(event.target.value);
+    const currentSorting = event.target.value;
+    const names = userCategoriesSelected
+      .filter((i) => i.isSelected === true)
+      .map((i) => i.name);
+    if (currentSorting === "popularity") {
+      setControlledProducts(products.filter((p) => names.includes(p.category))); //TODO use actual popularity data
+    } else if (currentSorting === "ascending") {
+      setControlledProducts(
+        products.sort(function (a, b) {
+          //TODO refactor into separate function --- points.sort(function(a, b){return a - b});
+          if (a.price < b.price) {
+            return -1;
+          }
+          if (a.price > b.price) {
+            return 1;
+          }
+          return 0;
+        }),
+      );
+    } else if (currentSorting === "descending") {
+      const tmp = products.sort(function (a, b) {
+        if (a.price < b.price) {
+          return -1;
+        }
+        if (a.price > b.price) {
+          return 1;
+        }
+        return 0;
+      });
+      tmp.reverse();
+      setControlledProducts(tmp);
+    }
+  };
+
+  //TODO pagination for products (maybe 10 or 8 per page, or custom amount)
   return (
     <div>
       <Grid
@@ -229,13 +269,15 @@ export default function ProductDisplay({ products }) {
                     disableUnderline={true}
                     labelId="demo-simple-select-standard-label"
                     id="demo-simple-select-standard"
-                    value={10}
-                    // onChange={handleChange}
-                    label="Age"
+                    value={sorting}
+                    onChange={handleSortingChange}
+                    label="Rendezés"
                   >
-                    <MenuItem value={10}>Legnépszerűbb</MenuItem>
-                    <MenuItem value={20}>Ár szerint növekvő</MenuItem>
-                    <MenuItem value={30}>Ár szerint csökkenő</MenuItem>
+                    <MenuItem value={"popularity"}>Legnépszerűbb</MenuItem>
+                    <MenuItem value={"ascending"}>Ár szerint növekvő</MenuItem>
+                    <MenuItem value={"descending"}>
+                      Ár szerint csökkenő
+                    </MenuItem>
                   </Select>
                 </FormControl>
               </Box>
@@ -332,7 +374,6 @@ export default function ProductDisplay({ products }) {
                     height: "20px",
                   }}
                   style={{
-                    //TODO group toggles, only one is active at a time, when a category is toggled and clicked again, it should switch back to toggleAll
                     filter: toggleAll
                       ? "invert(74%) sepia(93%) saturate(986%) hue-rotate(200deg) brightness(80%) contrast(83%)"
                       : "invert(42%) sepia(5%) saturate(16%) hue-rotate(6deg) brightness(91%) contrast(86%)",
@@ -351,7 +392,7 @@ export default function ProductDisplay({ products }) {
           rowSpacing={5}
           sx={{
             mt: { xs: 0, sm: 3, md: 3, lg: 3, xl: 3 },
-            mb: { xs: 5, sm: 10, md: 10, lg: 10, xl: 10 },
+            mb: { xs: 5, sm: 5, md: 5, lg: 5, xl: 5 },
             pl: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
             pr: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
           }}
@@ -544,9 +585,25 @@ export default function ProductDisplay({ products }) {
                 </NoSSR>
               </Grid>
             ))
-          ) : (
+          ) : products === "undefiend" || products.length === 0 ? (
             <SpinnerWithText />
+          ) : (
+            <Typography>
+              Nincs a beállított szűröknek megfelelő termék.
+            </Typography>
           )}
+        </Grid>
+        <Grid
+          container
+          item
+          sx={{
+            pl: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+            pr: { xs: 1, sm: 5, md: 10, lg: 5, xl: 20 },
+            justifyContent: "end",
+          }}
+        >
+          {/*TODO handle pagination, first use 10 or 6/8/9 products per page, later user can specify it*/}
+          <Pagination count={10} variant="outlined" color="secondary" />
         </Grid>
       </Grid>
       <a name={"rendeles"}>
