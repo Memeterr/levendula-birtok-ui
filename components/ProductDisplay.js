@@ -80,7 +80,37 @@ const productCategories = [
 ];
 
 export default function ProductDisplay({ products }) {
-  const [controlledProducts, setControlledProducts] = useState(products);
+  const [productsPerPage, setProductsPerPage] = useState(6);
+  const [paginationCount, setPaginationCount] = useState(
+    Math.ceil(products.length / productsPerPage),
+  );
+  const [page, setPage] = React.useState(1);
+  const handlePaginationChange = (event, value) => {
+    setPage(value);
+    setControlledProducts(
+      products.slice((value - 1) * productsPerPage, value * productsPerPage),
+    );
+    //TODO apply current filters
+    //TODO inStock filtering not working
+    // also handle paginationCount, only show the right amount
+
+    //FIXME pagination not showing up
+  };
+
+  const [controlledProducts, setControlledProducts] = useState(
+    products
+      .sort(function (a, b) {
+        //TODO refactor into separate function --- points.sort(function(a, b){return a - b});
+        if (a.popularityScore < b.popularityScore) {
+          return 1;
+        }
+        if (a.popularityScore > b.popularityScore) {
+          return -1;
+        }
+        return 0;
+      })
+      .slice((page - 1) * productsPerPage, page * productsPerPage),
+  );
 
   const [categories, setCategories] = useState(productCategories);
   const [categoriesSelected, setCategoriesSelected] = useState(
@@ -114,41 +144,69 @@ export default function ProductDisplay({ products }) {
       !toggleAll
     ) {
       setToggleAll(true);
+      setPaginationCount(Math.ceil(products.length / productsPerPage)); //TODO keep already applied filtering?
     }
   }, [productCategories, categoriesSelected, isSelected]);
 
   useEffect(() => {
+    let names = userCategoriesSelected
+      .filter((i) => i.isSelected === true)
+      .map((i) => i.name);
+    let sortedProducts = [];
     if (toggleAll) {
-      setControlledProducts(products);
+      // FIXME the toggle all button uses the user selected categories, instead it should use all categories
+      // FIXME find code segment where toggle button activates/deactivates
+      sortedProducts = products.slice(
+        (page - 1) * productsPerPage,
+        page * productsPerPage,
+      );
+      setControlledProducts(sortedProducts);
+      setPaginationCount(Math.ceil(products.length / productsPerPage));
     } else {
-      let names = userCategoriesSelected
-        .filter((i) => i.isSelected === true)
-        .map((i) => i.name);
-      setControlledProducts(products.filter((p) => names.includes(p.category)));
+      sortedProducts = products
+        .filter((p) => names.includes(p.category))
+        .slice((page - 1) * productsPerPage, page * productsPerPage);
+      setControlledProducts(sortedProducts);
+      setPaginationCount(Math.ceil(sortedProducts.length / productsPerPage));
     }
-  }, [productCategories, categoriesSelected, isSelected, toggleAll]);
+  }, [productCategories, categoriesSelected, isSelected, toggleAll, page]);
 
   useEffect(() => {
-    setControlledProducts(products);
+    setControlledProducts(
+      products.slice((page - 1) * productsPerPage, page * productsPerPage),
+    );
     setIsFlippedArr(
       products.map((p, index) => ({ id: p.id, isFlipped: false })),
     );
-  }, [products]);
+  }, [products, page]);
 
   useEffect(() => {
     const names = userCategoriesSelected //TODO refactor into separate function
       .filter((i) => i.isSelected === true)
       .map((i) => i.name);
     if (switchInStock) {
-      setControlledProducts(
-        products
-          .filter((p) => p.quantity > 0)
-          .filter((p) => names.includes(p.category)),
-      );
+      let tmp = products
+        .filter((p) => p.quantity > 0)
+        .filter((p) => names.includes(p.category))
+        .slice((page - 1) * productsPerPage, page * productsPerPage);
+      setControlledProducts(tmp);
+      setPaginationCount(Math.ceil(tmp.length / productsPerPage));
     } else {
-      setControlledProducts(products.filter((p) => names.includes(p.category)));
+      let tmp = products.filter((p) => names.includes(p.category));
+      let paginatedTmp = tmp.slice(
+        (page - 1) * productsPerPage,
+        page * productsPerPage,
+      );
+      setControlledProducts(
+        // tmp,
+        tmp.slice((page - 1) * productsPerPage, page * productsPerPage),
+      );
+      // .slice((page - 1) * productsPerPage, page * productsPerPage);
+      if (Math.ceil(tmp.length / productsPerPage) !== 0) {
+        setPaginationCount(Math.ceil(tmp.length / productsPerPage));
+      }
     }
-  }, [switchInStock]);
+  }, [switchInStock, page, products.length]);
 
   useEffect(() => {
     setCartItems(getCartProductDetails());
@@ -163,14 +221,29 @@ export default function ProductDisplay({ products }) {
   const handleSortingChange = (event) => {
     setSorting(event.target.value);
     const currentSorting = event.target.value;
+  };
+
+  useEffect(() => {
     const names = userCategoriesSelected
       .filter((i) => i.isSelected === true)
       .map((i) => i.name);
-    if (currentSorting === "popularity") {
-      setControlledProducts(products.filter((p) => names.includes(p.category))); //TODO use actual popularity data
-    } else if (currentSorting === "ascending") {
-      setControlledProducts(
-        products.sort(function (a, b) {
+    let sortedProducts = [];
+    if (sorting === "popularity") {
+      sortedProducts = products
+        .filter((p) => names.includes(p.category))
+        .sort(function (a, b) {
+          if (a.popularityScore < b.popularityScore) {
+            return 1;
+          }
+          if (a.popularityScore > b.popularityScore) {
+            return -1;
+          }
+          return 0;
+        });
+    } else if (sorting === "ascending") {
+      sortedProducts = products
+        .filter((p) => names.includes(p.category))
+        .sort(function (a, b) {
           //TODO refactor into separate function --- points.sort(function(a, b){return a - b});
           if (a.price < b.price) {
             return -1;
@@ -179,24 +252,38 @@ export default function ProductDisplay({ products }) {
             return 1;
           }
           return 0;
-        }),
-      );
-    } else if (currentSorting === "descending") {
-      const tmp = products.sort(function (a, b) {
-        if (a.price < b.price) {
-          return -1;
-        }
-        if (a.price > b.price) {
-          return 1;
-        }
-        return 0;
-      });
-      tmp.reverse();
-      setControlledProducts(tmp);
+        });
+    } else if (sorting === "descending") {
+      const tmp = products
+        .filter((p) => names.includes(p.category))
+        .sort(function (a, b) {
+          if (a.price < b.price) {
+            return -1;
+          }
+          if (a.price > b.price) {
+            return 1;
+          }
+          return 0;
+        });
+      tmp.reverse(); //TODO instead of reverse() just flip -1 and 1
+      sortedProducts = tmp;
     }
-  };
+    if (switchInStock) {
+      setControlledProducts(
+        sortedProducts
+          .filter((p) => p.quantity > 0)
+          .slice((page - 1) * productsPerPage, page * productsPerPage),
+      );
+    } else {
+      setControlledProducts(
+        sortedProducts.slice(
+          (page - 1) * productsPerPage,
+          page * productsPerPage,
+        ),
+      );
+    }
+  }, [sorting, page, switchInStock]);
 
-  //TODO pagination for products (maybe 10 or 8 per page, or custom amount)
   return (
     <div>
       <Grid
@@ -602,8 +689,13 @@ export default function ProductDisplay({ products }) {
             justifyContent: "end",
           }}
         >
-          {/*TODO handle pagination, first use 10 or 6/8/9 products per page, later user can specify it*/}
-          <Pagination count={10} variant="outlined" color="secondary" />
+          <Pagination
+            count={paginationCount}
+            page={page}
+            onChange={handlePaginationChange}
+            variant="outlined"
+            color="secondary"
+          />
         </Grid>
       </Grid>
       <a name={"rendeles"}>

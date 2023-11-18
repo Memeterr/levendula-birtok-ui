@@ -88,56 +88,58 @@ export default function ProductCarousel({ products }) {
               }}
               loop={true}
             >
-              {products.map((product, index) => (
-                <SwiperSlide key={index} className={styles.customSwiperSlide}>
-                  <Grid
-                    container
-                    sx={{
-                      display: "flex",
-                      direction: "column",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <Box
-                      component="img"
-                      height="300px"
-                      width="400px"
-                      borderRadius={"20px"}
-                      src={product.img}
-                      alt={product.name}
+              {products
+                .filter((p) => p.isHighlighted === true)
+                .map((product, index) => (
+                  <SwiperSlide key={index} className={styles.customSwiperSlide}>
+                    <Grid
+                      container
                       sx={{
-                        objectFit: "cover",
-                      }}
-                    />
-                    <Typography
-                      variant="subtitle2"
-                      sx={{
-                        pt: 1,
                         display: "flex",
+                        direction: "column",
                         justifyContent: "center",
-                        width: "100%",
-                        color: "white",
                       }}
                     >
-                      {product.name}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        pt: 1,
-                        pl: 5,
-                        pr: 5,
-                        display: "flex",
-                        justifyContent: "center",
-                        width: "100%",
-                        color: "white",
-                        textAlign: "center",
-                      }}
-                    >
-                      {product.shortDescription}
-                    </Typography>
-                  </Grid>
-                </SwiperSlide>
-              ))}
+                      <Box
+                        component="img"
+                        height="300px"
+                        width="400px"
+                        borderRadius={"20px"}
+                        src={product.img}
+                        alt={product.name}
+                        sx={{
+                          objectFit: "cover",
+                        }}
+                      />
+                      <Typography
+                        variant="subtitle2"
+                        sx={{
+                          pt: 1,
+                          display: "flex",
+                          justifyContent: "center",
+                          width: "100%",
+                          color: "white",
+                        }}
+                      >
+                        {product.name}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          pt: 1,
+                          pl: 5,
+                          pr: 5,
+                          display: "flex",
+                          justifyContent: "center",
+                          width: "100%",
+                          color: "white",
+                          textAlign: "center",
+                        }}
+                      >
+                        {product.shortDescription}
+                      </Typography>
+                    </Grid>
+                  </SwiperSlide>
+                ))}
             </Swiper>
             <Box
               width={"100%"}

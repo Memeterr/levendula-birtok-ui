@@ -33,8 +33,10 @@ export default function OrderForm({ instructions, products, carriers }) {
   const [cartPriceSum, setCartPriceSum] = useState(0);
   const [isShippingChanged, setIsShippingChanged] = useState(false);
   const [shippingPrice, setShippingPrice] = useState(
-    carriers.find((item) => item.value === "mpl").price, //TODO error handling
-  );
+    carriers === "undefined" || carriers.length === 0
+      ? 1599
+      : carriers.find((item) => item.value === "mpl").price, //TODO error handling carriers.find((item) => item.value === "mpl").price
+  ); // TODO figure out why is carriers undefined in dev mode
 
   function findItemInCart(item) {
     return products.find((element, index) => element.id === item.id);
@@ -218,7 +220,11 @@ export default function OrderForm({ instructions, products, carriers }) {
                       </TableRow>
                     ))
                   ) : (
-                    <SpinnerWithText />
+                    <TableRow>
+                      <TableCell>
+                        <SpinnerWithText />
+                      </TableCell>
+                    </TableRow>
                   )}
                   <TableRow>
                     <TableCell colSpan={3} rowSpan={1} />

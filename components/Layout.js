@@ -7,6 +7,7 @@ import ResponsiveAppBar from "./Navbar";
 import { Fab } from "@mui/material";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import ScrollTop from "./ScrollTop";
+import CookieConsent from "./CookieConsent";
 
 export default function Layout(props) {
   return (
@@ -23,6 +24,7 @@ export default function Layout(props) {
           </Fab>
         </ScrollTop>
         <Footer />
+        <CookieConsent />
       </main>
     </ThemeProvider>
   );

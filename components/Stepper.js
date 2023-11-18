@@ -231,6 +231,7 @@ export default function HorizontalLinearStepper({
       email: emailInput,
       phone: phoneInput,
       taxNumber: taxNumberInput,
+      shippingName: nameInput,
       shippingZip: shippingZipInput,
       shippingCity: shippingCityInput,
       shippingStreet: shippingStreetInput,

@@ -7,6 +7,15 @@
 - ssh -i id_rsa opc@132.145.225.91
 
 ## TODO important:
+- add cookie site into footer, also make them links
+- fix products filtering
+
+- add separate shipping/billing name (needs to be added on the FE side as well) -> not possible with current design..
+- when pagination is changed, snap back to the top of the products ??
+
+- use js-cookie to store cookies instead of manually managing them in local storage (check which one is better)
+  - https://www.npmjs.com/package/js-cookie
+
 - add sidebar next to products where users could select between categories? (like at Telekom for example)
   - better control the width of the upper paper element (not with margins, the same as the below grid)
   - product card elevation on hover
