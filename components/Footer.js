@@ -5,6 +5,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import * as React from "react";
 import { Grid } from "@mui/material";
 import Divider from "@mui/material/Divider";
+import Link from "next/link";
 
 function Footer() {
   return (
@@ -164,10 +165,19 @@ function Footer() {
               Hasznos információk
             </Typography>
             <Typography sx={{ mt: 1 }} textAlign={"center"}>
-              Általános Szerződési Feltételek (ÁSzF)
+              <Link href={"/aszf"} color={"inherit"}>
+                Általános Szerződési Feltételek (ÁSzF)
+              </Link>
             </Typography>
             <Typography sx={{ mt: 1 }} textAlign={"center"}>
-              Adatvédelmi irányelvek
+              <Link href={"/adatvedelmi-iranyelvek"} color={"inherit"}>
+                Adatvédelmi irányelvek
+              </Link>
+            </Typography>
+            <Typography sx={{ mt: 1 }} textAlign={"center"}>
+              <Link href={"/cookie"} color={"inherit"}>
+                Cookie tájékoztató
+              </Link>
             </Typography>
           </Grid>
         </Grid>

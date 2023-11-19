@@ -258,7 +258,6 @@ export default function HorizontalLinearStepper({
         imgUrl: item.imgUrl,
       })),
     };
-    console.log(order);
 
     axios
       .post(`${BASE_URL}/v1/order`, order)

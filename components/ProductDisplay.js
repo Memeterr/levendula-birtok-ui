@@ -119,6 +119,9 @@ export default function ProductDisplay({ products }) {
   const [userCategoriesSelected, setUserCategoriesSelected] = useState(
     productCategories.map((p, index) => ({ name: p.name, isSelected: true })),
   );
+  const [previousCategoriesSelected, setPreviousCategoriesSelected] = useState(
+    productCategories.map((p, index) => ({ name: p.name, isSelected: true })),
+  );
   const [isSelected, setIsSelected] = useState(false);
 
   const [toggleAll, setToggleAll] = useState(true);
@@ -220,7 +223,6 @@ export default function ProductDisplay({ products }) {
 
   const handleSortingChange = (event) => {
     setSorting(event.target.value);
-    const currentSorting = event.target.value;
   };
 
   useEffect(() => {
@@ -438,13 +440,28 @@ export default function ProductDisplay({ products }) {
                 onChange={() => {
                   setToggleAll(!toggleAll);
                   if (toggleAll) {
+                    console.log(userCategoriesSelected);
+                    console.log(previousCategoriesSelected);
                     categoriesSelected.forEach(
+                      (i, index) =>
+                        (i.isSelected =
+                          previousCategoriesSelected[index].isSelected),
+                    );
+                    console.log("on -> off");
+                  } else {
+                    console.log(userCategoriesSelected);
+                    console.log(previousCategoriesSelected);
+                    categoriesSelected.forEach((i) => (i.isSelected = false));
+                    previousCategoriesSelected.forEach(
                       (i, index) =>
                         (i.isSelected =
                           userCategoriesSelected[index].isSelected),
                     );
-                  } else {
-                    categoriesSelected.forEach((i) => (i.isSelected = false));
+                    setPreviousCategoriesSelected(userCategoriesSelected);
+                    // userCategoriesSelected.forEach(
+                    //   (i) => (i.isSelected = true),
+                    // );
+                    console.log("off -> on");
                   }
                 }}
               >

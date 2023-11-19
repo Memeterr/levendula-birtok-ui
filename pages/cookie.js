@@ -8,7 +8,7 @@ import Box from "@mui/material/Box";
 export default function Cookie() {
   return (
     <Layout>
-      <Header title={"Süti tájékoztató"} />
+      <Header title={"Cookie tájékoztató"} />
 
       <Box sx={{ ml: 3, mt: 5, mb: 5 }}>
         <Typography sx={{ mb: 2, fontWeight: "bold" }}>

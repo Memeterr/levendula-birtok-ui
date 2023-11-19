@@ -2,10 +2,10 @@ import Header from "../components/Header";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import Layout from "../components/Layout";
-import ProductDisplay from "../components/ProductDisplay";
 import OrderForm from "../components/OrderForm";
 import { loadCarriers, loadProductCMS, loadProducts } from "../lib/load-cms";
 import { findMatchingProducts, pairCarriers } from "../lib/utils";
+import ProductDisplayV2 from "../components/ProductDisplayV2";
 
 const carriersFE = [
   {
@@ -120,7 +120,7 @@ export default function Products({ carriers }) {
     <Layout>
       <Header title={"Termékek"} />
 
-      <ProductDisplay products={productsToDisplay} />
+      <ProductDisplayV2 products={productsToDisplay} />
       <OrderForm
         instructions={instructions}
         products={productsToDisplay}

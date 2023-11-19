@@ -1,8 +1,8 @@
 import { createTheme } from "@mui/material/styles";
 import { responsiveFontSizes } from "@mui/material";
 
-// export const BASE_URL = "https://localhost:8080";
-export const BASE_URL = "https://api.szarvasilevendulabirtok.hu:8080";
+export const BASE_URL = "https://localhost:8080";
+// export const BASE_URL = "https://api.szarvasilevendulabirtok.hu:8080";
 
 export let defaultTheme = createTheme({
   palette: {
