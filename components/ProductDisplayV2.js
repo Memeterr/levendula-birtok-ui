@@ -86,20 +86,7 @@ export default function ProductDisplayV2({ products }) {
   );
   const [page, setPage] = React.useState(1);
 
-  const [controlledProducts, setControlledProducts] = useState(
-    products
-      .sort(function (a, b) {
-        //TODO refactor into separate function --- points.sort(function(a, b){return a - b});
-        if (a.popularityScore < b.popularityScore) {
-          return 1;
-        }
-        if (a.popularityScore > b.popularityScore) {
-          return -1;
-        }
-        return 0;
-      })
-      .slice((page - 1) * productsPerPage, page * productsPerPage),
-  );
+  const [controlledProducts, setControlledProducts] = useState(products);
 
   const [categories, setCategories] = useState(productCategories);
   const [categoriesSelected, setCategoriesSelected] = useState(
@@ -225,7 +212,15 @@ export default function ProductDisplayV2({ products }) {
         page * productsPerPage,
       ),
     );
-  }, [categoriesSelected, isSelected, page, switchInStock, sorting, toggleAll]);
+  }, [
+    products,
+    categoriesSelected,
+    isSelected,
+    page,
+    switchInStock,
+    sorting,
+    toggleAll,
+  ]);
 
   return (
     <div>
