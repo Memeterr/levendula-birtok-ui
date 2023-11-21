@@ -97,21 +97,16 @@ export default function Products({ carriers }) {
     {
       id: 0,
       step: "1. Lépés",
-      text: "Töltsd ki a bal oldalon található megrendelő lapot. Kérlek ügyelj a helyes kitöltésre.",
+      text: "Töltsd ki a bal oldalon található megrendelő lapot. Kérlek ügyelj a helyes kitöltésre. Fontos! Jelenleg csak előreutalás lehetséges.",
     },
     {
       id: 1,
       step: "2. Lépés",
-      text: "Amikor megérkezik hozzám a rendelés, felhívlak a megadott telefonszámon, és egyeztetjük a részleteket. Amennyiben véletlenül nem jó számot gépeltél be, akkor üzenet írok.",
+      text: "Sikeres rendelés leadása után egy visszaigazoló emailt fogsz kapni, ami tartalmazza a díjbekérőt. Az utaláshoz szükséges adatokat megtalálod a díjbekérőn.",
     },
     {
       id: 2,
       step: "3. Lépés",
-      text: "Egyeztetés után küldök részedre egy visszaigazolást, ami tartalmazni fogja az átutaláshoz szükséges adatokat.",
-    },
-    {
-      id: 3,
-      step: "4. Lépés",
       text: "Az összeg beérkezése után feladom részedre a csomagot, amit az általad kiválaszott módon juttatok el hozzád.",
     },
   ];
