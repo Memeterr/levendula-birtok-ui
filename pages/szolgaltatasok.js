@@ -5,6 +5,18 @@ import MapWithFormWrapper from "../components/MapWithFormWrapper";
 import Services from "../components/Services";
 import Typography from "@mui/material/Typography";
 
+function determineNextHarvestTime() {
+  //TODO refactor into a common file
+  // current month is 5 (june) or 6 (july)
+  const currentMonth = new Date().getMonth();
+  if (currentMonth <= 4) {
+    return `${new Date().getFullYear()}. júniusban.`;
+  } else if (currentMonth >= 7) {
+    return `${new Date().getFullYear() + 1}. júniusban.`;
+  }
+  return null;
+}
+
 export default function ServicesPage() {
   const services = [
     {
@@ -12,8 +24,9 @@ export default function ServicesPage() {
       linkId: "levendulaszuret",
       title: '"Szedd magad" levendulaszüret',
       body:
-        "Évente egyszer két hónapig van lehetőség a szüretre. Legközelebb: $date$\n" +
-        "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: x Ft.\n" +
+        "Évente egyszer két hónapig van lehetőség a szüretre. Legközelebb: " +
+        determineNextHarvestTime() +
+        "\nA levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára:\n\n• kicsi - 500 Ft\n • közepes - 1.000 Ft\n • nagy - 2.000 Ft.\n\n" +
         "Külön oldalon tudsz tájékozódni a részletekről.",
       buttonText: "Megnézem a részleteket",
       buttonLink: "/levendulaszuret",

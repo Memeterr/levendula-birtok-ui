@@ -5,6 +5,7 @@ import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
 import SpinnerWithText from "./SpinnerWithText";
+import Link from "next/link";
 
 export default function Services({ services, mb, mt }) {
   function determineEven(key) {
@@ -85,17 +86,41 @@ export default function Services({ services, mb, mt }) {
                 <Typography variant="subtitle1" textAlign="center" width="100%">
                   {service.title}
                 </Typography>
-                <Typography
-                  component={"div"}
-                  variant="body1"
-                  textAlign="left"
-                  style={{
-                    whiteSpace: "pre-line",
-                  }}
-                >
-                  {service.body}
-                  {/*<div dangerouslySetInnerHTML={{ __html: service.body.html }} />*/}
-                </Typography>
+                {service.body.includes("Keress bizalommal.") ? (
+                  <Box>
+                    <Typography
+                      component={"div"}
+                      variant="body1"
+                      textAlign="left"
+                      style={{
+                        whiteSpace: "pre-line",
+                      }}
+                    >
+                      {service.body}
+                      {/*<div dangerouslySetInnerHTML={{ __html: service.body.html }} />*/}
+                    </Typography>
+                    <Typography
+                      color={"primary.main"}
+                      sx={{ textDecoration: "underline", mt: 1 }}
+                    >
+                      <Link href={"/kapcsolat"} color={"inherit"}>
+                        Lépj kapcsolatba velem!
+                      </Link>
+                    </Typography>
+                  </Box>
+                ) : (
+                  <Typography
+                    component={"div"}
+                    variant="body1"
+                    textAlign="left"
+                    style={{
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {service.body}
+                    {/*<div dangerouslySetInnerHTML={{ __html: service.body.html }} />*/}
+                  </Typography>
+                )}
                 <Box
                   sx={{
                     display: "flex",

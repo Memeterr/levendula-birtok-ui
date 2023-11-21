@@ -6,41 +6,34 @@ import HarvestInfos from "../components/HarvestInfos";
 import Divider from "@mui/material/Divider";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
 
-export function getStaticProps() {
-  function determineNextHarvestTime() {
-    // current month is 5 (june) or 6 (july)
-    const currentMonth = new Date().getMonth();
-    if (currentMonth <= 4) {
-      return `Legközelebb ${new Date().getFullYear()}. júniusban újra indul a LEVENDULASZÜRET!`;
-    } else if (currentMonth >= 7) {
-      return `Legközelebb ${
-        new Date().getFullYear() + 1
-      }. júniusban újra indul a LEVENDULASZÜRET!`;
-    }
-    return null;
+function determineNextHarvestTime() {
+  //TODO refactor into a common file
+  // current month is 5 (june) or 6 (july)
+  const currentMonth = new Date().getMonth();
+  if (currentMonth <= 4) {
+    return `Legközelebb ${new Date().getFullYear()}. júniusban újra indul a LEVENDULASZÜRET!`;
+  } else if (currentMonth >= 7) {
+    return `Legközelebb ${
+      new Date().getFullYear() + 1
+    }. júniusban újra indul a LEVENDULASZÜRET!`;
   }
-  const harvestTime = determineNextHarvestTime();
-  return {
-    props: {
-      harvestTime,
-    },
-  };
+  return null;
 }
 
-export default function LavenderHarvest({ harvestTime }) {
+export default function LavenderHarvest() {
   const harvestInfos = [
     {
       id: 0,
       title: "Szeretettel várlak",
       description:
-        "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várom. Nyitvatartás: 2024-ben újra!",
+        "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várjuk. Nyitvatartás: 2024-ben újra!",
       imgPath: "./csoportos.jpg",
     },
     {
       id: 1,
       title: "Szedési szabályok",
       description:
-        "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: kicsi - 500 Ft, közepes - 1.000 Ft, nagy - 2.000 Ft.",
+        "A levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára: • kicsi - 500 Ft\n • közepes - 1.000 Ft\n • nagy - 2.000 Ft.",
       imgPath: "./06.jpg",
     },
     {
@@ -90,7 +83,7 @@ export default function LavenderHarvest({ harvestTime }) {
           mb: { xs: 0, sm: 0, md: 0, lg: 5, xl: 5 },
         }}
       >
-        {harvestTime}
+        {determineNextHarvestTime()}
       </Typography>
 
       <HarvestInfos harvestInfos={harvestInfos} />

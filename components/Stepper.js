@@ -756,7 +756,7 @@ export default function HorizontalLinearStepper({
                   renderOption={(props, option) => (
                     <div key={option.operator_id}>
                       <Grid container item {...props}>
-                        <Box>
+                        <Box sx={{ mr: 1 }}>
                           <strong>{option.name}</strong>
                         </Box>
                         <Box>{option.address}</Box>

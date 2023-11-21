@@ -83,16 +83,59 @@ export default function HarvestInfos({ harvestInfos }) {
               >
                 {info.title}
               </Typography>
-              <Typography
-                textAlign={determineEven(index) ? "left" : "right"}
-                sx={{
-                  pr: determineEven(index) ? 0 : 2,
-                  pl: determineEven(index) ? 2 : 0,
-                }}
-              >
-                {info.description}
-                {/*<div dangerouslySetInnerHTML={{ __html: info.body.html }} />*/}
-              </Typography>
+
+              {info.description.includes("melynek ára:") ? (
+                <>
+                  <Typography
+                    textAlign={determineEven(index) ? "left" : "right"}
+                    sx={{
+                      pr: determineEven(index) ? 0 : 2,
+                      pl: determineEven(index) ? 2 : 0,
+                    }}
+                  >
+                    {info.description.split(":")[0].concat(":")}
+                  </Typography>
+
+                  <Box
+                    sx={{
+                      mt: 1,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "end",
+                    }}
+                  >
+                    <Typography
+                      textAlign={"left"}
+                      style={{
+                        whiteSpace: "pre-line",
+                      }}
+                      sx={{
+                        maxWidth: "200px",
+                        pr: determineEven(index) ? 0 : 2,
+                        pl: determineEven(index) ? 2 : 0,
+                      }}
+                    >
+                      {info.description.split(":")[1]}
+                    </Typography>
+                  </Box>
+                </>
+              ) : (
+                <Typography
+                  textAlign={determineEven(index) ? "left" : "right"}
+                  style={{
+                    whiteSpace: "pre-line",
+                    // textJustify: "inter-word",
+                    // textAlign: "justify",
+                  }}
+                  sx={{
+                    pr: determineEven(index) ? 0 : 2,
+                    pl: determineEven(index) ? 2 : 0,
+                  }}
+                >
+                  {info.description}
+                  {/*<div dangerouslySetInnerHTML={{ __html: info.body.html }} />*/}
+                </Typography>
+              )}
             </Grid>
           </Grid>
         ))
