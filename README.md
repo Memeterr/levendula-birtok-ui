@@ -7,6 +7,7 @@
 - ssh -i id_rsa opc@132.145.225.91
 
 ## TODO important:
+- fix issues shown in dev console (10 issues in home page)
 - add separate shipping/billing name (needs to be added on the FE side as well) -> not possible with current design..
 - when pagination is changed, snap back to the top of the products ??
 
