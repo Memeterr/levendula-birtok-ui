@@ -514,7 +514,15 @@ export default function HorizontalLinearStepper({
                 variant={"h5"}
                 sx={{ mt: 2, mb: 1, textAlign: "center" }}
               >
-                Hamarosan felvesszük veled a kapcsolatot.
+                Az utaláshoz szükséges adatokat megtalálod az email-ben
+                csatolmányként küldött díjbekérőben.
+              </Typography>
+              <Typography
+                variant={"h5"}
+                sx={{ mt: 2, mb: 1, textAlign: "center" }}
+              >
+                Amennyiben nem kaptál megerősítő emailt a rendelésedről, kérlek
+                vedd fel velünk a kapcsolatot!
               </Typography>
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
                 <Box sx={{ flex: "1 1 auto" }} />
