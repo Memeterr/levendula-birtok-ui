@@ -9,6 +9,7 @@ import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
 import CircularProgress from "@mui/material/CircularProgress";
+import Link from "next/link";
 
 export default function ProductCarousel({ products }) {
   return (
@@ -148,7 +149,9 @@ export default function ProductCarousel({ products }) {
               sx={{ pt: 2 }}
             >
               <Button color="info" variant="contained" endIcon={<LaunchIcon />}>
-                Rendelnék
+                <Link href={"/termekek"} color={"inherit"}>
+                  Rendelnék
+                </Link>
               </Button>
             </Box>
           </Box>

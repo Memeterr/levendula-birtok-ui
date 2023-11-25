@@ -239,13 +239,16 @@ export default function ContactForm() {
           open={open}
           autoHideDuration={6000}
           onClose={handleSnackbarClose}
+          sx={{
+            zIndex: 10001,
+          }}
         >
           <Alert
             onClose={handleSnackbarClose}
             severity="success"
             sx={{ width: "100%" }}
           >
-            Sikeres elküldük az üzeneted!
+            Sikeresen elküldük az üzeneted!
           </Alert>
         </Snackbar>
       ) : (
@@ -253,6 +256,9 @@ export default function ContactForm() {
           open={open}
           autoHideDuration={6000}
           onClose={handleSnackbarClose}
+          sx={{
+            zIndex: 10001,
+          }}
         >
           <Alert
             onClose={handleSnackbarClose}

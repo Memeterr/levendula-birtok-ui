@@ -523,6 +523,9 @@ export default function HorizontalLinearStepper({
                   open={open}
                   autoHideDuration={6000}
                   onClose={handleSnackbarClose}
+                  sx={{
+                    zIndex: 10001,
+                  }}
                 >
                   <Alert
                     onClose={handleSnackbarClose}
@@ -611,6 +614,9 @@ export default function HorizontalLinearStepper({
                   open={open}
                   autoHideDuration={6000}
                   onClose={handleSnackbarClose}
+                  sx={{
+                    zIndex: 10001,
+                  }}
                 >
                   <Alert
                     onClose={handleSnackbarClose}
