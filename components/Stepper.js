@@ -248,7 +248,7 @@ export default function HorizontalLinearStepper({
           ? billingStreetInput
           : shippingStreetInput,
       carrier: carrierInput,
-      pickUpPoint: pickUpPoint.address,
+      pickUpPoint: pickUpPoint.address === undefined ? "" : pickUpPoint.address,
       comment: commentInput,
       isAszfAccepted: isAszfAccepted,
       captchaToken: token,
@@ -258,6 +258,7 @@ export default function HorizontalLinearStepper({
         imgUrl: item.imgUrl,
       })),
     };
+    console.log(order);
 
     axios
       .post(`${BASE_URL}/v1/order`, order)
