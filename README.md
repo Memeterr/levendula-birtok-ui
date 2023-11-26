@@ -7,6 +7,15 @@
 - ssh -i id_rsa opc@132.145.225.91
 
 ## TODO important:
+- finish admin page
+  - add spinners to buttons
+  - order table
+- optimize shipping logo sizes, since those are pretty small, no need to be large, it loads up slowly
+  - also double check product picture sizes and levendula logo
+
+- too much loading time when sending an order?
+  - try to optimize it
+
 - fix issues shown in dev console (10 issues in home page)
 - add separate shipping/billing name (needs to be added on the FE side as well) -> not possible with current design..
 - when pagination is changed, snap back to the top of the products ??

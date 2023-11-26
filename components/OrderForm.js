@@ -352,7 +352,8 @@ export default function OrderForm({ instructions, products, carriers }) {
             sx={{ mt: 3, mb: 2 }}
           >
             Amennyiben személyesen szeretnéd átvenni a megrendelt termékeket
-            arra is van lehetőséged (időpont egyeztetés szükséges!):
+            arra is van lehetőséged. Ilyenkor kérlek a megjegyzés mezőbe írd be,
+            hogy milyen időpontokban tudnál a csomagért jönni.
           </Typography>
           <Box sx={{ flex: 1 }}>
             <GoogleMap

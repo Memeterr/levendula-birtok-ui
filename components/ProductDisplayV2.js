@@ -2,6 +2,7 @@ import Typography from "@mui/material/Typography";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import {
+  Alert,
   Card,
   CardActions,
   CardContent,
@@ -10,6 +11,7 @@ import {
   FormControlLabel,
   Grid,
   Select,
+  Snackbar,
   Switch,
   ToggleButton,
 } from "@mui/material";
@@ -86,6 +88,9 @@ export default function ProductDisplayV2({ products }) {
   );
   const [page, setPage] = React.useState(1);
 
+  const [open, setOpen] = React.useState(false);
+  const [productAddedToCart, setProductAddedToCart] = React.useState("");
+
   const [controlledProducts, setControlledProducts] = useState(products);
 
   const [categories, setCategories] = useState(productCategories);
@@ -115,6 +120,7 @@ export default function ProductDisplayV2({ products }) {
 
   const handlePaginationChange = (event, value) => {
     setPage(value);
+    document.getElementById("productWrapper").scrollIntoView();
   };
 
   useEffect(() => {
@@ -222,8 +228,15 @@ export default function ProductDisplayV2({ products }) {
     toggleAll,
   ]);
 
+  const handleSnackbarClose = (event, reason) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setOpen(false);
+  };
+
   return (
-    <div>
+    <div id={"productWrapper"}>
       <Grid
         container
         item
@@ -538,6 +551,8 @@ export default function ProductDisplayV2({ products }) {
                                 addToCart(product);
                                 window.dispatchEvent(new Event("storage"));
                               }
+                              setOpen(true);
+                              setProductAddedToCart(product.name);
                             }}
                             disabled={
                               !product.quantity > 0 || !canBuyMore(product)
@@ -639,6 +654,22 @@ export default function ProductDisplayV2({ products }) {
       <a name={"rendeles"}>
         <Box id={"rendeles"}></Box>
       </a>
+      <Snackbar
+        open={open}
+        autoHideDuration={2500}
+        onClose={handleSnackbarClose}
+        sx={{
+          zIndex: 10001,
+        }}
+      >
+        <Alert
+          onClose={handleSnackbarClose}
+          severity="success"
+          sx={{ width: "100%" }}
+        >
+          {productAddedToCart} kosárba rakva!
+        </Alert>
+      </Snackbar>
     </div>
   );
 }
