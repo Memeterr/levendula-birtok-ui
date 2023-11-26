@@ -37,7 +37,7 @@ export default function ServicesPage() {
       id: 1,
       linkId: "egyedi",
       title: "Egyedi megrendelések",
-      body: "Egyedi ajándékok, ajándékcsomagok elkészítését is szívesen vállalom. Keress bizalommal.",
+      body: "Egyedi ajándékok, ajándékcsomagok elkészítését is szívesen vállalom.\nHa esetleg egy termék tetszett meg a webshopban, de már nincs készleten, akkor is keress bizalommal, hiszen egyedi megkereséskor elkészítem neked a kért termékeket.",
       buttonText: "Érdekel",
       buttonHide: true,
       imgPath: "./eskuvoi-ajandek.jpg",

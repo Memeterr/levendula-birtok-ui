@@ -10,7 +10,13 @@
 - finish admin page
   - add spinners to buttons
   - order table
+  - on product table indicate if a product has filled in data in hygraph
+    - also show which product is displayed on main page
+- fill out aszf and privacy policy on their pages and on ordering as well
+- recaptcha on ordering when mobile view, messes up the layout
+
 - after ordering, if an unexpected error happened, do not show that maybe the user messed up something
+  - show generic error message instead
 
 - optimize shipping logo sizes, since those are pretty small, no need to be large, it loads up slowly
   - also double check product picture sizes and levendula logo

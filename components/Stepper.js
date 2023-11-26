@@ -33,6 +33,7 @@ import {
   loadPacketaPickupPoints,
 } from "../lib/load-cms";
 import { mapPacketaPickupPoints } from "../lib/utils";
+import AszfAndPrivacyModal from "./AszfAndPrivacyModal";
 
 const steps = ["Személyes adatok", "Szállítás", "Rendelés leadása"];
 
@@ -525,13 +526,22 @@ export default function HorizontalLinearStepper({
                   egy megfelelő időpontot a megrendelt termék(ek) átvételéhez.
                 </Typography>
               ) : (
-                <Typography
-                  variant={"h5"}
-                  sx={{ mt: 2, mb: 1, textAlign: "center" }}
-                >
-                  Az utaláshoz szükséges adatokat megtalálod az email-ben
-                  csatolmányként küldött díjbekérőben.
-                </Typography>
+                <>
+                  <Typography
+                    variant={"h5"}
+                    sx={{ mt: 2, mb: 1, textAlign: "center" }}
+                  >
+                    Az utaláshoz szükséges adatokat megtalálod az email-ben
+                    csatolmányként küldött díjbekérőben.
+                  </Typography>
+                  <Typography
+                    variant={"h5"}
+                    sx={{ mt: 1, mb: 1, textAlign: "center" }}
+                  >
+                    Utaláskor kérlek közleménybe add meg a rendelésed
+                    azonosítóját.
+                  </Typography>
+                </>
               )}
 
               <Typography
@@ -995,12 +1005,7 @@ export default function HorizontalLinearStepper({
                     onChange={handleAszfChange}
                   />
                 }
-                label={
-                  <Typography sx={{ fontSize: "14px" }}>
-                    Elolvastam és elfogadom az Adatvédelmi irányelveket és az
-                    ÁSZF-et.
-                  </Typography>
-                }
+                label={<AszfAndPrivacyModal />}
               />
               {errorMessage.isAszfAccepted !== "undefined" &&
               errorMessage.isAszfAccepted !== null &&

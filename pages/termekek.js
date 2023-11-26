@@ -102,7 +102,7 @@ export default function Products({ carriers }) {
     {
       id: 1,
       step: "2. Lépés",
-      text: "Sikeres rendelés leadása után egy visszaigazoló emailt fogsz kapni, ami tartalmazza a díjbekérőt. Az utaláshoz szükséges adatokat megtalálod a díjbekérőn.",
+      text: "Sikeres rendelés leadása után egy visszaigazoló emailt fogsz kapni, ami tartalmazza a díjbekérőt. Az utaláshoz szükséges adatokat megtalálod a díjbekérőn. Utaláskor kérlek közleménybe add meg a rendelésed azonosítóját.",
     },
     {
       id: 2,

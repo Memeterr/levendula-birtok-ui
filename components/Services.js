@@ -86,7 +86,7 @@ export default function Services({ services, mb, mt }) {
                 <Typography variant="subtitle1" textAlign="center" width="100%">
                   {service.title}
                 </Typography>
-                {service.body.includes("Keress bizalommal.") ? (
+                {service.body.includes("keress bizalommal") ? (
                   <Box>
                     <Typography
                       component={"div"}
