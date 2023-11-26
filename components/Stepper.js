@@ -516,13 +516,24 @@ export default function HorizontalLinearStepper({
               >
                 Sikeres rendelés!
               </Typography>
-              <Typography
-                variant={"h5"}
-                sx={{ mt: 2, mb: 1, textAlign: "center" }}
-              >
-                Az utaláshoz szükséges adatokat megtalálod az email-ben
-                csatolmányként küldött díjbekérőben.
-              </Typography>
+              {pickUpPoint === "" && shippingZipInput === "" ? (
+                <Typography
+                  variant={"h5"}
+                  sx={{ mt: 2, mb: 1, textAlign: "center" }}
+                >
+                  Hamarosan felvesszük veled a kapcsolatot, hogy egyeztessünk
+                  egy megfelelő időpontot a megrendelt termék(ek) átvételéhez.
+                </Typography>
+              ) : (
+                <Typography
+                  variant={"h5"}
+                  sx={{ mt: 2, mb: 1, textAlign: "center" }}
+                >
+                  Az utaláshoz szükséges adatokat megtalálod az email-ben
+                  csatolmányként küldött díjbekérőben.
+                </Typography>
+              )}
+
               <Typography
                 variant={"h5"}
                 sx={{ mt: 2, mb: 1, textAlign: "center" }}

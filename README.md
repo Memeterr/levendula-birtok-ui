@@ -10,6 +10,8 @@
 - finish admin page
   - add spinners to buttons
   - order table
+- after ordering, if an unexpected error happened, do not show that maybe the user messed up something
+
 - optimize shipping logo sizes, since those are pretty small, no need to be large, it loads up slowly
   - also double check product picture sizes and levendula logo
 
