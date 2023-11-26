@@ -236,15 +236,21 @@ export default function HorizontalLinearStepper({
       shippingCity: shippingCityInput,
       shippingStreet: shippingStreetInput,
       billingZip:
-        !isBillingSame || pickUpPoint !== ""
+        !isBillingSame ||
+        pickUpPoint !== "" ||
+        (pickUpPoint === "" && shippingZipInput === "")
           ? billingZipInput
           : shippingZipInput,
       billingCity:
-        !isBillingSame || pickUpPoint !== ""
+        !isBillingSame ||
+        pickUpPoint !== "" ||
+        (pickUpPoint === "" && shippingZipInput === "")
           ? billingCityInput
           : shippingCityInput,
       billingStreet:
-        !isBillingSame || pickUpPoint !== ""
+        !isBillingSame ||
+        pickUpPoint !== "" ||
+        (pickUpPoint === "" && shippingZipInput === "")
           ? billingStreetInput
           : shippingStreetInput,
       carrier: carrierInput,
@@ -258,7 +264,6 @@ export default function HorizontalLinearStepper({
         imgUrl: item.imgUrl,
       })),
     };
-    console.log(order);
 
     axios
       .post(`${BASE_URL}/v1/order`, order)
