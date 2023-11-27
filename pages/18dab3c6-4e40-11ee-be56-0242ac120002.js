@@ -9,7 +9,8 @@ import Typography from "@mui/material/Typography";
 import Footer from "../components/Footer";
 import ProductAdminTableV2 from "../components/admin/ProductAdminTableV2";
 import Head from "next/head";
-import { loadProducts } from "../lib/load-cms";
+import { loadProductCMS, loadProducts } from "../lib/load-cms";
+import { pairProductsWithCMS } from "../lib/utils";
 
 export default function AdminPage() {
   const [productsToDisplay, setProductsToDisplay] = useState([]);
@@ -19,10 +20,14 @@ export default function AdminPage() {
     isMounted.current = true;
     if (isMounted) {
       (async () => {
+        const cmsData = await loadProductCMS();
         const products = await loadProducts().then((data) => {
           return data;
         });
-        setProductsToDisplay(products);
+        let matchingProducts = pairProductsWithCMS(cmsData.products, products);
+        const finalProducts =
+          matchingProducts.length > 0 ? matchingProducts : [];
+        setProductsToDisplay(finalProducts);
       })();
     }
     return () => {
@@ -50,7 +55,7 @@ export default function AdminPage() {
         <OrderAdminTable />
 
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
-          Szállítási díjak..
+          Szállítási/aratótáska díjak..
         </Typography>
 
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>

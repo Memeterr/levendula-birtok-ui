@@ -10,7 +10,13 @@ import EditNoteIcon from "@mui/icons-material/EditNote";
 import MenuItem from "@mui/material/MenuItem";
 import axios from "axios";
 import { BASE_URL } from "../../utils/const";
-import { loadProducts } from "../../lib/load-cms";
+import { loadProductCMS, loadProducts } from "../../lib/load-cms";
+import FormLabel from "@mui/material/FormLabel";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import CircularProgress from "@mui/material/CircularProgress";
+import { pairProductsWithCMS } from "../../lib/utils";
 
 const style = {
   position: "absolute",
@@ -33,6 +39,9 @@ export default function EditProductModal({ product, categories, setProducts }) {
   const [quantityInput, setQuantityInput] = React.useState(product.quantity);
   const [priceInput, setPriceInput] = React.useState(product.price);
   const [categoryInput, setCategoryInput] = React.useState(product.category);
+  const [highlighted, setHighlighted] = React.useState(product.isHighlighted);
+
+  const [loading, setLoading] = React.useState(false);
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -40,22 +49,33 @@ export default function EditProductModal({ product, categories, setProducts }) {
   const handleClose = () => setOpen(false);
 
   const handleSumbit = () => {
+    setLoading(true);
     const product = {
       name: nameInput,
       uniqueName: uniqueNameInput,
       price: priceInput,
       quantity: quantityInput,
       category: categoryInput,
+      highlighted: highlighted,
     };
 
     axios
       .put(`${BASE_URL}/v1/update/product/${productId}`, product)
       .then(async (response) => {
-        setProducts(await loadProducts());
+        const cmsData = await loadProductCMS();
+        const products = await loadProducts().then((data) => {
+          return data;
+        });
+        let matchingProducts = pairProductsWithCMS(cmsData.products, products);
+        const finalProducts =
+          matchingProducts.length > 0 ? matchingProducts : [];
+        setProducts(finalProducts);
         setOpen(false);
+        setLoading(false);
       })
       .catch((error) => {
         console.log(error);
+        setLoading(false);
         //TODO handle error
       });
   };
@@ -74,6 +94,9 @@ export default function EditProductModal({ product, categories, setProducts }) {
   const handlePriceInputChange = (event) => {
     setPriceInput(event.target.value);
   };
+  const handleHighlightedChange = (event) => {
+    setHighlighted(event.target.value);
+  };
 
   return (
     <div>
@@ -90,6 +113,7 @@ export default function EditProductModal({ product, categories, setProducts }) {
           <Typography id="modal-modal-title" variant="h6" component="h2">
             Termék módosítása
           </Typography>
+
           <TextField
             fullWidth
             value={nameInput}
@@ -99,6 +123,7 @@ export default function EditProductModal({ product, categories, setProducts }) {
             id="name"
             label="Név"
           />
+
           <TextField
             required
             fullWidth
@@ -108,6 +133,7 @@ export default function EditProductModal({ product, categories, setProducts }) {
             id="uniqueName"
             label="Azonosító"
           />
+
           <TextField
             required
             fullWidth
@@ -117,6 +143,7 @@ export default function EditProductModal({ product, categories, setProducts }) {
             id="price"
             label="Ár"
           />
+
           <TextField
             required
             fullWidth
@@ -126,6 +153,7 @@ export default function EditProductModal({ product, categories, setProducts }) {
             id="quantity"
             label="Készleten lévő darabszám"
           />
+
           <FormControl fullWidth sx={{ mt: 2 }}>
             <InputLabel id="carrier-label">Kategória</InputLabel>
             <Select
@@ -146,12 +174,39 @@ export default function EditProductModal({ product, categories, setProducts }) {
               ))}
             </Select>
           </FormControl>
+
+          <FormControl sx={{ mt: 2 }}>
+            <FormLabel id="demo-row-radio-buttons-group-label">
+              Kiemelés kezdőlapon
+            </FormLabel>
+            <RadioGroup
+              value={highlighted}
+              onChange={handleHighlightedChange}
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="row-radio-buttons-group"
+            >
+              <FormControlLabel
+                value={true}
+                control={<Radio />}
+                label="Kiemelve"
+              />
+              <FormControlLabel
+                value={false}
+                control={<Radio />}
+                label="Ne legyen kiemelve"
+              />
+            </RadioGroup>
+          </FormControl>
+
           <Button
             onClick={handleSumbit}
             sx={{ mt: 2 }}
             color="secondary"
             variant="contained"
-            endIcon={<EditNoteIcon />}
+            endIcon={
+              !loading ? <EditNoteIcon /> : <CircularProgress size={"20px"} />
+            }
           >
             Termék módosítása
           </Button>

@@ -1069,7 +1069,7 @@ export default function HorizontalLinearStepper({
                       setOrderLoading(true);
                       setTimeout(() => {
                         handleSubmit();
-                      }, 1500);
+                      }, 500);
                     }
                   }}
                   disabled={isAllowedToOrder}

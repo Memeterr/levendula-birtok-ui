@@ -14,6 +14,12 @@ import TableHead from "@mui/material/TableHead";
 import AddProductModal from "./AddProductModal";
 import EditProductModal from "./EditProductModal";
 import DeleteProductModal from "./DeleteProductModal";
+import PublishedWithChangesOutlinedIcon from "@mui/icons-material/PublishedWithChangesOutlined";
+import UnpublishedOutlinedIcon from "@mui/icons-material/UnpublishedOutlined";
+import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
+import { styled } from "@mui/material/styles";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
 
 const productCategories = [
   {
@@ -66,6 +72,18 @@ const productCategories = [
   },
 ];
 
+const HtmlTooltip = styled(({ className, ...props }) => (
+  <Tooltip {...props} classes={{ popper: className }} />
+))(({ theme }) => ({
+  [`& .${tooltipClasses.tooltip}`]: {
+    // backgroundColor: "#f5f5f9",
+    // color: "rgba(0, 0, 0, 0.87)",
+    maxWidth: 250,
+    fontSize: theme.typography.pxToRem(14),
+    border: "1px solid #dadde9",
+  },
+}));
+
 export default function ProductAdminTableV2({ products }) {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
@@ -97,6 +115,8 @@ export default function ProductAdminTableV2({ products }) {
       <Table sx={{ minWidth: 500 }} aria-label="custom pagination table">
         <TableHead>
           <TableRow>
+            <StyledTableCell></StyledTableCell>
+            <StyledTableCell></StyledTableCell>
             <StyledTableCell>Termék neve</StyledTableCell>
             <StyledTableCell align="center">Azonosító</StyledTableCell>
             <StyledTableCell align="center">Ára</StyledTableCell>
@@ -121,6 +141,84 @@ export default function ProductAdminTableV2({ products }) {
             : controlledProducts
           ).map((row) => (
             <TableRow key={row.name}>
+              <TableCell component="th" scope="row" width={"50px"}>
+                {row.shortDescription === undefined ||
+                row.shortDescription === "" ||
+                row.longDescription === undefined ||
+                row.longDescription === "" ||
+                row.img === undefined ||
+                row.img.url === "" ||
+                row.imgAlt === undefined ||
+                row.imgAlt === "" ||
+                row.useCases === undefined ||
+                row.useCases === "" ? (
+                  <HtmlTooltip
+                    placement="right"
+                    title={
+                      <React.Fragment>
+                        <Typography color="inherit">
+                          Ezek nincsenek még kitöltve:
+                        </Typography>
+                        {row.shortDescription === undefined ||
+                        row.shortDescription === "" ? (
+                          <Box>• Rövid leírás</Box>
+                        ) : null}
+                        {row.longDescription === undefined ||
+                        row.longDescription === "" ? (
+                          <Box>• Hosszú leírás</Box>
+                        ) : null}
+                        {row.img === undefined || row.img.url === "" ? (
+                          <Box>• Kép</Box>
+                        ) : null}
+                        {row.imgAlt === undefined || row.imgAlt === "" ? (
+                          <Box>• Kép leírás</Box>
+                        ) : null}
+                        {row.useCases === undefined || row.useCases === "" ? (
+                          <Box>• Használati leírás</Box>
+                        ) : null}
+                      </React.Fragment>
+                    }
+                  >
+                    <UnpublishedOutlinedIcon style={{ color: "#d32f2f" }} />
+                  </HtmlTooltip>
+                ) : (
+                  <HtmlTooltip
+                    placement="bottom"
+                    title={"Minden adat kitöltve!"}
+                  >
+                    <PublishedWithChangesOutlinedIcon
+                      style={{ color: "#2e7d32" }}
+                    />
+                  </HtmlTooltip>
+                )}
+              </TableCell>
+              <TableCell component="th" scope="row" width={"80px"}>
+                {row.img !== undefined ? (
+                  <Box
+                    component="img"
+                    height="50px"
+                    width="50px"
+                    src={row.img.url}
+                    alt={row.title}
+                    sx={{
+                      borderRadius: "5px",
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <Box
+                    component="img"
+                    height="50px"
+                    width="50px"
+                    src={"/placeholder.png"}
+                    alt={"placeholder"}
+                    sx={{
+                      borderRadius: "5px",
+                      objectFit: "cover",
+                    }}
+                  />
+                )}
+              </TableCell>
               <TableCell component="th" scope="row">
                 {row.name}
               </TableCell>

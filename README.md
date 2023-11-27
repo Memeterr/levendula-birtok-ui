@@ -8,12 +8,15 @@
 
 ## TODO important:
 - finish admin page
-  - add spinners to buttons
   - order table
-  - on product table indicate if a product has filled in data in hygraph
-    - also show which product is displayed on main page
+  - product table pagination messes up when going through the pages
+  - on product table indicate if a product is displayed on main page
+    - decrease hygraph image resolution (only in admin page)
 - fill out aszf and privacy policy on their pages and on ordering as well
 - recaptcha on ordering when mobile view, messes up the layout
+  - also test aszf modal on mobile
+
+- on the main page there could be a "what others say about us" section and show some google/facebook reviews (first ask the reviewers consent)
 
 - after ordering, if an unexpected error happened, do not show that maybe the user messed up something
   - show generic error message instead
@@ -46,3 +49,4 @@ https://stackoverflow.com/questions/73062131/how-to-maintain-image-aspect-ratio-
 
 ## NOTE
 - the carousel to work it needs at least twice as much products as it could show at once, otherwise it can't infinite scroll
+- the query limit of hygraph is 100 (for examply you can only get 100 products with one request)
