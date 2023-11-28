@@ -33,7 +33,9 @@ export default function OrderRow({ row, products }) {
 
   function getTotalPrice(order) {
     let sum = 0;
-    orderedProducts.forEach((p) => (sum += p.price));
+    orderedProducts.forEach((p) => {
+      sum += order.products.find((a) => a.id === p.id).quantityInCart * p.price;
+    });
     sum += order.carrier.price;
     return `${sum} Ft`;
   }
