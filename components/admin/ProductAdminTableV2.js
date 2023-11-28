@@ -143,14 +143,19 @@ export default function ProductAdminTableV2({ products }) {
             <TableRow key={row.name}>
               <TableCell component="th" scope="row" width={"50px"}>
                 {row.shortDescription === undefined ||
+                row.shortDescription === null ||
                 row.shortDescription === "" ||
                 row.longDescription === undefined ||
+                row.longDescription === null ||
                 row.longDescription === "" ||
                 row.img === undefined ||
+                row.img === null ||
                 row.img.url === "" ||
                 row.imgAlt === undefined ||
+                row.imgAlt === null ||
                 row.imgAlt === "" ||
                 row.useCases === undefined ||
+                row.useCases === null ||
                 row.useCases === "" ? (
                   <HtmlTooltip
                     placement="right"
@@ -160,20 +165,28 @@ export default function ProductAdminTableV2({ products }) {
                           Ezek nincsenek még kitöltve:
                         </Typography>
                         {row.shortDescription === undefined ||
+                        row.shortDescription === null ||
                         row.shortDescription === "" ? (
                           <Box>• Rövid leírás</Box>
                         ) : null}
                         {row.longDescription === undefined ||
+                        row.longDescription === null ||
                         row.longDescription === "" ? (
                           <Box>• Hosszú leírás</Box>
                         ) : null}
-                        {row.img === undefined || row.img.url === "" ? (
+                        {row.img === undefined ||
+                        row.img === null ||
+                        row.img.url === "" ? (
                           <Box>• Kép</Box>
                         ) : null}
-                        {row.imgAlt === undefined || row.imgAlt === "" ? (
+                        {row.imgAlt === undefined ||
+                        row.imgAlt === null ||
+                        row.imgAlt === "" ? (
                           <Box>• Kép leírás</Box>
                         ) : null}
-                        {row.useCases === undefined || row.useCases === "" ? (
+                        {row.useCases === undefined ||
+                        row.useCases === null ||
+                        row.useCases === "" ? (
                           <Box>• Használati leírás</Box>
                         ) : null}
                       </React.Fragment>
