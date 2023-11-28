@@ -5,6 +5,8 @@ import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
+import AszfComponent from "./AszfComponent";
+import PrivacyComponent from "./PrivacyComponent";
 
 const style = {
   position: "absolute",
@@ -68,14 +70,7 @@ export default function AszfAndPrivacyModal() {
             ref={descriptionElementRef}
             tabIndex={-1}
           >
-            {[...new Array(50)]
-              .map(
-                () => `Cras mattis consectetur purus sit amet fermentum.
-Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
-Praesent commodo cursus magna, vel scelerisque nisl consectetur et.`,
-              )
-              .join("\n")}
+            <PrivacyComponent />
           </DialogContentText>
         </DialogContent>
       </Dialog>
@@ -96,14 +91,7 @@ Praesent commodo cursus magna, vel scelerisque nisl consectetur et.`,
             ref={descriptionElementRef}
             tabIndex={-1}
           >
-            {[...new Array(50)]
-              .map(
-                () => `Cras mattis consectetur purus sit amet fermentum.
-Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
-Praesent commodo cursus magna, vel scelerisque nisl consectetur et.`,
-              )
-              .join("\n")}
+            <AszfComponent />
           </DialogContentText>
         </DialogContent>
       </Dialog>
