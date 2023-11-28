@@ -10,11 +10,33 @@ import Typography from "@mui/material/Typography";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import TableBody from "@mui/material/TableBody";
-import PropTypes from "prop-types";
 
-export default function OrderRow(props) {
-  const { row } = props;
+export default function OrderRow({ row, products }) {
   const [open, setOpen] = React.useState(false);
+  const [order, setOrder] = React.useState(row);
+  const [orderedProducts, setOrderedProducts] = React.useState(
+    order.products.map((p) => products.find((s) => s.id === p.id)),
+  );
+
+  function determineShipping(order) {
+    if (
+      (order.shippingAddress.zip !== "" || order.shippingAddress.city !== "",
+      order.shippingAddress.street !== "")
+    ) {
+      return `${order.shippingAddress.zip} ${order.shippingAddress.city} ${order.shippingAddress.street}`;
+    } else if (order.pickUpPoint !== "") {
+      return `${order.pickUpPoint}`;
+    } else {
+      return "-";
+    }
+  }
+
+  function getTotalPrice(order) {
+    let sum = 0;
+    orderedProducts.forEach((p) => (sum += p.price));
+    sum += order.carrier.price;
+    return `${sum} Ft`;
+  }
 
   return (
     <React.Fragment>
@@ -29,39 +51,64 @@ export default function OrderRow(props) {
           </IconButton>
         </TableCell>
         <TableCell component="th" scope="row">
-          {row.name}
+          <strong>{order.displayedId}</strong>
         </TableCell>
-        <TableCell align="right">{row.calories}</TableCell>
-        <TableCell align="right">{row.fat}</TableCell>
-        <TableCell align="right">{row.carbs}</TableCell>
-        <TableCell align="right">{row.protein}</TableCell>
+        <TableCell>{order.customerContact.name}</TableCell>
+        <TableCell>{order.customerContact.email}</TableCell>
+        <TableCell>{order.customerContact.phone}</TableCell>
+        <TableCell>{order.carrier.name}</TableCell>
+        <TableCell>{determineShipping(order)}</TableCell>
+        <TableCell>{getTotalPrice(order)}</TableCell>
       </TableRow>
       <TableRow>
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Box sx={{ margin: 1 }}>
               <Typography variant="h6" gutterBottom component="div">
-                History
+                Megrendelt termékek
               </Typography>
               <Table size="small" aria-label="purchases">
                 <TableHead>
                   <TableRow>
-                    <TableCell>Date</TableCell>
-                    <TableCell>Customer</TableCell>
-                    <TableCell align="right">Amount</TableCell>
-                    <TableCell align="right">Total price ($)</TableCell>
+                    <TableCell></TableCell>
+                    <TableCell>Név</TableCell>
+                    <TableCell>Mennyiség</TableCell>
+                    <TableCell align="right">Ár</TableCell>
+                    <TableCell align="right">Részösszeg</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {row.history.map((historyRow) => (
-                    <TableRow key={historyRow.date}>
+                  {orderedProducts.map((product) => (
+                    <TableRow key={product.id}>
                       <TableCell component="th" scope="row">
-                        {historyRow.date}
+                        <Box
+                          component="img"
+                          height="50px"
+                          width="50px"
+                          src={product.img.url}
+                          alt={product.name}
+                          sx={{
+                            borderRadius: "5px",
+                            objectFit: "cover",
+                          }}
+                        />
                       </TableCell>
-                      <TableCell>{historyRow.customerId}</TableCell>
-                      <TableCell align="right">{historyRow.amount}</TableCell>
+                      <TableCell component="th" scope="row">
+                        {product.name}
+                      </TableCell>
+                      <TableCell>
+                        {
+                          order.products.find((p) => p.id === product.id)
+                            .quantityInCart
+                        }{" "}
+                        db
+                      </TableCell>
+                      <TableCell align="right">{product.price} Ft</TableCell>
                       <TableCell align="right">
-                        {Math.round(historyRow.amount * row.price * 100) / 100}
+                        {/*{Math.round(product.quantityInCart * order.price * 100) / 100}*/}
+                        {order.products.find((p) => p.id === product.id)
+                          .quantityInCart * product.price}{" "}
+                        Ft
                       </TableCell>
                     </TableRow>
                   ))}
@@ -74,21 +121,3 @@ export default function OrderRow(props) {
     </React.Fragment>
   );
 }
-
-OrderRow.propTypes = {
-  row: PropTypes.shape({
-    calories: PropTypes.number.isRequired,
-    carbs: PropTypes.number.isRequired,
-    fat: PropTypes.number.isRequired,
-    history: PropTypes.arrayOf(
-      PropTypes.shape({
-        amount: PropTypes.number.isRequired,
-        customerId: PropTypes.string.isRequired,
-        date: PropTypes.string.isRequired,
-      }),
-    ).isRequired,
-    name: PropTypes.string.isRequired,
-    price: PropTypes.number.isRequired,
-    protein: PropTypes.number.isRequired,
-  }).isRequired,
-};

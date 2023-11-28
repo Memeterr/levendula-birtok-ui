@@ -20,6 +20,7 @@ import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
 import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
+import StarOutlineIcon from "@mui/icons-material/StarOutline";
 
 const productCategories = [
   {
@@ -122,6 +123,7 @@ export default function ProductAdminTableV2({ products }) {
             <StyledTableCell align="center">Ára</StyledTableCell>
             <StyledTableCell align="center">Készlet</StyledTableCell>
             <StyledTableCell align="center">Kategória</StyledTableCell>
+            <StyledTableCell align="center">Kiemelt</StyledTableCell>
             <StyledTableCell align="center"></StyledTableCell>
             <StyledTableCell align="center">
               <AddProductModal
@@ -132,7 +134,6 @@ export default function ProductAdminTableV2({ products }) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {/*TODO color rows differently if the product does not have data in CMS*/}
           {(rowsPerPage > 0
             ? controlledProducts.slice(
                 page * rowsPerPage,
@@ -141,7 +142,12 @@ export default function ProductAdminTableV2({ products }) {
             : controlledProducts
           ).map((row) => (
             <TableRow key={row.name}>
-              <TableCell component="th" scope="row" width={"50px"}>
+              <TableCell
+                component="th"
+                scope="row"
+                width={"50px"}
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {row.shortDescription === undefined ||
                 row.shortDescription === null ||
                 row.shortDescription === "" ||
@@ -205,7 +211,12 @@ export default function ProductAdminTableV2({ products }) {
                   </HtmlTooltip>
                 )}
               </TableCell>
-              <TableCell component="th" scope="row" width={"80px"}>
+              <TableCell
+                component="th"
+                scope="row"
+                width={"80px"}
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {row.img !== undefined ? (
                   <Box
                     component="img"
@@ -232,32 +243,69 @@ export default function ProductAdminTableV2({ products }) {
                   />
                 )}
               </TableCell>
-              <TableCell component="th" scope="row">
+              <TableCell
+                component="th"
+                scope="row"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {row.name}
               </TableCell>
-              <TableCell style={{ width: 160 }} align="center">
+              <TableCell
+                style={{ width: 160 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {row.uniqueName}
               </TableCell>
-              <TableCell style={{ width: 160 }} align="center">
+              <TableCell
+                style={{ width: 160 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {row.price}&nbsp;Ft
               </TableCell>
-              <TableCell style={{ width: 160 }} align="center">
+              <TableCell
+                style={{ width: 160 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {row.quantity}&nbsp;db
               </TableCell>
-              <TableCell style={{ width: 160 }} align="center">
+              <TableCell
+                style={{ width: 160 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 {
                   productCategories.find((item) => item.name === row.category)
                     .displayName
                 }
               </TableCell>
-              <TableCell style={{ width: 40 }} align="center">
+              <TableCell
+                style={{ width: 40 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
+                {row.isHighlighted && (
+                  <StarOutlineIcon style={{ color: "#ffac33" }} />
+                )}
+              </TableCell>
+              <TableCell
+                style={{ width: 40 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 <EditProductModal
                   product={row}
                   categories={productCategories}
                   setProducts={setControlledProducts}
                 />
               </TableCell>
-              <TableCell style={{ width: 40 }} align="center">
+              <TableCell
+                style={{ width: 40 }}
+                align="center"
+                sx={{ backgroundColor: row.isDisabled ? "#d6d6d6" : "" }}
+              >
                 <DeleteProductModal product={row} />
               </TableCell>
             </TableRow>
@@ -273,7 +321,7 @@ export default function ProductAdminTableV2({ products }) {
             <TablePagination
               labelRowsPerPage={"Megjelenített sorok száma:"}
               rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
-              colSpan={6}
+              colSpan={10}
               count={controlledProducts.length}
               rowsPerPage={rowsPerPage}
               page={page}

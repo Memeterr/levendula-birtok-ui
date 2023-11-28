@@ -9,12 +9,10 @@
 ## TODO important:
 - finish admin page
   - order table
-  - on product table indicate if a product is displayed on main page
+  - on product table 
     - decrease hygraph image resolution (only in admin page)
-- fill out aszf and privacy policy on their pages and on ordering as well
-- recaptcha on ordering when mobile view, messes up the layout
-  - also test aszf modal on mobile
-    - put in X (close button) on the top right, next to the title
+    - add the api call for the disable button
+- comment is not remembered after order failure
 
 - on the main page there could be a "what others say about us" section and show some google/facebook reviews (first ask the reviewers consent)
 

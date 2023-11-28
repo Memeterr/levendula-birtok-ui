@@ -9,11 +9,12 @@ import Typography from "@mui/material/Typography";
 import Footer from "../components/Footer";
 import ProductAdminTableV2 from "../components/admin/ProductAdminTableV2";
 import Head from "next/head";
-import { loadProductCMS, loadProducts } from "../lib/load-cms";
+import { loadOrders, loadProductCMS, loadProducts } from "../lib/load-cms";
 import { pairProductsWithCMS } from "../lib/utils";
 
 export default function AdminPage() {
   const [productsToDisplay, setProductsToDisplay] = useState([]);
+  const [orders, setOrders] = useState([]);
   const isMounted = useRef(false);
 
   useEffect(() => {
@@ -28,6 +29,9 @@ export default function AdminPage() {
         const finalProducts =
           matchingProducts.length > 0 ? matchingProducts : [];
         setProductsToDisplay(finalProducts);
+
+        const loadedOrders = await loadOrders();
+        setOrders(loadedOrders);
       })();
     }
     return () => {
@@ -49,10 +53,11 @@ export default function AdminPage() {
           Termék információk
         </Typography>
         <ProductAdminTableV2 products={productsToDisplay} />
+
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
           Rendelés információk
         </Typography>
-        <OrderAdminTable />
+        <OrderAdminTable orders={orders} products={productsToDisplay} />
 
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
           Szállítási/aratótáska díjak..

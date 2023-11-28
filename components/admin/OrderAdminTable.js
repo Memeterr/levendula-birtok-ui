@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useEffect } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableContainer from "@mui/material/TableContainer";
@@ -12,45 +13,16 @@ import TablePaginationActions from "./TablePaginationActions";
 import TableFooter from "@mui/material/TableFooter";
 import TableCell from "@mui/material/TableCell";
 
-function createData(name, calories, fat, carbs, protein, price) {
-  return {
-    name,
-    calories,
-    fat,
-    carbs,
-    protein,
-    price,
-    history: [
-      {
-        date: "2020-01-05",
-        customerId: "11091700",
-        amount: 3,
-      },
-      {
-        date: "2020-01-02",
-        customerId: "Anonymous",
-        amount: 1,
-      },
-    ],
-  };
-}
-
-const rows = [
-  createData("Frozen yoghurt", 159, 6.0, 24, 4.0, 3.99),
-  createData("Ice cream sandwich", 237, 9.0, 37, 4.3, 4.99),
-  createData("Eclair", 262, 16.0, 24, 6.0, 3.79),
-  createData("Cupcake", 305, 3.7, 67, 4.3, 2.5),
-  createData("Gingerbread", 356, 16.0, 49, 3.9, 1.5),
-  createData("Gingerbread", 356, 16.0, 49, 3.9, 1.5),
-];
-
-export default function OrderAdminTable() {
+export default function OrderAdminTable({ orders, products }) {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
+  const [controlledOrders, setControlledOrders] = React.useState(orders);
+  const [controlledProducts, setControlledProducts] = React.useState(products);
+
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - orders.length) : 0;
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -61,31 +33,40 @@ export default function OrderAdminTable() {
     setPage(0);
   };
 
+  useEffect(() => {
+    //TODO error on console when table edited
+    setControlledOrders(orders);
+    setControlledProducts(products);
+  }, [orders]);
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label="collapsible table">
         <TableHead>
           <TableRow>
             <StyledTableCell />
-            <StyledTableCell>Dessert (100g serving)</StyledTableCell>
-            <StyledTableCell align="right">Calories</StyledTableCell>
-            <StyledTableCell align="right">Fat&nbsp;(g)</StyledTableCell>
-            <StyledTableCell align="right">Carbs&nbsp;(g)</StyledTableCell>
-            <StyledTableCell align="right">Protein&nbsp;(g)</StyledTableCell>
-            {/*  TODO send confirmation email with card number etc.. (where the dude needs to send money)*/}
-            {/*  TODO számlaszám, name, and order number*/}
+            <StyledTableCell>Rendelésszám</StyledTableCell>
+            <StyledTableCell>Név</StyledTableCell>
+            <StyledTableCell>Email</StyledTableCell>
+            <StyledTableCell>Telefonszám</StyledTableCell>
+            <StyledTableCell>Szállítási mód</StyledTableCell>
+            <StyledTableCell>Szállítási cím</StyledTableCell>
+            <StyledTableCell /*align="right"*/>Végösszeg</StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {(rowsPerPage > 0
-            ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-            : rows
-          ).map((row) => (
-            <OrderRow key={row.name} row={row} />
+            ? controlledOrders.slice(
+                page * rowsPerPage,
+                page * rowsPerPage + rowsPerPage,
+              )
+            : controlledOrders
+          ).map((order) => (
+            <OrderRow key={order.id} row={order} products={products} />
           ))}
           {emptyRows > 0 && (
             <TableRow style={{ height: 53 * emptyRows }}>
-              <TableCell colSpan={6} />
+              <TableCell colSpan={8} />
             </TableRow>
           )}
         </TableBody>
@@ -93,8 +74,8 @@ export default function OrderAdminTable() {
           <TableRow>
             <TablePagination
               rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
-              colSpan={6}
-              count={rows.length}
+              colSpan={8}
+              count={controlledOrders.length}
               rowsPerPage={rowsPerPage}
               page={page}
               SelectProps={{
