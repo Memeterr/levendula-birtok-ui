@@ -7,6 +7,9 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import AszfComponent from "./AszfComponent";
 import PrivacyComponent from "./PrivacyComponent";
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
+import Box from "@mui/material/Box";
 
 const style = {
   position: "absolute",
@@ -61,9 +64,18 @@ export default function AszfAndPrivacyModal() {
         aria-labelledby="scroll-dialog-title"
         aria-describedby="scroll-dialog-description"
       >
-        <DialogTitle id="scroll-dialog-title">
-          Adatvédelmi Irányelvek
-        </DialogTitle>
+        <Box>
+          <DialogTitle id="scroll-dialog-title" sx={{ display: "flex" }}>
+            Adatvédelmi Irányelvek
+            <IconButton
+              color="primary"
+              size="large"
+              onClick={handlePrivacyClose}
+            >
+              <CloseIcon fontSize={"inherit"} />
+            </IconButton>
+          </DialogTitle>
+        </Box>
         <DialogContent dividers={scroll === "paper"}>
           <DialogContentText
             id="scroll-dialog-description"
@@ -82,9 +94,14 @@ export default function AszfAndPrivacyModal() {
         aria-labelledby="scroll-dialog-title"
         aria-describedby="scroll-dialog-description"
       >
-        <DialogTitle id="scroll-dialog-title">
-          Általános Szerződési Feltételek
-        </DialogTitle>
+        <Box>
+          <DialogTitle id="scroll-dialog-title" sx={{ display: "flex" }}>
+            Általános Szerződési Feltételek
+            <IconButton color="primary" size="large" onClick={handleAszfClose}>
+              <CloseIcon fontSize={"inherit"} />
+            </IconButton>
+          </DialogTitle>
+        </Box>
         <DialogContent dividers={scroll === "paper"}>
           <DialogContentText
             id="scroll-dialog-description"

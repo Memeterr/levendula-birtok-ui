@@ -976,54 +976,63 @@ export default function HorizontalLinearStepper({
             </Box>
           ) : null}
           {activeStep === 2 ? (
-            <Box sx={{ mt: 3, mb: 2 }}>
-              <TextField
-                label={"Megjegyzés"}
-                helperText={"Ha bármilyen egyéb kérésed van."}
-                fullWidth
-                sx={{ mt: 1, mb: 3 }}
-                multiline
-                rows={2}
-                onChange={handleCommentInputChange}
-              />
-              <FormControlLabel
-                required
+            <>
+              <Box sx={{ mt: 3 }}>
+                <TextField
+                  label={"Megjegyzés"}
+                  helperText={"Ha bármilyen egyéb kérésed van."}
+                  fullWidth
+                  sx={{ mt: 1, mb: 3 }}
+                  multiline
+                  rows={2}
+                  onChange={handleCommentInputChange}
+                />
+                <FormControlLabel
+                  required
+                  sx={{
+                    ml: 0.5,
+                    display: "flex",
+                    justifyContent: "center",
+                    color:
+                      errorMessage.isAszfAccepted !== "undefined" &&
+                      errorMessage.isAszfAccepted !== null &&
+                      !!errorMessage.isAszfAccepted
+                        ? "#d63f3f"
+                        : "default",
+                  }}
+                  control={
+                    <Checkbox
+                      checked={isAszfAccepted}
+                      onChange={handleAszfChange}
+                    />
+                  }
+                  label={<AszfAndPrivacyModal />}
+                />
+                {errorMessage.isAszfAccepted !== "undefined" &&
+                errorMessage.isAszfAccepted !== null &&
+                !!errorMessage.isAszfAccepted ? (
+                  <FormHelperText
+                    sx={{ ml: 2 }}
+                    error={!!errorMessage.isAszfAccepted}
+                  >
+                    {errorMessage.isAszfAccepted && errorMessage.isAszfAccepted}
+                  </FormHelperText>
+                ) : null}
+              </Box>
+              <Box
                 sx={{
-                  ml: 0.5,
+                  mt: 3,
+                  mb: 2,
                   display: "flex",
-                  justifyContent: "center",
-                  color:
-                    errorMessage.isAszfAccepted !== "undefined" &&
-                    errorMessage.isAszfAccepted !== null &&
-                    !!errorMessage.isAszfAccepted
-                      ? "#d63f3f"
-                      : "default",
+                  justifyContent: "start",
                 }}
-                control={
-                  <Checkbox
-                    checked={isAszfAccepted}
-                    onChange={handleAszfChange}
-                  />
-                }
-                label={<AszfAndPrivacyModal />}
-              />
-              {errorMessage.isAszfAccepted !== "undefined" &&
-              errorMessage.isAszfAccepted !== null &&
-              !!errorMessage.isAszfAccepted ? (
-                <FormHelperText
-                  sx={{ ml: 2 }}
-                  error={!!errorMessage.isAszfAccepted}
-                >
-                  {errorMessage.isAszfAccepted && errorMessage.isAszfAccepted}
-                </FormHelperText>
-              ) : null}
-              <Box sx={{ mt: 3, display: "flex", justifyContent: "start" }}>
+              >
                 <ReCAPTCHA
                   sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
                   ref={captchaRef}
                 />
               </Box>
-            </Box>
+            </>
           ) : null}
 
           <Box sx={{ display: "flex", flexDirection: "row", pt: 2, mb: 2 }}>

@@ -287,8 +287,8 @@ export default function OrderForm({ instructions, products, carriers }) {
             direction={"column"}
             alignItems={"center"}
             sx={{
-              pl: 7,
-              pr: 7,
+              pl: { xs: 3, sm: 7, md: 7, lg: 7, xl: 7 },
+              pr: { xs: 3, sm: 7, md: 7, lg: 7, xl: 7 },
             }}
           >
             <Typography
