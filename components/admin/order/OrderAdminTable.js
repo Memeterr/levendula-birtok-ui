@@ -7,9 +7,9 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import OrderRow from "./OrderRow";
-import { StyledTableCell } from "./StyledTableCell";
+import { StyledTableCell } from "../StyledTableCell";
 import TablePagination from "@mui/material/TablePagination";
-import TablePaginationActions from "./TablePaginationActions";
+import TablePaginationActions from "../TablePaginationActions";
 import TableFooter from "@mui/material/TableFooter";
 import TableCell from "@mui/material/TableCell";
 

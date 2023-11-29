@@ -1,22 +1,22 @@
 import * as React from "react";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
-import AddIcon from "@mui/icons-material/Add";
 import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import { FormControl, InputLabel, Select, TextField } from "@mui/material";
 import Button from "@mui/material/Button";
-import PlaylistAddIcon from "@mui/icons-material/PlaylistAdd";
+import EditIcon from "@mui/icons-material/Edit";
+import EditNoteIcon from "@mui/icons-material/EditNote";
 import MenuItem from "@mui/material/MenuItem";
 import axios from "axios";
-import { BASE_URL } from "../../utils/const";
-import { loadProductCMS, loadProducts } from "../../lib/load-cms";
+import { BASE_URL } from "../../../utils/const";
+import { loadProductCMS, loadProducts } from "../../../lib/load-cms";
 import FormLabel from "@mui/material/FormLabel";
-import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
 import CircularProgress from "@mui/material/CircularProgress";
-import { pairProductsWithCMS } from "../../lib/utils";
+import { pairProductsWithCMS } from "../../../lib/utils";
 
 const style = {
   position: "absolute",
@@ -30,20 +30,25 @@ const style = {
   p: 4,
 };
 
-export default function AddProductModal({ categories, setProducts }) {
-  const [nameInput, setNameInput] = React.useState("");
-  const [uniqueNameInput, setUniqueNameInput] = React.useState("");
-  const [quantityInput, setQuantityInput] = React.useState("");
-  const [priceInput, setPriceInput] = React.useState("");
-  const [categoryInput, setCategoryInput] = React.useState("");
-  const [highlighted, setHighlighted] = React.useState(false);
+export default function EditProductModal({ product, categories, setProducts }) {
+  const [productId, setProductId] = React.useState(product.id);
+  const [nameInput, setNameInput] = React.useState(product.name);
+  const [uniqueNameInput, setUniqueNameInput] = React.useState(
+    product.uniqueName,
+  );
+  const [quantityInput, setQuantityInput] = React.useState(product.quantity);
+  const [priceInput, setPriceInput] = React.useState(product.price);
+  const [categoryInput, setCategoryInput] = React.useState(product.category);
+  const [highlighted, setHighlighted] = React.useState(product.isHighlighted);
 
   const [loading, setLoading] = React.useState(false);
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
+
   const handleClose = () => setOpen(false);
-  const handleSubmit = () => {
+
+  const handleSumbit = () => {
     setLoading(true);
     const product = {
       name: nameInput,
@@ -51,10 +56,11 @@ export default function AddProductModal({ categories, setProducts }) {
       price: priceInput,
       quantity: quantityInput,
       category: categoryInput,
+      highlighted: highlighted,
     };
 
     axios
-      .post(`${BASE_URL}/v1/add/product`, product)
+      .put(`${BASE_URL}/v1/update/product/${productId}`, product)
       .then(async (response) => {
         const cmsData = await loadProductCMS();
         const products = await loadProducts().then((data) => {
@@ -66,13 +72,6 @@ export default function AddProductModal({ categories, setProducts }) {
         setProducts(finalProducts);
         setOpen(false);
         setLoading(false);
-
-        setNameInput("");
-        setUniqueNameInput("");
-        setPriceInput("");
-        setQuantityInput("");
-        setCategoryInput("");
-        setHighlighted(false);
       })
       .catch((error) => {
         console.log(error);
@@ -100,9 +99,9 @@ export default function AddProductModal({ categories, setProducts }) {
   };
 
   return (
-    <Paper>
+    <div>
       <IconButton onClick={handleOpen} color={"secondary"} aria-label="add">
-        <AddIcon fontSize={"medium"} />
+        <EditIcon fontSize={"medium"} />
       </IconButton>
       <Modal
         open={open}
@@ -112,7 +111,7 @@ export default function AddProductModal({ categories, setProducts }) {
       >
         <Paper sx={style}>
           <Typography id="modal-modal-title" variant="h6" component="h2">
-            Termék hozzáadása
+            Termék módosítása
           </Typography>
 
           <TextField
@@ -127,9 +126,9 @@ export default function AddProductModal({ categories, setProducts }) {
 
           <TextField
             required
+            fullWidth
             value={uniqueNameInput}
             onChange={handleUniqueNameInputChange}
-            fullWidth
             margin="normal"
             id="uniqueName"
             label="Azonosító"
@@ -137,9 +136,9 @@ export default function AddProductModal({ categories, setProducts }) {
 
           <TextField
             required
+            fullWidth
             value={priceInput}
             onChange={handlePriceInputChange}
-            fullWidth
             margin="normal"
             id="price"
             label="Ár"
@@ -147,9 +146,9 @@ export default function AddProductModal({ categories, setProducts }) {
 
           <TextField
             required
+            fullWidth
             value={quantityInput}
             onChange={handleQuantityInputChange}
-            fullWidth
             margin="normal"
             id="quantity"
             label="Készleten lévő darabszám"
@@ -201,22 +200,18 @@ export default function AddProductModal({ categories, setProducts }) {
           </FormControl>
 
           <Button
-            onClick={handleSubmit}
-            sx={{ mt: 3 }}
+            onClick={handleSumbit}
+            sx={{ mt: 2 }}
             color="secondary"
             variant="contained"
             endIcon={
-              !loading ? (
-                <PlaylistAddIcon />
-              ) : (
-                <CircularProgress size={"20px"} />
-              )
+              !loading ? <EditNoteIcon /> : <CircularProgress size={"20px"} />
             }
           >
-            Termék felvétele
+            Termék módosítása
           </Button>
         </Paper>
       </Modal>
-    </Paper>
+    </div>
   );
 }

@@ -8,9 +8,9 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import CircularProgress from "@mui/material/CircularProgress";
-import { loadProducts } from "../../lib/load-cms";
-import { StyledTableCell } from "./StyledTableCell";
-import { StyledTableRow } from "./StyledTableRow";
+import { loadProducts } from "../../../lib/load-cms";
+import { StyledTableCell } from "../StyledTableCell";
+import { StyledTableRow } from "../StyledTableRow";
 
 export default function ProductAdminTable() {
   const [products, setProducts] = useState([]);

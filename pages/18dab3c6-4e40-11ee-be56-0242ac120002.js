@@ -4,17 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import { defaultTheme } from "../utils/const";
 import { ThemeProvider } from "@mui/material/styles";
 import Box from "@mui/material/Box";
-import OrderAdminTable from "../components/admin/OrderAdminTable";
+import OrderAdminTable from "../components/admin/order/OrderAdminTable";
 import Typography from "@mui/material/Typography";
 import Footer from "../components/Footer";
-import ProductAdminTableV2 from "../components/admin/ProductAdminTableV2";
+import ProductAdminTableV2 from "../components/admin/product/ProductAdminTableV2";
 import Head from "next/head";
-import { loadOrders, loadProductCMS, loadProducts } from "../lib/load-cms";
+import {
+  loadCarriers,
+  loadOrders,
+  loadProductCMS,
+  loadProducts,
+} from "../lib/load-cms";
 import { pairProductsWithCMS } from "../lib/utils";
+import CarrierAdminTable from "../components/admin/carrier/CarrierAdminTable";
 
 export default function AdminPage() {
   const [productsToDisplay, setProductsToDisplay] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [carriers, setCarriers] = useState([]);
   const isMounted = useRef(false);
 
   useEffect(() => {
@@ -32,6 +39,9 @@ export default function AdminPage() {
 
         const loadedOrders = await loadOrders();
         setOrders(loadedOrders);
+
+        const loadedCarriers = await loadCarriers();
+        setCarriers(loadedCarriers);
       })();
     }
     return () => {
@@ -60,7 +70,12 @@ export default function AdminPage() {
         <OrderAdminTable orders={orders} products={productsToDisplay} />
 
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
-          Szállítási/aratótáska díjak..
+          Szállítási módok
+        </Typography>
+        <CarrierAdminTable carriers={carriers} />
+
+        <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
+          Aratóstáska árak..
         </Typography>
 
         <Typography variant={"h2"} sx={{ mt: 15, mb: 5 }}>
