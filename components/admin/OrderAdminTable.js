@@ -73,7 +73,8 @@ export default function OrderAdminTable({ orders, products }) {
         <TableFooter>
           <TableRow>
             <TablePagination
-              rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
+              labelRowsPerPage={"Megjelenített sorok száma:"}
+              rowsPerPageOptions={[5, 10, 25, { label: "Összes", value: -1 }]}
               colSpan={8}
               count={controlledOrders.length}
               rowsPerPage={rowsPerPage}

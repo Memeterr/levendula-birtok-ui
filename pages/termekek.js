@@ -50,28 +50,9 @@ const carriersFE = [
   },
 ];
 
-export async function getStaticProps() {
-  const cmsData = await loadProductCMS();
-  const products = await loadProducts().then((data) => {
-    return data;
-  });
-  const carriersBE = await loadCarriers().then((data) => {
-    return data;
-  });
-  const carriers = pairCarriers(carriersFE, carriersBE);
-  let matchingProducts = findMatchingProducts(cmsData.products, products);
-  const productsToDisplay = matchingProducts.length > 0 ? matchingProducts : [];
-
-  return {
-    props: {
-      // productsToDisplay,
-      carriers,
-    },
-  };
-}
-
-export default function Products({ carriers }) {
+export default function Products() {
   const [productsToDisplay, setProductsToDisplay] = useState([]);
+  const [carriers, setCarriers] = useState([]);
   const isMounted = useRef(false);
 
   useEffect(() => {
@@ -86,6 +67,12 @@ export default function Products({ carriers }) {
         const productsToDisplay =
           matchingProducts.length > 0 ? matchingProducts : [];
         setProductsToDisplay(productsToDisplay);
+
+        const carriersBE = await loadCarriers().then((data) => {
+          return data;
+        });
+        const pairedCarriers = pairCarriers(carriersFE, carriersBE);
+        setCarriers(pairedCarriers);
       })();
     }
     return () => {

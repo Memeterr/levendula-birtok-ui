@@ -487,6 +487,7 @@ export default function HorizontalLinearStepper({
       setBillingCityInput("");
       setShippingStreetInput("");
       setCarrierInput("");
+      setCommentInput("");
     }
     setActiveStep(0);
     setIsAszfAccepted(false);
@@ -985,6 +986,7 @@ export default function HorizontalLinearStepper({
                   sx={{ mt: 1, mb: 3 }}
                   multiline
                   rows={2}
+                  value={commentInput}
                   onChange={handleCommentInputChange}
                 />
                 <FormControlLabel

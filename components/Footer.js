@@ -73,7 +73,11 @@ function Footer() {
             direction="column"
             xs={6}
             md={4}
-            sx={{ alignItems: "center", justifyContent: "center" }}
+            sx={{
+              alignItems: "center",
+              justifyContent: "center",
+              mb: { xs: 3, sm: 0 },
+            }}
           >
             <Typography variant={"subtitle2"}>Fotók</Typography>
             <Box sx={{ mt: 1, display: "flex", alignItems: "center" }}>
@@ -159,7 +163,11 @@ function Footer() {
             direction="column"
             xs={6}
             md={4}
-            sx={{ alignItems: "center", justifyContent: "center" }}
+            sx={{
+              alignItems: "center",
+              justifyContent: "center",
+              mb: { xs: 3, sm: 0 },
+            }}
           >
             <Typography variant={"subtitle2"} textAlign={"center"}>
               Hasznos információk

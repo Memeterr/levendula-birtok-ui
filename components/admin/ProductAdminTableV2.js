@@ -320,7 +320,7 @@ export default function ProductAdminTableV2({ products }) {
           <TableRow>
             <TablePagination
               labelRowsPerPage={"Megjelenített sorok száma:"}
-              rowsPerPageOptions={[5, 10, 25, { label: "All", value: -1 }]}
+              rowsPerPageOptions={[5, 10, 25, { label: "Összes", value: -1 }]}
               colSpan={10}
               count={controlledProducts.length}
               rowsPerPage={rowsPerPage}

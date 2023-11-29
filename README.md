@@ -12,7 +12,6 @@
   - on product table 
     - decrease hygraph image resolution (only in admin page)
     - add the api call for the disable button
-- comment is not remembered after order failure
 
 - on the main page there could be a "what others say about us" section and show some google/facebook reviews (first ask the reviewers consent)
 
