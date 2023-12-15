@@ -12,6 +12,15 @@
   - on product table 
     - decrease hygraph image resolution (only in admin page)
     - add the api call for the disable button
+- the pagination should show only 3 available pages at a time
+
+- react-medium-image-zoom seems it can have a button as well to control the zoom (use it on the products page)
+
+- the product display pagination change probably re-renders the products
+  - it shouldn't be happening when going to next page
+  - try to avoid re-render
+- use react context api, if the parent has a prop and it send it really down the a child (a->b->c->d) -> and only d uses that prop
+- too much prop could be an object (the order form)
 
 - on the main page there could be a "what others say about us" section and show some google/facebook reviews (first ask the reviewers consent)
 

@@ -1,25 +1,24 @@
 import Layout from "../components/Layout";
 import Header from "../components/Header";
-import Typography from "@mui/material/Typography";
 import * as React from "react";
-import { loadProductCMS } from "../lib/load-cms";
+import GalleryTab from "../components/GalleryTab";
+import Paper from "@mui/material/Paper";
 
-export async function getStaticProps() {
-  const cmsData = await loadProductCMS();
-  return {
-    props: {
-      cmsData,
-    },
-  };
-}
-
-export default function Gallery({ cmsData }) {
+export default function Gallery() {
   return (
     <Layout>
       <Header title={"Galéria"} />
-      <Typography sx={{ mt: "200px", mb: "200px", textAlign: "center" }}>
-        Hamarosan...
-      </Typography>
+      <Paper
+        elevation={3}
+        sx={{
+          mr: { xs: 2, sm: 5, md: 15, lg: 20, xl: 20 },
+          ml: { xs: 2, sm: 5, md: 15, lg: 20, xl: 20 },
+          mt: 5,
+          mb: 5,
+        }}
+      >
+        <GalleryTab />
+      </Paper>
     </Layout>
   );
 }

@@ -533,6 +533,7 @@ export default function ProductDisplay({ products }) {
                       >
                         <CardMedia
                           component="img"
+                          loading="lazy"
                           alt={product.name}
                           height="140"
                           image={product.img}
