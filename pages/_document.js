@@ -25,7 +25,7 @@ export default class MyDocument extends Document {
           <meta name="twitter:title" content="Szarvasi Levendula Birtok" />
           <meta
             property="og:image"
-            content="https://media.graphassets.com/koe0U9hT2KJ2UJTXg8gg"
+            content="https://media.graphassets.com/I7oQx65tRQObnTtGdNRG"
           />
           <meta
             property="og:description"
