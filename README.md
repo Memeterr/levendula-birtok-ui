@@ -7,7 +7,14 @@
 - ssh -i id_rsa opc@132.145.225.91
 
 ## TODO important:
+- váratlan hiba történt text after order is vertical...
+- if on page load the user has more items in cart than it has from the BE, then cap out at max, don't let items overflow
+
 - finish admin page
+  - add login page with JWT, should be implemented on BE side first
+  - final look: each current table should have its own page, for example admin/carrier
+    - also there could be a home page -> layout should be as the opex home page (mosaic for each page with some description)
+  - not mobile friendly (just fix the margins)
   - order table
   - on product table 
     - decrease hygraph image resolution (only in admin page)

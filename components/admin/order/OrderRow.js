@@ -114,6 +114,31 @@ export default function OrderRow({ row, products }) {
                       </TableCell>
                     </TableRow>
                   ))}
+                  <TableRow>
+                    <TableCell component="th" scope="row">
+                      <Box
+                        component="img"
+                        height="50px"
+                        width="50px"
+                        src={"/placeholder.png"}
+                        alt={"placeholder"}
+                        sx={{
+                          borderRadius: "5px",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row">
+                      {order.carrier.name}
+                    </TableCell>
+                    <TableCell>1 db</TableCell>
+                    <TableCell align="right">
+                      {order.carrier.price} Ft
+                    </TableCell>
+                    <TableCell align="right">
+                      {order.carrier.price} Ft
+                    </TableCell>
+                  </TableRow>
                 </TableBody>
               </Table>
             </Box>

@@ -1,10 +1,30 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Document, { Head, Html, Main, NextScript } from "next/document";
 import { ServerStyleSheets } from "@mui/styles";
 import theme from "../utils/const";
 
 export default class MyDocument extends Document {
   render() {
+    useEffect(() => {
+      const script = document.createElement("script");
+
+      script.src = "https://www.googletagmanager.com/gtag/js?id=G-SN39YYZ6XE";
+      script.async = true;
+
+      document.body.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-SN39YYZ6XE");
+
+      return () => {
+        document.body.removeChild(script);
+      };
+    }, []);
+
     return (
       <Html lang="hu">
         <Head>
@@ -33,6 +53,18 @@ export default class MyDocument extends Document {
           />
           <meta property="og:title" content="Szarvasi Levendula Birtok" />
         </Head>
+
+        {/* Google tag (gtag.js) */}
+        {/*<script*/}
+        {/*  async*/}
+        {/*  src="https://www.googletagmanager.com/gtag/js?id=G-SN39YYZ6XE"*/}
+        {/*></script>*/}
+        {/*<script>*/}
+        {/*  window.dataLayer = window.dataLayer || []; function gtag()*/}
+        {/*  {dataLayer.push(arguments)}*/}
+        {/*  gtag('js', new Date()); gtag('config', 'G-SN39YYZ6XE');*/}
+        {/*</script>*/}
+
         <body>
           <Main />
           <NextScript />
