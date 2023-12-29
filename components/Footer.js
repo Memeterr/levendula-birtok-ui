@@ -63,7 +63,7 @@ function Footer() {
               mt: 3,
             }}
             alt="Szarvasi Levendula Birtok logo"
-            src="./logo.png"
+            src="/logo.png"
           />
         </Grid>
         <Grid item container direction="row">
@@ -154,7 +154,7 @@ function Footer() {
                 mt: 3,
               }}
               alt="Szarvasi Levendula Birtok logo"
-              src="./logo.png"
+              src="/logo.png"
             />
           </Grid>
           <Grid

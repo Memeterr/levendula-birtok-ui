@@ -4,7 +4,7 @@ import { Grid } from "@mui/material";
 import Box from "@mui/material/Box";
 import HeaderDivider from "./HeaderDivider";
 
-export default function Header({ title }) {
+export default function Header({ title, subtitle = "" }) {
   return (
     <div>
       <Grid
@@ -42,6 +42,34 @@ export default function Header({ title }) {
           {title}
         </Typography>
 
+        <Typography
+          gutterBottom
+          position="absolute"
+          width="100%"
+          top="40%"
+          color="white"
+          backgroundColor="none"
+          sx={{
+            textAlign: "center",
+            zIndex: 200,
+            justifyContent: "center",
+            display: "flex",
+            typography: { xs: "h2", sm: "h2", md: "h2", lg: "h2", xl: "h2" },
+            pl: 5,
+            pr: 5,
+
+            //   Font styling
+            mixBlendMode: "overlay",
+            fontWeight: 900,
+            textTransform: "uppercase",
+            letterSpacing: "8px",
+            lineHeight: "1em",
+            textShadow: "0px 0px 10px rgba(0,0,0,0.3)",
+          }}
+        >
+          {subtitle}
+        </Typography>
+
         <Box
           top="0"
           left="0"
@@ -49,7 +77,7 @@ export default function Header({ title }) {
           component="img"
           height="100%"
           width="100%"
-          src="./01.jpg"
+          src="/01.jpg"
           alt={"Fejléc"}
           sx={{
             objectFit: "cover",

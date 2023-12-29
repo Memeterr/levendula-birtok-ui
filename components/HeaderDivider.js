@@ -14,7 +14,7 @@ export default function HeaderDivider() {
           width: "100%",
           zIndex: 300,
         }}
-        src="./wavesNegative2.svg"
+        src="/wavesNegative2.svg"
         alt={"Waves under header"}
       />
       <Box
@@ -28,7 +28,7 @@ export default function HeaderDivider() {
           width: "100%",
           zIndex: 300,
         }}
-        src="./wavesNegative.svg"
+        src="/wavesNegative.svg"
         alt={"Waves under header"}
       />
       <Box
@@ -43,7 +43,7 @@ export default function HeaderDivider() {
           width: "100%",
           zIndex: 300,
         }}
-        src="./waves.svg"
+        src="/waves.svg"
         alt={"Waves under header"}
       />
       <Box
@@ -58,7 +58,7 @@ export default function HeaderDivider() {
           width: "100%",
           zIndex: 300,
         }}
-        src="./waves2.svg"
+        src="/waves2.svg"
         alt={"Waves under header"}
       />
     </div>
