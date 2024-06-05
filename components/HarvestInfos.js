@@ -76,6 +76,7 @@ export default function HarvestInfos({ harvestInfos }) {
                 textAlign={determineEven(index) ? "left" : "right"}
                 sx={{
                   mt: { xs: 3, sm: 3, md: 0, lg: 0, xl: 0 },
+                  mb: { xs: 1, sm: 1, md: 1, lg: 1, xl: 1 },
                   pr: determineEven(index) ? 0 : 2,
                   pl: determineEven(index) ? 2 : 0,
                   color: "primary.dark",

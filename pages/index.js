@@ -30,7 +30,7 @@ export default function Home() {
       title: "Levendulaszüret",
       body:
         "2020. óta várjuk a levendula imádókat a Szarvasi Levendula Birtokra a levendula szüretre, ahol mindenki saját tempójában szedheti meg az aratótasakját. A Birtokon jelenleg 3 féle levendulafajtát lehet szedni, általában június közepétől július végéig. természetesen az időjárás nagyban befolyásolja a szüret idejét, hiszen a múlt években is tapasztalt sok héten át tartó borzasztó kánikula meggyorsítja a virágok elnyílását. A szezon meghosszabbítását az angol levendula telepítésével értük el, ami nagyon népszerű a látogatóink körében, elsősorban kámforosabb, intenzív illata és vastag hosszú virágszára miatt.\n\n" +
-        "A 2024. évi Levendula szüret részleteivel a programok előtt jelentkezünk!",
+        "A 2024. évi Levendula szüret részleteiről és programjairól a lenti gombra kattintva tájékozódhat.",
       buttonText: "Érdekel",
       buttonLink: "/levendulaszuret#szuret",
       buttonHide: false,
@@ -42,7 +42,8 @@ export default function Home() {
       body:
         //"2022. évben vezettük be először a Levendula Szüret keretében a Családi Napok megrendezését. Ezen napokon a levendula szüretelésének lehetősége mellett változatos programokkal készülünk, melyekben a kicsiktől az idősebb korosztályig mindenki megtalálja a neki tetsző elfoglaltságot.\n\n" +
         //"Minden látogatót levendula szörp és levendulás keksz kostolóval várunk, melyet az árnyékban vagy a légkondicionált, akadálymentesített kiszolgáló épületünkben fogyaszthat el.\n\n" +
-        "A Családi Napokat előre meghirdetett időpontokban tartjuk, mindig hétvégén, általában szombaton 10,00-19,00 óráig. A gyerekeknek mindig nagy örömet okoz az ugrálóvár, arcfestés, óriás játékok. Kézműves foglalkozásokon kreatív szakemberek által lehetőség nyílik néhány friss vagy szárított levendulából készülő ajándéktárgy elkészítésére. A látogatók többsége a Családi Napon több órát tölt el nálunk, nyugalomban, természetközeli környezetben, kiszakadva a mindennapok hajtásából.",
+        "A Családi Napokat előre meghirdetett időpontokban tartjuk, mindig hétvégén, általában szombaton 10,00-19,00 óráig. A gyerekeknek mindig nagy örömet okoz az ugrálóvár, arcfestés, óriás játékok. Kézműves foglalkozásokon kreatív szakemberek által lehetőség nyílik néhány friss vagy szárított levendulából készülő ajándéktárgy elkészítésére. A látogatók többsége a Családi Napon több órát tölt el nálunk, nyugalomban, természetközeli környezetben, kiszakadva a mindennapok hajtásából.\n\n" +
+        "Az idén megrendezésre kerülő Családi Napok időpontjai és további részletes információ a lenti gombra kattintva érhető el.",
       buttonText: "Érdekel",
       buttonLink: "/szolgaltatasok#csaladinap",
       buttonHide: false,

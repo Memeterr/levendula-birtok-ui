@@ -24,9 +24,8 @@ export default function ServicesPage() {
       linkId: "levendulaszuret",
       title: '"Szedd magad" levendulaszüret',
       body:
-        "Évente egyszer két hónapig van lehetőség a szüretre. Legközelebb: " +
-        determineNextHarvestTime() +
-        "\nA levendulát a helyszínen vásárolt papír aratótáskába lehet szedni, melynek ára:\n\n• kicsi - 500 Ft\n • közepes - 1.000 Ft\n • nagy - 2.000 Ft.\n\n" +
+        "Évente egyszer két hónapig van lehetőség a szüretre." +
+        "\nA levendulát a helyszínen vásárolt aratótáskába lehet szedni, melynek ára:\n\n• kicsi - 1.000 Ft\n • közepes - 2.000 Ft\n • nagy - 3.000 Ft\n • öko - 3.000 Ft.\n\n" +
         "Külön oldalon tudsz tájékozódni a részletekről.",
       buttonText: "Megnézem a részleteket",
       buttonLink: "/levendulaszuret",
@@ -47,7 +46,11 @@ export default function ServicesPage() {
       title: "Családi napok",
       linkId: "csaladinap",
       body:
-        "Ugrálóvárral, kézművesz foglalkozással, óriás játékokkal, arcfestéssel várunk mindenkit szeretettel.\n" +
+        "Ugrálóvárral, kézművesz foglalkozással, óriás játékokkal, arcfestéssel várunk mindenkit szeretettel.\n\n" +
+        "Az alábbi időpontokban kerül megrendezésre családi nap:\n" +
+        "• 2024. június 8.-án 10:00-tól 19:00-ig (szombat), Kézműves foglalkozások 13:00-tól\n" +
+        "• 2024. június 15.-án 10:00-tól 19:00-ig (szombat)\n" +
+        "• 2024. június 23.-án 10:00-tól 19:00-ig (vasárnap)\n\n" +
         "Részletekért és hogy ne maradj le a naprakész információkról kövess minket facebook-on.",
       buttonText: "Érdekel",
       buttonHide: true,
