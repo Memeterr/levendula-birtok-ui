@@ -54,7 +54,7 @@ export default function LavenderHarvest() {
       title: "Kézműves termékek vásárlása",
       description:
         "Saját készítésű levendulás kézműves termékek - illatpárnák, sópárnák, hűtőmágnes, levendulával töltött állatfigurák stb. - mellett fantasztikusan finom levendulaszörp és hűsítő levendulás limonádéval is várlak.\n\n" +
-        "Korlátozott mennyiségben házi levendulás eper- illetve meggylekvár is vásárolható!\n\n" +
+        "Korlátozott mennyiségben házi levendulás eper- illetve cseresznyelekvár is vásárolható!\n\n" +
         "Figyelem! Minden látogatónk, aki 4.000 Ft felett vásárol, 1 db sorsjegyet kap ajándékba. Ha a kaparófelület alatt „AZONNALI NYEREMÉNY” feliratot talál, Ön választhat egy levendulás illatzsákot. Ha a kaparófelület alatt „ESÉLY A FŐDÍJRA” feliratot talál, sorsoláson vesz részt, ahol értékes levendulás ajándékcsomag talál gazdára. Sorsolás időpontja: 2024. augusztus 16.!",
       imgPath: "./kezmuves-termekek.jpg",
     },
