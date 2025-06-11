@@ -27,7 +27,7 @@ export default function LavenderHarvest() {
       title: "Szeretettel várlak",
       description:
         "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várjuk.\n\n" +
-        "Nyitvatartás 2025 július végéig:\n" +
+        "Nyitvatartás 2025 június 7.-től július végéig:\n" +
         "• hétvégén 10:00-tól 19:00-ig\n" +
         "• hétköznap 17:00-tól 20:00-ig.\n\n" +
         "Csoportoknak bejelentkezés alapján délelőtt is!",
