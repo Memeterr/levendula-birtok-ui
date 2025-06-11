@@ -47,7 +47,7 @@ export default function ServicesPage() {
       linkId: "csaladinap",
       body:
         "Ugrálóvárral, kézművesz foglalkozással, óriás játékokkal, arcfestéssel várunk mindenkit szeretettel.\n\n" +
-        "Időpontokban hamarosan...\n\n" +
+        "Időpontok hamarosan...\n\n" +
         "Részletekért és hogy ne maradj le a naprakész információkról kövess minket facebook-on.",
       buttonText: "Érdekel",
       buttonHide: true,
