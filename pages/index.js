@@ -30,7 +30,7 @@ export default function Home() {
       title: "Levendulaszüret",
       body:
         "2020. óta várjuk a levendula imádókat a Szarvasi Levendula Birtokra a levendula szüretre, ahol mindenki saját tempójában szedheti meg az aratótasakját. A Birtokon jelenleg 3 féle levendulafajtát lehet szedni, általában június közepétől július végéig. természetesen az időjárás nagyban befolyásolja a szüret idejét, hiszen a múlt években is tapasztalt sok héten át tartó borzasztó kánikula meggyorsítja a virágok elnyílását. A szezon meghosszabbítását az angol levendula telepítésével értük el, ami nagyon népszerű a látogatóink körében, elsősorban kámforosabb, intenzív illata és vastag hosszú virágszára miatt.\n\n" +
-        "A 2024. évi Levendula szüret részleteiről és programjairól a lenti gombra kattintva tájékozódhat.",
+        "A 2025. évi Levendula szüret részleteiről és programjairól a lenti gombra kattintva tájékozódhat.",
       buttonText: "Érdekel",
       buttonLink: "/levendulaszuret#szuret",
       buttonHide: false,

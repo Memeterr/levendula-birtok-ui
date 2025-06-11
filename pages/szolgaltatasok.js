@@ -47,10 +47,7 @@ export default function ServicesPage() {
       linkId: "csaladinap",
       body:
         "Ugrálóvárral, kézművesz foglalkozással, óriás játékokkal, arcfestéssel várunk mindenkit szeretettel.\n\n" +
-        "Az alábbi időpontokban kerül megrendezésre családi nap:\n" +
-        "• 2024. június 8.-án 10:00-tól 19:00-ig (szombat), Kézműves foglalkozások 13:00-tól\n" +
-        "• 2024. június 15.-án 10:00-tól 19:00-ig (szombat)\n" +
-        "• 2024. június 23.-án 10:00-tól 19:00-ig (vasárnap)\n\n" +
+        "Időpontokban hamarosan...\n\n" +
         "Részletekért és hogy ne maradj le a naprakész információkról kövess minket facebook-on.",
       buttonText: "Érdekel",
       buttonHide: true,

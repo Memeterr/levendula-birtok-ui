@@ -27,7 +27,7 @@ export default function LavenderHarvest() {
       title: "Szeretettel várlak",
       description:
         "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várjuk.\n\n" +
-        "Nyitvatartás 2024 július végéig:\n" +
+        "Nyitvatartás 2025 július végéig:\n" +
         "• hétvégén 10:00-tól 19:00-ig\n" +
         "• hétköznap 17:00-tól 20:00-ig.\n\n" +
         "Csoportoknak bejelentkezés alapján délelőtt is!",
@@ -55,7 +55,7 @@ export default function LavenderHarvest() {
       description:
         "Saját készítésű levendulás kézműves termékek - illatpárnák, sópárnák, hűtőmágnes, levendulával töltött állatfigurák stb. - mellett fantasztikusan finom levendulaszörp és hűsítő levendulás limonádéval is várlak.\n\n" +
         "Korlátozott mennyiségben házi levendulás eper- illetve cseresznyelekvár is vásárolható!\n\n" +
-        "Figyelem! Minden látogatónk, aki 4.000 Ft felett vásárol, 1 db sorsjegyet kap ajándékba. Ha a kaparófelület alatt „AZONNALI NYEREMÉNY” feliratot talál, Ön választhat egy levendulás illatzsákot. Ha a kaparófelület alatt „ESÉLY A FŐDÍJRA” feliratot talál, sorsoláson vesz részt, ahol értékes levendulás ajándékcsomag talál gazdára. Sorsolás időpontja: 2024. augusztus 16.!",
+        "Figyelem! Minden látogatónk, aki 4.000 Ft felett vásárol, 1 db sorsjegyet kap ajándékba. Ha a kaparófelület alatt „AZONNALI NYEREMÉNY” feliratot talál, Ön választhat egy levendulás illatzsákot. Ha a kaparófelület alatt „ESÉLY A FŐDÍJRA” feliratot talál, sorsoláson vesz részt, ahol értékes levendulás ajándékcsomag talál gazdára. Sorsolás időpontja: 2025. augusztus 16.!",
       imgPath: "./kezmuves-termekek.jpg",
     },
     {
