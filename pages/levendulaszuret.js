@@ -45,7 +45,7 @@ export default function LavenderHarvest() {
       title: "Mire figyelj még",
       description:
         "A virág kizárólag éles ollóval vagy metszőollóval szedhető, amit lehetőség szerint mindenki hozzon magával. Kölcsönzésére limitáltan lehetőség van.\n\n" +
-        "Fejfedő, nap elleni védekezés akánlott, a méhecskék jelenlétére számítani kell. Csípés esetén sürgősségi ellátásra fel vagyunk készülve, azonban ha allergiás vagy a méhcsípésre, kérjük, készülj del Te is!\n\n" +
+        "Fejfedő, nap elleni védekezés ajánlott, a méhecskék jelenlétére számítani kell. Csípés esetén sürgősségi ellátásra fel vagyunk készülve, azonban ha allergiás vagy a méhcsípésre, kérjük, készülj del Te is!\n\n" +
         "Rossz idő esetén a változás jogát fenntartjuk!",
       imgPath: "./pruning-shear-for-lavender.jpg",
     },
@@ -55,7 +55,7 @@ export default function LavenderHarvest() {
       description:
         "Saját készítésű levendulás kézműves termékek - illatpárnák, sópárnák, hűtőmágnes, levendulával töltött állatfigurák stb. - mellett fantasztikusan finom levendulaszörp és hűsítő levendulás limonádéval is várlak.\n\n" +
         "Korlátozott mennyiségben házi levendulás eper- illetve cseresznyelekvár is vásárolható!\n\n" +
-        "Figyelem! Minden látogatónk, aki 4.000 Ft felett vásárol, 1 db sorsjegyet kap ajándékba. Ha a kaparófelület alatt „AZONNALI NYEREMÉNY” feliratot talál, Ön választhat egy levendulás illatzsákot. Ha a kaparófelület alatt „ESÉLY A FŐDÍJRA” feliratot talál, sorsoláson vesz részt, ahol értékes levendulás ajándékcsomag talál gazdára. Sorsolás időpontja: 2025. augusztus 16.!",
+        "Figyelem! Minden látogatónk, aki 4.000 Ft felett vásárol, 1 db sorsjegyet kap ajándékba. Ha a kaparófelület alatt „AZONNALI NYEREMÉNY” feliratot talál, Ön választhat egy levendulás illatzsákot. Ha a kaparófelület alatt „ESÉLY A FŐDÍJRA” feliratot talál, sorsoláson vesz részt, ahol értékes levendulás ajándékcsomag talál gazdára. Sorsolás időpontja: 2025. augusztus 10.!",
       imgPath: "./kezmuves-termekek.jpg",
     },
     {
