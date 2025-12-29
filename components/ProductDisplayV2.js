@@ -37,14 +37,20 @@ const productCategories = [
     isSelected: false,
     displayName: "Illatzsák",
   },
-  {
+{
     id: 1,
+    name: "JAM",
+    isSelected: false,
+    displayName: "Lekvár",
+},
+  {
+    id: 2,
     name: "EYE_PILLOW",
     isSelected: false,
     displayName: "Szempárna",
   },
   {
-    id: 2,
+    id: 3,
     name: "SYRUP",
     isSelected: false,
     displayName: "Szörp",
