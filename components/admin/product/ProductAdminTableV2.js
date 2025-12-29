@@ -49,24 +49,30 @@ const productCategories = [
   },
   {
     id: 4,
+    name: "JAM",
+    isSelected: false,
+    displayName: "Lekvár",
+  },
+  {
+    id: 5,
     name: "OIL",
     isSelected: false,
     displayName: "Olaj",
   },
   {
-    id: 5,
+    id: 6,
     name: "MAGNET",
     isSelected: false,
     displayName: "Mágnes",
   },
   {
-    id: 6,
+    id: 7,
     name: "SALT_BAG",
     isSelected: false,
     displayName: "Sópárna",
   },
   {
-    id: 7,
+    id: 8,
     name: "TEA",
     isSelected: false,
     displayName: "Tea",
