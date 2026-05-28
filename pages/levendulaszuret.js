@@ -5,6 +5,8 @@ import * as React from "react";
 import HarvestInfos from "../components/HarvestInfos";
 import Divider from "@mui/material/Divider";
 import MapWithFormWrapper from "../components/MapWithFormWrapper";
+import Box from "@mui/material/Box";
+import { Grid } from "@mui/material";
 
 function determineNextHarvestTime() {
   //TODO refactor into a common file
@@ -27,7 +29,7 @@ export default function LavenderHarvest() {
       title: "Szeretettel várlak",
       description:
         "Egyéni látogatók mellett, családok, baráti társaságok, táboros csoportok jelentkezését is várjuk.\n\n" +
-        "Nyitvatartás 2025 június 7.-től július végéig:\n" +
+        "Nyitvatartás 2026 június 6.-tól július végéig:\n" +
         "• hétvégén 10:00-tól 19:00-ig\n" +
         "• hétköznap 17:00-tól 20:00-ig.\n\n" +
         "Csoportoknak bejelentkezés alapján délelőtt is!",
@@ -37,7 +39,7 @@ export default function LavenderHarvest() {
       id: 1,
       title: "Szedési szabályok",
       description:
-        "A levendulát kizárólag a helyszínen vásárolt aratótáskába lehet szedni, melynek ára: • kicsi - 1.000 Ft\n • közepes - 2.000 Ft\n • nagy - 3.000 Ft\n • öko - 3.000 Ft.",
+        "A levendula szedéséhez helyszínen vásárolható aratótáska szükséges.\nTáskáink több méretben érhetők el:\n • kicsi (1.000 Ft),\n • közepes (2.000 Ft),\n • nagy (3.000 Ft),\n • öko (3.000 Ft).\n\nAz esetleges aktuális szedési akciókról az oldal tetején adunk tájékoztatást.\nAmennyiben nincs külön jelzés, a feltüntetett árak az érvényesek.",
       imgPath: "./06.jpg",
     },
     {
@@ -94,6 +96,34 @@ export default function LavenderHarvest() {
       >
         {determineNextHarvestTime()}
       </Typography>
+
+      <Grid
+        container
+        direction={"column"}
+        justifyContent={"center"}
+        alignItems={"center"}
+        sx={{
+          mt: { xs: 10, sm: 15, md: 15, lg: 20, xl: 20 },
+          mb: { xs: 0, sm: 0, md: 15, lg: 15, xl: 15 },
+          pl: { xs: 1, sm: 1, md: 16, lg: 0, xl: 0 },
+          pr: { xs: 1, sm: 1, md: 16, lg: 0, xl: 0 },
+        }}
+      >
+        <Box
+          // top="0"
+          // left="0"
+          component="img"
+          height="100%"
+          width="900px"
+          // maxHeight={"430px"}
+          src={"./special/special-event-header.jpg"}
+          alt={"Különleges ajánlat"}
+          sx={{
+            borderRadius: "20px",
+            objectFit: "cover",
+          }}
+        />
+      </Grid>
 
       <HarvestInfos harvestInfos={harvestInfos} />
 
