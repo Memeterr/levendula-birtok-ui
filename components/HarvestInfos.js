@@ -2,7 +2,7 @@ import { Grid } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
-import CircularProgress from "@mui/material/CircularProgress";
+import SpinnerWithText from "./SpinnerWithText";
 
 export default function HarvestInfos({ harvestInfos }) {
   function determineEven(key) {
@@ -141,7 +141,7 @@ export default function HarvestInfos({ harvestInfos }) {
           </Grid>
         ))
       ) : (
-        <CircularProgress />
+        <SpinnerWithText />
       )}
     </Grid>
   );

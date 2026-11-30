@@ -2,7 +2,7 @@ import { Grid } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
-import CircularProgress from "@mui/material/CircularProgress";
+import SpinnerWithText from "./SpinnerWithText";
 import * as React from "react";
 
 export default function Articles({ articles }) {
@@ -123,7 +123,7 @@ export default function Articles({ articles }) {
           </Grid>
         ))
       ) : (
-        <CircularProgress sx={{ mb: 5 }} />
+        <SpinnerWithText sx={{ mb: 5 }} />
       )}
     </Grid>
   );

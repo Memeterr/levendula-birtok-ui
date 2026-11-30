@@ -7,7 +7,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import CircularProgress from "@mui/material/CircularProgress";
+import SpinnerWithText from "../../SpinnerWithText";
 import { loadProducts } from "../../../lib/load-cms";
 import { StyledTableCell } from "../StyledTableCell";
 import { StyledTableRow } from "../StyledTableRow";
@@ -52,7 +52,7 @@ export default function ProductAdminTable() {
                 component="th"
                 scope="row"
               >
-                <CircularProgress />
+                <SpinnerWithText />
               </TableCell>
             </TableRow>
           )}

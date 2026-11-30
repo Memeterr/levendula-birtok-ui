@@ -8,7 +8,7 @@ import { CardMedia, Grid } from "@mui/material";
 import Button from "@mui/material/Button";
 import LaunchIcon from "@mui/icons-material/Launch";
 import * as React from "react";
-import CircularProgress from "@mui/material/CircularProgress";
+import SpinnerWithText from "./SpinnerWithText";
 import Link from "next/link";
 
 export default function ProductCarousel({ products }) {
@@ -168,7 +168,11 @@ export default function ProductCarousel({ products }) {
               justifyContent: "center",
             }}
           >
-            <CircularProgress color={"secondary"} sx={{ zIndex: 200 }} />
+            <SpinnerWithText
+              color={"secondary"}
+              textColor={"white"}
+              sx={{ zIndex: 200, mb: 0 }}
+            />
           </Box>
         )}
 
