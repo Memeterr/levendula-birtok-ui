@@ -59,20 +59,18 @@ export default function Products() {
     isMounted.current = true;
     if (isMounted) {
       (async () => {
-        const cmsData = await loadProductCMS();
-        const products = await loadProducts().then((data) => {
-          return data;
+        loadCarriers().then((carriersBE) => {
+          setCarriers(pairCarriers(carriersFE, carriersBE));
         });
+
+        const [cmsData, products] = await Promise.all([
+          loadProductCMS(),
+          loadProducts(),
+        ]);
         let matchingProducts = findMatchingProducts(cmsData.products, products);
         const productsToDisplay =
           matchingProducts.length > 0 ? matchingProducts : [];
         setProductsToDisplay(productsToDisplay);
-
-        const carriersBE = await loadCarriers().then((data) => {
-          return data;
-        });
-        const pairedCarriers = pairCarriers(carriersFE, carriersBE);
-        setCarriers(pairedCarriers);
       })();
     }
     return () => {

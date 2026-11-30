@@ -67,19 +67,20 @@ export default function AdminPage() {
     isMounted.current = true;
     if (isMounted) {
       (async () => {
-        const cmsData = await loadProductCMS();
-        const products = await loadProducts().then((data) => {
-          return data;
-        });
+        const [cmsData, products, loadedOrders, loadedCarriers] =
+          await Promise.all([
+            loadProductCMS(),
+            loadProducts(),
+            loadOrders(),
+            loadCarriers(),
+          ]);
         let matchingProducts = pairProductsWithCMS(cmsData.products, products);
         const finalProducts =
           matchingProducts.length > 0 ? matchingProducts : [];
         setProductsToDisplay(finalProducts);
 
-        const loadedOrders = await loadOrders();
         setOrders(loadedOrders);
 
-        const loadedCarriers = await loadCarriers();
         setCarriers(loadedCarriers);
       })();
     }

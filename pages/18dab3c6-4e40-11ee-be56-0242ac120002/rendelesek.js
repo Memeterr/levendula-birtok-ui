@@ -22,16 +22,16 @@ export default function AdminPageOrders() {
     isMounted.current = true;
     if (isMounted) {
       (async () => {
-        const cmsData = await loadProductCMS();
-        const products = await loadProducts().then((data) => {
-          return data;
-        });
+        const [cmsData, products, loadedOrders] = await Promise.all([
+          loadProductCMS(),
+          loadProducts(),
+          loadOrders(),
+        ]);
         let matchingProducts = pairProductsWithCMS(cmsData.products, products);
         const finalProducts =
           matchingProducts.length > 0 ? matchingProducts : [];
         setProductsToDisplay(finalProducts);
 
-        const loadedOrders = await loadOrders();
         setOrders(loadedOrders);
       })();
     }

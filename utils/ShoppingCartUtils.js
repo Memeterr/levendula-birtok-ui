@@ -74,6 +74,10 @@ export function decreaseItemQuantityInCart(product) {
 }
 
 export function canBuyMore(product) {
+  // A saved cart can contain products that are no longer on sale.
+  if (!product) {
+    return false;
+  }
   if (typeof window !== "undefined") {
     if (
       localStorage.getItem(storageKey) === null ||

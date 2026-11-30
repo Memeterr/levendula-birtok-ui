@@ -32,11 +32,14 @@ export default function OrderForm({ instructions, products, carriers }) {
   const [isAllowedToOrder, setIsAllowedToOrder] = useState(false);
   const [cartPriceSum, setCartPriceSum] = useState(0);
   const [isShippingChanged, setIsShippingChanged] = useState(false);
-  const [shippingPrice, setShippingPrice] = useState(
-    carriers === "undefined" || carriers.length === 0
-      ? 1599
-      : carriers.find((item) => item.value === "mpl").price, //TODO error handling carriers.find((item) => item.value === "mpl").price
-  ); // TODO figure out why is carriers undefined in dev mode
+  const [selectedShippingPrice, setSelectedShippingPrice] = useState(null);
+  // Carriers arrive after the first render, so the default (MPL Postapont)
+  // price is read from them on every render until the user picks a carrier.
+  const defaultShippingPrice =
+    carriers?.find((item) => item.value === "mpl")?.price ?? null;
+  const shippingPrice = isShippingChanged
+    ? selectedShippingPrice
+    : defaultShippingPrice;
 
   function findItemInCart(item) {
     return products.find((element, index) => element.id === item.id);
@@ -230,7 +233,8 @@ export default function OrderForm({ instructions, products, carriers }) {
                     <TableCell colSpan={3} rowSpan={1} />
                     <TableCell align="right">
                       <Typography>
-                        Szállítási költség*: {shippingPrice} Ft
+                        Szállítási költség*:{" "}
+                        {shippingPrice === null ? "–" : `${shippingPrice} Ft`}
                       </Typography>
                     </TableCell>
                     <TableCell align="right"></TableCell>
@@ -239,7 +243,10 @@ export default function OrderForm({ instructions, products, carriers }) {
                     <TableCell colSpan={3} rowSpan={1} />
                     <TableCell align="right">
                       <Typography>
-                        Végösszeg: {cartPriceSum + shippingPrice} Ft
+                        Végösszeg:{" "}
+                        {shippingPrice === null
+                          ? `${cartPriceSum} Ft + szállítás`
+                          : `${cartPriceSum + shippingPrice} Ft`}
                       </Typography>
                     </TableCell>
                     <TableCell align="right"></TableCell>
@@ -299,7 +306,7 @@ export default function OrderForm({ instructions, products, carriers }) {
             </Typography>
 
             <HorizontalLinearStepper
-              setShippingPrice={setShippingPrice}
+              setShippingPrice={setSelectedShippingPrice}
               setIsShippingChanged={setIsShippingChanged}
               isAllowedToOrder={isAllowedToOrder}
               carriers={carriers}

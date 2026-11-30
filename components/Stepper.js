@@ -27,15 +27,23 @@ import CircularProgress from "@mui/material/CircularProgress";
 import MenuItem from "@mui/material/MenuItem";
 import axios from "axios";
 import { BASE_URL } from "../utils/const";
-import {
-  loadFoxpostPickupPoints,
-  loadMplPickupPoints,
-  loadPacketaPickupPoints,
-} from "../lib/load-cms";
-import { mapPacketaPickupPoints } from "../lib/utils";
+import { createFilterOptions } from "@mui/material/Autocomplete";
+import { loadPickupPoints, PICKUP_POINT_CARRIERS } from "../lib/load-cms";
 import AszfAndPrivacyModal from "./AszfAndPrivacyModal";
 
 const steps = ["Személyes adatok", "Szállítás", "Rendelés leadása"];
+
+const SERVER_UNREACHABLE_MESSAGE =
+  "A szerver jelenleg nem érhető el, ezért a rendelést nem tudtuk elküldeni. Kérlek próbáld újra később.";
+
+// Carriers have thousands of pickup points; rendering them all makes the
+// dropdown slow, so only the best matches are shown until the user types more.
+const MAX_VISIBLE_PICKUP_POINTS = 100;
+const NO_PICKUP_POINTS = [];
+const filterPickupPoints = createFilterOptions({
+  limit: MAX_VISIBLE_PICKUP_POINTS,
+  stringify: (option) => `${option.name} ${option.address}`,
+});
 
 function determineOdd(key) {
   return key % 2 === 1;
@@ -50,16 +58,9 @@ export default function HorizontalLinearStepper({
   const captchaRef = useRef(null);
 
   const [autocompleteOpen, setAutocompleteOpen] = React.useState(false);
-  const [autocompleteOptions, setAutocompleteOptions] = React.useState([]);
-
-  const [autocompleteLoading, setAutocompleteLoading] = React.useState(true);
-  const [foxpostLoading, setFoxpostLoading] = React.useState(true);
-  const [mplLoading, setMplLoading] = React.useState(true);
-  const [packetaLoading, setPacketaLoading] = React.useState(true);
-
-  const [mplData, setMplData] = React.useState([]);
-  const [foxpostData, setFoxpostData] = React.useState([]);
-  const [packetaData, setPacketaData] = React.useState([]);
+  const [pickupPoints, setPickupPoints] = React.useState({});
+  const [pickupPointsFailed, setPickupPointsFailed] = React.useState({});
+  const isMounted = useRef(true);
 
   const [orderLoading, setOrderLoading] = React.useState(false);
   const [orderError, setOrderError] = React.useState(false);
@@ -88,68 +89,47 @@ export default function HorizontalLinearStepper({
   const [commentInput, setCommentInput] = useState("");
   const [autoCompleteKey, setAutoCompleteKey] = useState(false);
 
-  React.useEffect(() => {
-    if (activeStep === 1 && autocompleteOptions.length === 0) {
-      if (mplData.length === 0) {
-        (async () => {
-          const data = await loadMplPickupPoints();
-          setMplData(data);
-        })();
-      }
-      if (foxpostData.length === 0) {
-        (async () => {
-          const data = await loadFoxpostPickupPoints();
-          setFoxpostData(data);
-        })();
-      }
-      if (packetaData.length === 0) {
-        (async () => {
-          loadPacketaPickupPoints().then((res) => {
-            const data = mapPacketaPickupPoints(res);
-            setPacketaData(data);
-          });
-        })();
-      }
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
+
+  const fetchPickupPoints = (carrier) => {
+    setPickupPointsFailed((prev) => ({ ...prev, [carrier]: false }));
+    loadPickupPoints(carrier).then(
+      (points) => {
+        if (isMounted.current) {
+          setPickupPoints((prev) => ({ ...prev, [carrier]: points }));
+        }
+      },
+      () => {
+        if (isMounted.current) {
+          setPickupPointsFailed((prev) => ({ ...prev, [carrier]: true }));
+        }
+      },
+    );
+  };
+
+  // Every list is fetched in the background as soon as the shipping step
+  // opens, so the dropdown is already filled when the user clicks on it.
+  useEffect(() => {
+    if (activeStep === 1) {
+      PICKUP_POINT_CARRIERS.filter(
+        (carrier) => pickupPoints[carrier] === undefined,
+      ).forEach(fetchPickupPoints);
     }
   }, [activeStep]);
 
-  useEffect(() => {
-    if (autocompleteOpen) {
-      if (carrierInput === "packeta" && packetaData.length === 0) {
-        setAutocompleteLoading(true);
-      } else if (carrierInput === "packeta" && packetaData.length > 0) {
-        setPacketaLoading(false);
-        setAutocompleteLoading(false);
-      }
-      if (carrierInput === "foxpost" && foxpostData.length === 0) {
-        setAutocompleteLoading(true);
-      } else if (carrierInput === "foxpost" && foxpostData.length > 0) {
-        setAutocompleteLoading(false);
-        setFoxpostLoading(false);
-      }
-      if (carrierInput === "mpl" && mplData.length === 0) {
-        setAutocompleteLoading(true);
-      } else if (carrierInput === "mpl" && mplData.length > 0) {
-        setAutocompleteLoading(false);
-        setMplLoading(false);
-      }
-    } else {
-      setAutocompleteLoading(false);
-    }
-  }, [autocompleteOpen, carrierInput, packetaData, foxpostData, mplData]);
-
-  useEffect(() => {
-    setCarrierInput(carrierInput);
-    if (carrierInput === "foxpost" && foxpostLoading === false) {
-      setAutocompleteOptions(foxpostData);
-    }
-    if (carrierInput === "mpl" && mplLoading === false) {
-      setAutocompleteOptions(mplData);
-    }
-    if (carrierInput === "packeta" && packetaLoading === false) {
-      setAutocompleteOptions(packetaData);
-    }
-  }, [carrierInput, foxpostLoading, mplLoading, packetaLoading]);
+  const hasPickupPoints = PICKUP_POINT_CARRIERS.includes(carrierInput);
+  const autocompleteOptions = pickupPoints[carrierInput] ?? NO_PICKUP_POINTS;
+  const autocompleteFailed =
+    hasPickupPoints && pickupPointsFailed[carrierInput] === true;
+  const autocompleteLoading =
+    hasPickupPoints &&
+    pickupPoints[carrierInput] === undefined &&
+    !autocompleteFailed;
 
   const handleNameInputChange = (event) => {
     setNameInput(event.target.value);
@@ -200,20 +180,8 @@ export default function HorizontalLinearStepper({
       carriers.find((item) => item.value === event.target.value).price,
     );
     setIsShippingChanged(true);
-    if (event.target.value === "foxpost") {
-      setAutocompleteOptions(
-        Array.isArray(foxpostData) && foxpostData.length > 0 ? foxpostData : [],
-      );
-    } else if (event.target.value === "packeta") {
-      setAutocompleteOptions(
-        Array.isArray(packetaData) && packetaData.length > 0 ? packetaData : [],
-      );
-    } else if (event.target.value === "mpl") {
-      setAutocompleteOptions(
-        Array.isArray(mplData) && mplData.length > 0 ? mplData : [],
-      );
-    } else {
-      setAutocompleteOptions([]);
+    if (pickupPointsFailed[event.target.value]) {
+      fetchPickupPoints(event.target.value);
     }
     setPickUpPoint("");
     setAutoCompleteKey(!autoCompleteKey);
@@ -277,8 +245,13 @@ export default function HorizontalLinearStepper({
         setOpen(true);
       })
       .catch((error) => {
+        const data = error.response?.data;
         setOrderError(true);
-        setResponse(error.response.data);
+        setResponse(
+          data !== null && typeof data === "object"
+            ? data
+            : [SERVER_UNREACHABLE_MESSAGE],
+        );
         handleNext();
         setOrderLoading(false);
         setOpen(true);
@@ -783,12 +756,20 @@ export default function HorizontalLinearStepper({
                   id="combo-box-demo"
                   onChange={(event, value) => handlePickUpChange(value)}
                   options={autocompleteOptions}
+                  filterOptions={filterPickupPoints}
                   loading={autocompleteLoading}
-                  noOptionsText={"Nincs egy átvevőhely se"}
+                  noOptionsText={
+                    autocompleteFailed
+                      ? "Az átvevőhelyeket nem sikerült betölteni. Kérlek próbáld újra később."
+                      : "Nincs egy átvevőhely se"
+                  }
                   loadingText={"Átvevőhelyek betöltése"}
                   open={autocompleteOpen}
                   onOpen={() => {
                     setAutocompleteOpen(true);
+                    if (autocompleteFailed) {
+                      fetchPickupPoints(carrierInput);
+                    }
                   }}
                   onClose={() => {
                     setAutocompleteOpen(false);
@@ -811,7 +792,8 @@ export default function HorizontalLinearStepper({
                       label="Csomagpont"
                       error={!!errorMessage.pickUpPoint}
                       helperText={
-                        errorMessage.pickUpPoint && errorMessage.pickUpPoint
+                        errorMessage.pickUpPoint ||
+                        "Írd be a település nevét vagy a címet a kereséshez."
                       }
                       InputProps={{
                         ...params.InputProps,
@@ -1040,7 +1022,7 @@ export default function HorizontalLinearStepper({
           <Box sx={{ display: "flex", flexDirection: "row", pt: 2, mb: 2 }}>
             <Button
               color="inherit"
-              disabled={activeStep === 0}
+              disabled={activeStep === 0 || orderLoading}
               onClick={handleBack}
               sx={{ mr: 1 }}
             >
@@ -1061,6 +1043,9 @@ export default function HorizontalLinearStepper({
                     )
                   }
                   onClick={() => {
+                    if (orderLoading) {
+                      return;
+                    }
                     let isError = false;
                     if (activeStep === 2 && !isAszfAccepted) {
                       isError = true;
@@ -1083,7 +1068,7 @@ export default function HorizontalLinearStepper({
                       }, 500);
                     }
                   }}
-                  disabled={isAllowedToOrder}
+                  disabled={isAllowedToOrder || orderLoading}
                   type="submit"
                   form="my-form-id"
                 >

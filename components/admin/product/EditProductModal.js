@@ -62,10 +62,10 @@ export default function EditProductModal({ product, categories, setProducts }) {
     axios
       .put(`${BASE_URL}/v1/update/product/${productId}`, product)
       .then(async (response) => {
-        const cmsData = await loadProductCMS();
-        const products = await loadProducts().then((data) => {
-          return data;
-        });
+        const [cmsData, products] = await Promise.all([
+          loadProductCMS(),
+          loadProducts(),
+        ]);
         let matchingProducts = pairProductsWithCMS(cmsData.products, products);
         const finalProducts =
           matchingProducts.length > 0 ? matchingProducts : [];

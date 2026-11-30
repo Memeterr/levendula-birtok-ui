@@ -99,7 +99,7 @@ export default function ContactForm() {
       }));
     }
 
-    if (!isError) {
+    if (!isError && !contactLoading) {
       setContactLoading(true);
       setIsError(false);
       setErrorMessage({});
@@ -123,7 +123,7 @@ export default function ContactForm() {
           .catch((error) => {
             setContactError(true);
             setContactLoading(false);
-            setResponse(error.response.data);
+            setResponse(error.response?.data ?? []);
             setOpen(true);
             handleReset();
           });
@@ -228,6 +228,7 @@ export default function ContactForm() {
         onClick={() => {
           handleSubmit();
         }}
+        disabled={contactLoading}
         endIcon={
           !contactLoading ? <SendIcon /> : <CircularProgress size={"20px"} />
         }

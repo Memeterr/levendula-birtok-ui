@@ -88,10 +88,10 @@ export default function Home() {
     isMounted.current = true;
     if (isMounted) {
       (async () => {
-        const cmsData = await loadProductCMS();
-        const products = await loadProducts().then((data) => {
-          return data;
-        });
+        const [cmsData, products] = await Promise.all([
+          loadProductCMS(),
+          loadProducts(),
+        ]);
         let matchingProducts = findMatchingProducts(cmsData.products, products);
         const productsToDisplay =
           matchingProducts.length > 0 ? matchingProducts : [];
