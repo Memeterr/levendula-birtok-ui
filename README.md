@@ -6,12 +6,28 @@
 - Backend hosted on Oracle in a VM.Standard.E2.1.Micro instance (free tier)
 - ssh -i id_rsa opc@132.145.225.91
 
+## Admin login
+
+All pages under `/18dab3c6-4e40-11ee-be56-0242ac120002` show an admin login
+screen before rendering their contents or fetching admin data. Use the backend's
+`ADMIN_USERNAME` and `ADMIN_PASSWORD`; never put these credentials in frontend
+environment variables.
+
+The browser stores only an eight-hour bearer token in `sessionStorage` (per tab),
+not the password. Logout revokes it on the backend, and a `401` returns the admin
+to the login screen. Restarting the backend also requires logging in again.
+Public pages, checkout and contact do not require login.
+
+Optionally set `NEXT_PUBLIC_API_BASE_URL` at build time to change the backend URL.
+It defaults to `https://api.szarvasilevendulabirtok.hu:18080`. Always use HTTPS;
+for local development, use a backend with a trusted development certificate.
+This login flow supports the existing static Next.js export.
+
 ## TODO important:
 - váratlan hiba történt text after order is vertical...
 - if on page load the user has more items in cart than it has from the BE, then cap out at max, don't let items overflow
 
 - finish admin page
-  - add login page with JWT, should be implemented on BE side first
   - final look: each current table should have its own page, for example admin/carrier
     - also there could be a home page -> layout should be as the opex home page (mosaic for each page with some description)
   - not mobile friendly (just fix the margins)

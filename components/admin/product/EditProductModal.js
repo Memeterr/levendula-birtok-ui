@@ -8,8 +8,7 @@ import Button from "@mui/material/Button";
 import EditIcon from "@mui/icons-material/Edit";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 import MenuItem from "@mui/material/MenuItem";
-import axios from "axios";
-import { BASE_URL } from "../../../utils/const";
+import adminApi from "../../../lib/admin-api";
 import { loadProductCMS, loadProducts } from "../../../lib/load-cms";
 import FormLabel from "@mui/material/FormLabel";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -59,8 +58,8 @@ export default function EditProductModal({ product, categories, setProducts }) {
       highlighted: highlighted,
     };
 
-    axios
-      .put(`${BASE_URL}/v1/update/product/${productId}`, product)
+    adminApi
+      .put(`/v1/update/product/${productId}`, product)
       .then(async (response) => {
         const [cmsData, products] = await Promise.all([
           loadProductCMS(),

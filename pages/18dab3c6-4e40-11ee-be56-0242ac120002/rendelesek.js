@@ -12,15 +12,17 @@ import Typography from "@mui/material/Typography";
 import OrderAdminTable from "../../components/admin/order/OrderAdminTable";
 import { loadOrders, loadProductCMS, loadProducts } from "../../lib/load-cms";
 import { pairProductsWithCMS } from "../../lib/utils";
+import Alert from "@mui/material/Alert";
 
 export default function AdminPageOrders() {
   const [productsToDisplay, setProductsToDisplay] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [error, setError] = useState("");
   const isMounted = useRef(false);
 
   useEffect(() => {
     isMounted.current = true;
-    if (isMounted) {
+    if (isMounted.current) {
       (async () => {
         const [cmsData, products, loadedOrders] = await Promise.all([
           loadProductCMS(),
@@ -30,10 +32,15 @@ export default function AdminPageOrders() {
         let matchingProducts = pairProductsWithCMS(cmsData.products, products);
         const finalProducts =
           matchingProducts.length > 0 ? matchingProducts : [];
-        setProductsToDisplay(finalProducts);
-
-        setOrders(loadedOrders);
-      })();
+        if (isMounted.current) {
+          setProductsToDisplay(finalProducts);
+          setOrders(loadedOrders);
+        }
+      })().catch(() => {
+        if (isMounted.current) {
+          setError("A rendelések betöltése nem sikerült.");
+        }
+      });
     }
     return () => {
       isMounted.current = false;
@@ -64,7 +71,11 @@ export default function AdminPageOrders() {
         <Typography variant={"h2"} sx={{ mb: 5 }}>
           Rendelés információk
         </Typography>
-        <OrderAdminTable orders={orders} products={productsToDisplay} />
+        {error ? (
+          <Alert severity="error">{error}</Alert>
+        ) : (
+          <OrderAdminTable orders={orders} products={productsToDisplay} />
+        )}
       </Box>
 
       <Footer></Footer>

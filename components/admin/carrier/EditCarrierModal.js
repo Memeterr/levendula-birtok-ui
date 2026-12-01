@@ -7,8 +7,7 @@ import { TextField } from "@mui/material";
 import Button from "@mui/material/Button";
 import EditIcon from "@mui/icons-material/Edit";
 import EditNoteIcon from "@mui/icons-material/EditNote";
-import axios from "axios";
-import { BASE_URL } from "../../../utils/const";
+import adminApi from "../../../lib/admin-api";
 import { loadCarriers } from "../../../lib/load-cms";
 import CircularProgress from "@mui/material/CircularProgress";
 
@@ -47,8 +46,8 @@ export default function EditCarrierModal({ product, setProducts }) {
       price: priceInput,
     };
 
-    axios
-      .put(`${BASE_URL}/v1/update/carrier/${productId}`, product)
+    adminApi
+      .put(`/v1/update/carrier/${productId}`, product)
       .then(async (response) => {
         const loadedCarriers = await loadCarriers();
         setProducts(loadedCarriers);

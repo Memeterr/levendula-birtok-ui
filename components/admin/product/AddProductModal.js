@@ -8,8 +8,7 @@ import { FormControl, InputLabel, Select, TextField } from "@mui/material";
 import Button from "@mui/material/Button";
 import PlaylistAddIcon from "@mui/icons-material/PlaylistAdd";
 import MenuItem from "@mui/material/MenuItem";
-import axios from "axios";
-import { BASE_URL } from "../../../utils/const";
+import adminApi from "../../../lib/admin-api";
 import { loadProductCMS, loadProducts } from "../../../lib/load-cms";
 import FormLabel from "@mui/material/FormLabel";
 import RadioGroup from "@mui/material/RadioGroup";
@@ -53,8 +52,8 @@ export default function AddProductModal({ categories, setProducts }) {
       category: categoryInput,
     };
 
-    axios
-      .post(`${BASE_URL}/v1/add/product`, product)
+    adminApi
+      .post("/v1/add/product", product)
       .then(async (response) => {
         const [cmsData, products] = await Promise.all([
           loadProductCMS(),

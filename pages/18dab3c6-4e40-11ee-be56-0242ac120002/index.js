@@ -1,18 +1,10 @@
 import Header from "../../components/Header";
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
 import { defaultTheme } from "../../utils/const";
 import { ThemeProvider } from "@mui/material/styles";
 import Footer from "../../components/Footer";
 import Head from "next/head";
 import { Grid } from "@mui/material";
-import {
-  loadCarriers,
-  loadOrders,
-  loadProductCMS,
-  loadProducts,
-} from "../../lib/load-cms";
-import { pairProductsWithCMS } from "../../lib/utils";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
@@ -58,37 +50,6 @@ const pages = [
 ];
 
 export default function AdminPage() {
-  const [productsToDisplay, setProductsToDisplay] = useState([]);
-  const [orders, setOrders] = useState([]);
-  const [carriers, setCarriers] = useState([]);
-  const isMounted = useRef(false);
-
-  useEffect(() => {
-    isMounted.current = true;
-    if (isMounted) {
-      (async () => {
-        const [cmsData, products, loadedOrders, loadedCarriers] =
-          await Promise.all([
-            loadProductCMS(),
-            loadProducts(),
-            loadOrders(),
-            loadCarriers(),
-          ]);
-        let matchingProducts = pairProductsWithCMS(cmsData.products, products);
-        const finalProducts =
-          matchingProducts.length > 0 ? matchingProducts : [];
-        setProductsToDisplay(finalProducts);
-
-        setOrders(loadedOrders);
-
-        setCarriers(loadedCarriers);
-      })();
-    }
-    return () => {
-      isMounted.current = false;
-    };
-  }, []);
-
   return (
     <ThemeProvider theme={defaultTheme}>
       <Head>
